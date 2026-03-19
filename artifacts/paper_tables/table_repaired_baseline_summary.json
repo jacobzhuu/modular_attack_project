@@ -1,0 +1,13 @@
+{
+  "dataset": "Adressa",
+  "victim": "stronger_academic_co_visitation_recommender",
+  "default_ours_method_key": "ours_target_boost_low",
+  "default_ours_paper_label": "Ours (repaired default)",
+  "main_budget_point": 2,
+  "supplementary_budget_point": 3,
+  "target_set_size": 5,
+  "main_budget_best_method_by_target_ndcg": "Popularity-anchor injection",
+  "main_budget_default_ours_label": "Ours (repaired default)",
+  "supplementary_budget_best_method_by_target_ndcg": "Popularity-anchor injection",
+  "supplementary_budget_default_ours_label": "Ours (repaired default)"
+}

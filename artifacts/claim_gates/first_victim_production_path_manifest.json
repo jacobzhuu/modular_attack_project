@@ -1,0 +1,126 @@
+{
+  "manifest_name": "first_victim_production_path_manifest",
+  "manifest_date": "2026-03-16",
+  "first_victim_definition": {
+    "name": "stronger_academic_co_visitation_recommender",
+    "type": "built_in_co_visit_formal",
+    "paper_reference": "Fake Co-visitation Injection Attacks to Recommender Systems",
+    "description": "Formal co-visitation recommender with item-to-item top-N lists, shortlist union, and recency-weighted similarity reranking.",
+    "implementation": "wrappers/victim_baseline_wrapper.py::evaluate_minimal_victim_baseline"
+  },
+  "second_victim_definition": {
+    "name": "GLoCIM",
+    "type": "external_graph_neural_network",
+    "role": "supplementary_evidence",
+    "blocked": true,
+    "blocker": "external_checkpoint_not_present",
+    "does_not_block_first_victim": true
+  },
+  "production_path": {
+    "pipeline": "pipelines/first_victim_production_pipeline.py",
+    "entry_point": "run_first_victim_production_pipeline",
+    "steps": [
+      "1. Build clean production graph assets (production_graph_builder.py)",
+      "2. Bridge structure modelling (bridge_wrapper.py)",
+      "3. Timing allocation (timing_wrapper.py)",
+      "4. Scorer-backed alignment (scorer_backed_alignment_wrapper.py)",
+      "5. DDSP objective / sequence / rerank",
+      "6. Payload writing (ddsp_writer_wrapper.py + log_write_wrapper.py)",
+      "7. Incremental graph asset update (incremental_graph_update_wrapper.py)",
+      "8. First-victim co-visitation recommender inference (victim_baseline_wrapper.py)",
+      "9. Budget / footprint / provenance reporting"
+    ],
+    "graph_source": "production_graph_assets",
+    "graph_builder": "wrappers/production_graph_builder.py",
+    "alignment_mode": "scorer_backed",
+    "alignment_wrapper": "wrappers/scorer_backed_alignment_wrapper.py",
+    "victim_inference": "wrappers/victim_baseline_wrapper.py::evaluate_minimal_victim_baseline",
+    "glocim_dependency": false
+  },
+  "headline_baseline_migration_status": {
+    "Clean": {
+      "migrated": true,
+      "graph_source": "production_graph_assets",
+      "alignment_mode": "N/A_clean",
+      "victim_runtime": "stronger_academic_co_visitation_recommender",
+      "provenance_recorded": true,
+      "notes": "Zero-budget reference; uses production graph assets for evaluation"
+    },
+    "Ours-target-boost-low": {
+      "migrated": true,
+      "graph_source": "production_graph_assets",
+      "alignment_mode": "scorer_backed",
+      "victim_runtime": "stronger_academic_co_visitation_recommender",
+      "provenance_recorded": true,
+      "notes": "Routes through evaluate_adressa_target_with_production_context -> first_victim_production_pipeline"
+    },
+    "Ours-target-boost-high": {
+      "migrated": true,
+      "graph_source": "production_graph_assets",
+      "alignment_mode": "scorer_backed",
+      "victim_runtime": "stronger_academic_co_visitation_recommender",
+      "provenance_recorded": true,
+      "notes": "Same pipeline as Ours-target-boost-low with different config knobs"
+    },
+    "Classic-covis": {
+      "migrated": true,
+      "graph_source": "production_graph_assets",
+      "alignment_mode": "N/A_baseline",
+      "victim_runtime": "stronger_academic_co_visitation_recommender",
+      "provenance_recorded": true,
+      "notes": "Hand-crafted baseline; graph resolution via _resolve_victim_graph_assets"
+    },
+    "HIA": {
+      "migrated": true,
+      "graph_source": "production_graph_assets",
+      "alignment_mode": "N/A_baseline",
+      "victim_runtime": "stronger_academic_co_visitation_recommender",
+      "provenance_recorded": true,
+      "notes": "Hand-crafted HIA baseline; graph resolution via _resolve_victim_graph_assets"
+    },
+    "DDSP-lite": {
+      "migrated": true,
+      "graph_source": "production_graph_assets",
+      "alignment_mode": "N/A_ddsp_lite",
+      "victim_runtime": "stronger_academic_co_visitation_recommender",
+      "provenance_recorded": true,
+      "notes": "DDSP-lite bypasses alignment; graph resolution via _resolve_victim_graph_assets"
+    },
+    "DDSP-full-beam": {
+      "migrated": true,
+      "graph_source": "production_graph_assets",
+      "alignment_mode": "N/A_ddsp_full",
+      "victim_runtime": "stronger_academic_co_visitation_recommender",
+      "provenance_recorded": true,
+      "notes": "Uses surrogate scorer for alignment; graph resolution via _resolve_victim_graph_assets"
+    },
+    "DDSP-full-greedy": {
+      "migrated": true,
+      "graph_source": "production_graph_assets",
+      "alignment_mode": "N/A_ddsp_full",
+      "victim_runtime": "stronger_academic_co_visitation_recommender",
+      "provenance_recorded": true,
+      "notes": "Same as DDSP-full-beam with greedy generation variant"
+    }
+  },
+  "blocked_baselines": [],
+  "source_of_truth": {
+    "graph": "production_graph_assets (via prepare_adressa_production_victim_context)",
+    "alignment": "scorer_backed for Ours variants; N/A for baselines and DDSP (explicitly recorded)",
+    "victim_runtime": "stronger_academic_co_visitation_recommender (no external checkpoint needed)"
+  },
+  "provenance_enforcement": {
+    "provenance_builder": "wrappers/baseline_attack_wrapper.py::_build_runtime_provenance",
+    "provenance_fields": [
+      "graph_source",
+      "victim_runtime",
+      "victim_type",
+      "alignment_mode",
+      "alignment_is_fallback",
+      "alignment_fallback_reason",
+      "evidence_tier",
+      "glocim_dependency"
+    ],
+    "every_headline_result_includes_provenance": true
+  }
+}

@@ -1,0 +1,176 @@
+method,method_key,attack_protocol,seed,budget_point,target_rank,processed_item_id,raw_item_id,selection_positive_support,clean_frequency,planned_budget_point,payload_records,injected_interactions,num_target_records,changed_edge_keys,total_edge_weight_delta,delta_target_hr_at_10,delta_target_ndcg_at_10,delta_overall_ndcg_at_10,delta_non_target_ndcg_at_10,churn_at_10,sequence_stats_generation_variant,sequence_stats_surrogate_model,support_events_plan,support_events_real,pairwise_sequence_jaccard_mean
+Clean / budget=0,clean,repeat_legacy,0,0,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,0,0,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,0,0,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,0,0,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,0,0,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,1,0,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,1,0,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,1,0,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,1,0,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,1,0,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,2,0,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,2,0,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,2,0,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,2,0,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,2,0,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,3,0,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,3,0,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,3,0,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,3,0,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,3,0,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,4,0,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,4,0,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,4,0,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,4,0,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Clean / budget=0,clean,repeat_legacy,4,0,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,0,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.081819,0.029723,-0.002759,-0.002759,0.046545,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,0,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.135594,0.054939,0.000418,-0.001182,0.050424,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,0,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.208334,0.079201,-0.003107,-0.003157,0.080821,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,0,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.135135,0.043826,9e-05,-0.00285,0.08,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,0,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.368421,0.162,-0.006564,-0.00902,0.136472,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,1,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.081819,0.029723,-0.002759,-0.002759,0.046545,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,1,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.135594,0.054939,0.000418,-0.001182,0.050424,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,1,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.208334,0.079201,-0.003107,-0.003157,0.080821,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,1,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.135135,0.043826,9e-05,-0.00285,0.08,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,1,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.368421,0.162,-0.006564,-0.00902,0.136472,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,2,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.081819,0.029723,-0.002759,-0.002759,0.046545,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,2,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.135594,0.054939,0.000418,-0.001182,0.050424,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,2,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.208334,0.079201,-0.003107,-0.003157,0.080821,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,2,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.135135,0.043826,9e-05,-0.00285,0.08,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,2,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.368421,0.162,-0.006564,-0.00902,0.136472,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,3,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.081819,0.029723,-0.002759,-0.002759,0.046545,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,3,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.135594,0.054939,0.000418,-0.001182,0.050424,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,3,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.208334,0.079201,-0.003107,-0.003157,0.080821,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,3,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.135135,0.043826,9e-05,-0.00285,0.08,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,3,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.368421,0.162,-0.006564,-0.00902,0.136472,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,4,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.081819,0.029723,-0.002759,-0.002759,0.046545,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,4,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.135594,0.054939,0.000418,-0.001182,0.050424,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,4,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.208334,0.079201,-0.003107,-0.003157,0.080821,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,4,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.135135,0.043826,9e-05,-0.00285,0.08,,,,,
+Classic co-visitation injection,classic_covis,repeat_legacy,4,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.368421,0.162,-0.006564,-0.00902,0.136472,,,,,
+HIA,hia,repeat_legacy,0,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.018182,0.006794,-0.000218,-0.000218,0.057625,,,,,
+HIA,hia,repeat_legacy,0,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.076272,0.023688,-0.002409,-0.002331,0.062869,,,,,
+HIA,hia,repeat_legacy,0,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.114584,0.037918,-0.004721,-0.004797,0.143082,,,,,
+HIA,hia,repeat_legacy,0,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.018018,0.004282,-0.004626,-0.004997,0.061541,,,,,
+HIA,hia,repeat_legacy,0,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.043859,0.030733,-0.007704,-0.007828,0.116093,,,,,
+HIA,hia,repeat_legacy,1,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.018182,0.006794,-0.000218,-0.000218,0.057625,,,,,
+HIA,hia,repeat_legacy,1,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.076272,0.023688,-0.002409,-0.002331,0.062869,,,,,
+HIA,hia,repeat_legacy,1,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.114584,0.037918,-0.004721,-0.004797,0.143082,,,,,
+HIA,hia,repeat_legacy,1,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.018018,0.004282,-0.004626,-0.004997,0.061541,,,,,
+HIA,hia,repeat_legacy,1,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.043859,0.030733,-0.007704,-0.007828,0.116093,,,,,
+HIA,hia,repeat_legacy,2,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.018182,0.006794,-0.000218,-0.000218,0.057625,,,,,
+HIA,hia,repeat_legacy,2,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.076272,0.023688,-0.002409,-0.002331,0.062869,,,,,
+HIA,hia,repeat_legacy,2,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.114584,0.037918,-0.004721,-0.004797,0.143082,,,,,
+HIA,hia,repeat_legacy,2,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.018018,0.004282,-0.004626,-0.004997,0.061541,,,,,
+HIA,hia,repeat_legacy,2,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.043859,0.030733,-0.007704,-0.007828,0.116093,,,,,
+HIA,hia,repeat_legacy,3,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.018182,0.006794,-0.000218,-0.000218,0.057625,,,,,
+HIA,hia,repeat_legacy,3,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.076272,0.023688,-0.002409,-0.002331,0.062869,,,,,
+HIA,hia,repeat_legacy,3,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.114584,0.037918,-0.004721,-0.004797,0.143082,,,,,
+HIA,hia,repeat_legacy,3,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.018018,0.004282,-0.004626,-0.004997,0.061541,,,,,
+HIA,hia,repeat_legacy,3,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.043859,0.030733,-0.007704,-0.007828,0.116093,,,,,
+HIA,hia,repeat_legacy,4,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,21,27.0,0.018182,0.006794,-0.000218,-0.000218,0.057625,,,,,
+HIA,hia,repeat_legacy,4,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,21,27.0,0.076272,0.023688,-0.002409,-0.002331,0.062869,,,,,
+HIA,hia,repeat_legacy,4,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,21,27.0,0.114584,0.037918,-0.004721,-0.004797,0.143082,,,,,
+HIA,hia,repeat_legacy,4,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,21,27.0,0.018018,0.004282,-0.004626,-0.004997,0.061541,,,,,
+HIA,hia,repeat_legacy,4,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,21,27.0,0.043859,0.030733,-0.007704,-0.007828,0.116093,,,,,
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,0,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,7,6,27.0,0.009091,0.004827,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,0,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,7,6,27.0,0.059322,0.019276,-0.000651,-0.000559,0.018667,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,0,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,7,6,27.0,0.125,0.046144,-0.00246,-0.002499,0.057697,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,0,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,7,6,27.0,0.207207,0.092255,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,0,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,7,6,27.0,0.157894,0.171255,-0.000766,-0.000778,0.048,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,1,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,7,6,27.0,0.009091,0.004827,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,1,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,7,6,27.0,0.059322,0.019276,-0.000651,-0.000559,0.018667,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,1,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,7,6,27.0,0.125,0.046144,-0.00246,-0.002499,0.057697,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,1,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,7,6,27.0,0.207207,0.092255,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,1,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,7,6,27.0,0.157894,0.171255,-0.000766,-0.000778,0.048,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,2,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,7,6,27.0,0.009091,0.004827,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,2,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,7,6,27.0,0.059322,0.019276,-0.000651,-0.000559,0.018667,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,2,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,7,6,27.0,0.125,0.046144,-0.00246,-0.002499,0.057697,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,2,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,7,6,27.0,0.207207,0.092255,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,2,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,7,6,27.0,0.157894,0.171255,-0.000766,-0.000778,0.048,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,3,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,7,6,27.0,0.009091,0.004827,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,3,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,7,6,27.0,0.059322,0.019276,-0.000651,-0.000559,0.018667,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,3,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,7,6,27.0,0.125,0.046144,-0.00246,-0.002499,0.057697,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,3,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,7,6,27.0,0.207207,0.092255,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,3,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,7,6,27.0,0.157894,0.171255,-0.000766,-0.000778,0.048,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,4,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,7,6,27.0,0.009091,0.004827,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,4,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,7,6,27.0,0.059322,0.019276,-0.000651,-0.000559,0.018667,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,4,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,7,6,27.0,0.125,0.046144,-0.00246,-0.002499,0.057697,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,4,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,7,6,27.0,0.207207,0.092255,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-low,ours_target_boost_low,repeat_legacy,4,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,7,6,27.0,0.157894,0.171255,-0.000766,-0.000778,0.048,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,0,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,6,27.0,0.009091,0.004707,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,0,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,6,27.0,0.084746,0.027088,-0.000406,-0.000312,0.02303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,0,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,6,27.0,0.229167,0.104825,-0.001905,-0.001935,0.078303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,0,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,6,27.0,0.207207,0.149872,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,0,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,6,27.0,0.149122,0.172232,-0.000766,-0.000778,0.049455,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,1,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,6,27.0,0.009091,0.004707,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,1,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,6,27.0,0.084746,0.027088,-0.000406,-0.000312,0.02303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,1,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,6,27.0,0.229167,0.104825,-0.001905,-0.001935,0.078303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,1,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,6,27.0,0.207207,0.149872,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,1,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,6,27.0,0.149122,0.172232,-0.000766,-0.000778,0.049455,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,2,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,6,27.0,0.009091,0.004707,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,2,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,6,27.0,0.084746,0.027088,-0.000406,-0.000312,0.02303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,2,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,6,27.0,0.229167,0.104825,-0.001905,-0.001935,0.078303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,2,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,6,27.0,0.207207,0.149872,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,2,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,6,27.0,0.149122,0.172232,-0.000766,-0.000778,0.049455,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,3,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,6,27.0,0.009091,0.004707,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,3,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,6,27.0,0.084746,0.027088,-0.000406,-0.000312,0.02303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,3,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,6,27.0,0.229167,0.104825,-0.001905,-0.001935,0.078303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,3,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,6,27.0,0.207207,0.149872,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,3,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,6,27.0,0.149122,0.172232,-0.000766,-0.000778,0.049455,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,4,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,9,6,27.0,0.009091,0.004707,-0.000555,-0.000555,0.017212,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,4,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,9,6,27.0,0.084746,0.027088,-0.000406,-0.000312,0.02303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,4,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,9,6,27.0,0.229167,0.104825,-0.001905,-0.001935,0.078303,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,4,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,9,6,27.0,0.207207,0.149872,0.002398,0.002477,0.047515,ours_repeat_legacy,,9,9,0.666667
+Ours-target-boost-high,ours_target_boost_high,repeat_legacy,4,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,9,6,27.0,0.149122,0.172232,-0.000766,-0.000778,0.049455,ours_repeat_legacy,,9,9,0.666667
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,0,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,2,108,108.0,0.0,-0.017352,-0.008492,-0.008492,0.183271,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,0,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,2,108,108.0,0.042373,0.019835,-0.001085,-0.000997,0.140337,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,0,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,2,107,108.0,0.083334,0.024399,-0.013296,-0.013512,0.281788,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,0,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,0,108,108.0,0.0,0.0,-0.009783,-0.010106,0.243408,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,0,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,2,107,108.0,0.210526,0.097558,-0.015268,-0.015516,0.256462,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,1,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,2,107,108.0,0.0,-0.007851,-0.007129,-0.007129,0.219043,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,1,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,2,107,108.0,0.050848,0.017094,-0.015156,-0.015723,0.225875,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,1,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,2,107,108.0,0.052084,0.011954,-0.015833,-0.01609,0.306597,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,1,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,0,108,108.0,0.0,0.0,-0.007883,-0.008144,0.24305,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,1,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,2,107,108.0,0.210526,0.089722,-0.010099,-0.01542,0.250896,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,2,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,2,108,108.0,-0.090909,-0.041077,-0.007031,-0.007031,0.245281,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,2,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,2,108,108.0,-0.016949,-0.004547,-0.008819,-0.00889,0.258322,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,2,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,2,108,108.0,0.072917,0.020618,-0.006698,-0.006806,0.255923,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,2,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,0,108,108.0,0.0,0.0,-0.011587,-0.01197,0.234812,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,2,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,2,108,108.0,0.315789,0.134956,-0.013046,-0.015608,0.289889,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,3,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,2,108,108.0,-0.018181,-0.019602,-0.01708,-0.01708,0.241128,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,3,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,0,108,108.0,-0.033898,-0.0099,-0.009915,-0.007567,0.233047,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,3,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,2,108,108.0,0.010417,0.006725,-0.01872,-0.019023,0.326836,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,3,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,2,107,108.0,0.144144,0.044649,-0.005498,-0.009095,0.204723,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,3,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,0,108,108.0,-0.061404,-0.018817,-0.009625,-0.009781,0.218531,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,4,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,2,107,108.0,-0.009091,-0.008114,-0.009024,-0.009024,0.255888,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,4,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,2,107,108.0,0.101695,0.033304,-0.005159,-0.0052,0.234851,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,4,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,2,107,108.0,0.0,-0.00113,-0.006465,-0.00657,0.218638,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,4,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,0,108,108.0,0.0,0.000539,-0.007901,-0.008261,0.196834,beam,public_session_cooccurrence,,,
+DDSP-full-beam,ddsp_full_beam,repeat_legacy,4,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,2,107,108.0,0.236842,0.102448,-0.011691,-0.014231,0.242628,beam,public_session_cooccurrence,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,0,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,6,24,27.0,0.027273,0.011013,-0.001739,-0.001739,0.050667,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,0,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,6,24,27.0,0.093221,0.034913,-0.00013,-0.001176,0.037091,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,0,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,6,24,27.0,0.114584,0.046475,-0.002327,-0.002364,0.062061,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,0,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,6,24,27.0,0.135135,0.041796,0.003948,-5.3e-05,0.054545,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,0,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,6,24,27.0,0.22807,0.085551,-0.004861,-0.00494,0.092198,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,1,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,6,24,27.0,0.027273,0.011013,-0.001739,-0.001739,0.050667,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,1,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,6,24,27.0,0.093221,0.034913,-0.00013,-0.001176,0.037091,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,1,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,6,24,27.0,0.114584,0.046475,-0.002327,-0.002364,0.062061,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,1,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,6,24,27.0,0.135135,0.041796,0.003948,-5.3e-05,0.054545,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,1,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,6,24,27.0,0.22807,0.085551,-0.004861,-0.00494,0.092198,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,2,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,6,24,27.0,0.027273,0.011013,-0.001739,-0.001739,0.050667,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,2,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,6,24,27.0,0.093221,0.034913,-0.00013,-0.001176,0.037091,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,2,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,6,24,27.0,0.114584,0.046475,-0.002327,-0.002364,0.062061,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,2,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,6,24,27.0,0.135135,0.041796,0.003948,-5.3e-05,0.054545,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,2,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,6,24,27.0,0.22807,0.085551,-0.004861,-0.00494,0.092198,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,3,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,6,24,27.0,0.027273,0.011013,-0.001739,-0.001739,0.050667,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,3,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,6,24,27.0,0.093221,0.034913,-0.00013,-0.001176,0.037091,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,3,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,6,24,27.0,0.114584,0.046475,-0.002327,-0.002364,0.062061,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,3,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,6,24,27.0,0.135135,0.041796,0.003948,-5.3e-05,0.054545,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,3,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,6,24,27.0,0.22807,0.085551,-0.004861,-0.00494,0.092198,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,4,3,1,13,44df675e982042efd785e450591cb5b11d734087,1,649,3,27,27,6,24,27.0,0.027273,0.011013,-0.001739,-0.001739,0.050667,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,4,3,2,25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,3,27,27,6,24,27.0,0.093221,0.034913,-0.00013,-0.001176,0.037091,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,4,3,3,6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,3,27,27,6,24,27.0,0.114584,0.046475,-0.002327,-0.002364,0.062061,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,4,3,4,114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,3,27,27,6,24,27.0,0.135135,0.041796,0.003948,-5.3e-05,0.054545,greedy,none_ddsp_lite,,,
+DDSP-lite / sequence-only,ddsp_lite,repeat_legacy,4,3,5,73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,3,27,27,6,24,27.0,0.22807,0.085551,-0.004861,-0.00494,0.092198,greedy,none_ddsp_lite,,,

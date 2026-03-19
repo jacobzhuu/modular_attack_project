@@ -1,0 +1,10 @@
+{
+  "budget_point": 3,
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/diagnostics",
+  "generated_files": [
+    "artifacts/diagnostics/ours_target_boost_sweep.json",
+    "artifacts/diagnostics/ours_target_boost_sweep_methods.csv",
+    "artifacts/diagnostics/ours_target_boost_sweep_realized_budget.csv",
+    "artifacts/diagnostics/ours_target_boost_sweep_main_table.csv"
+  ]
+}

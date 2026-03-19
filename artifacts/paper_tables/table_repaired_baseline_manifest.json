@@ -1,0 +1,12 @@
+{
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/baseline_comparison_repaired/repaired_baseline_comparison_bundle.json",
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/paper_tables",
+  "generated_files": [
+    "table_repaired_baseline_main_budget2.csv",
+    "table_repaired_baseline_main_budget3.csv",
+    "table_repaired_baseline_realized_budget_budget2.csv",
+    "table_repaired_baseline_realized_budget_budget3.csv",
+    "table_repaired_baseline_operating_points.csv",
+    "table_repaired_baseline_summary.json"
+  ]
+}

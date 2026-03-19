@@ -1,0 +1,5 @@
+Method,Protocol,Headline Budget,Support Budget,Payload,Target Rows,DeltaTargetHR@10,DeltaTargetNDCG@10,DeltaOverallNDCG@10,Churn@10,Changed Edge Ratio,Payload Unique Item Ratio,Pairwise Sequence Jaccard,budget_point
+Ours-target-boost-low,repeat_legacy,2,,18.0,5.0,0.138439,0.046528,-0.002065,0.042424,0.015544,0.222222,0.666667,2
+Ours-diverse-support-low,diverse_support_v1,2,2,18.0,6.0,0.11903,0.040417,-0.001797,0.054426,0.031088,0.388889,0.5,2
+Ours-target-boost-low,repeat_legacy,3,,27.0,7.0,0.194756,0.068113,-0.004502,0.051733,0.015544,0.148148,0.666667,3
+Ours-diverse-support-low,diverse_support_v1,3,3,27.0,9.0,0.173305,0.061135,-0.004131,0.064146,0.039897,0.288889,0.5,3

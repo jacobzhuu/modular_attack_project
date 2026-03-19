@@ -1,0 +1,15 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "path_type": "proxy",
+  "default_ours_method_key": "ours_target_boost_low",
+  "budget_point": 2,
+  "num_targets": 5,
+  "output_dir": "artifacts/glocim_stage2_top5",
+  "generated_files": [
+    "glocim_stage2_fixedpoint_bundle.json",
+    "glocim_stage2_fixedpoint_main_table_budget2.csv",
+    "glocim_stage2_fixedpoint_realized_budget_budget2.csv",
+    "glocim_stage2_fixedpoint_target_rows_budget2.csv"
+  ]
+}

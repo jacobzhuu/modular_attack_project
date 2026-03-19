@@ -1,0 +1,6 @@
+target_id,raw_item_id,selection_positive_support,clean_frequency,clean_graph_degree,ours_delta_target_hr_at_10,classic_delta_target_hr_at_10,ours_delta_target_ndcg_at_10,classic_delta_target_ndcg_at_10,ours_delta_overall_ndcg_at_10,classic_delta_overall_ndcg_at_10,ours_churn_at_10,classic_churn_at_10,ours_changed_edge_ratio,classic_changed_edge_ratio,winner_by_target_ndcg,winner_by_target_hr,target_ndcg_gap_ours_minus_classic,target_hr_gap_ours_minus_classic
+114,c15c2e75f97e2534beefbabd2142f36238818246,1,13,18.0,0.441442,0.126126,0.157509,0.062799,0.006008,9.8e-05,0.131357,0.064727,0.015544,0.03886,ours,ours,0.09471,0.315316
+25,22f97b98be68b3dc937a897b6f3a4a4ee9218756,1,125,18.0,0.016949,0.050847,0.008398,0.018717,0.0,0.000143,0.004364,0.133666,0.015544,0.03886,classic,classic,-0.010319,-0.033898
+6,f2ce698b3daf00cfcac0d5279053c4da9de07a92,1,85,37.0,0.21875,0.4375,0.074302,0.15066,0.002867,0.00301,0.036364,0.072242,0.015544,0.03886,classic,classic,-0.076358,-0.21875
+73,ae167d304a4ef49e874389abcba68636b0011f85,2,11,9.0,0.192982,0.0,0.065106,0.0,0.000371,0.01162,0.046545,0.049305,0.015544,0.03886,ours,ours,0.065106,0.192982
+97,aec1e9530129614473d9db90dd87fd2b920f4ca1,1,10,19.0,0.0,0.018182,0.0,0.02585,0.007289,0.005701,0.045781,0.064242,0.015544,0.03886,classic,classic,-0.02585,-0.018182

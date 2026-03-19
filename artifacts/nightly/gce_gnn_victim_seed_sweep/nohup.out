@@ -1,0 +1,18 @@
+nohup: ignoring input
+[START] 2026年 03月 18日 星期三 20:35:56 CST
+
+===== victim_seed=2020 =====
+usage: report_gce_gnn_main_comparison.py [-h] [--budget BUDGET]
+                                         [--supplementary-budget SUPPLEMENTARY_BUDGET]
+                                         [--max-raw-files MAX_RAW_FILES]
+                                         [--max-events MAX_EVENTS]
+                                         [--output-dir OUTPUT_DIR]
+                                         [--seeds SEEDS] [--methods METHODS]
+                                         [--gce-gnn-root GCE_GNN_ROOT]
+                                         [--gce-gnn-epoch GCE_GNN_EPOCH]
+                                         [--gce-gnn-batch-size GCE_GNN_BATCH_SIZE]
+                                         [--gce-gnn-patience GCE_GNN_PATIENCE]
+                                         [--smoke]
+report_gce_gnn_main_comparison.py: error: unrecognized arguments: --victim-seed 2020
+
+ERROR conda.cli.main_run:execute(127): `conda run python /home/zhuzy/projects/modular_attack_project/experiments/report_gce_gnn_main_comparison.py --gce-gnn-root /home/zhuzy/projects/GCE-GNN --victim-seed 2020` failed. (See above for error)

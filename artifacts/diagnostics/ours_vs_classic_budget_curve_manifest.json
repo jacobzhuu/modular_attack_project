@@ -1,0 +1,16 @@
+{
+  "budget_points": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/diagnostics",
+  "generated_files": [
+    "artifacts/diagnostics/ours_vs_classic_budget_curve.json",
+    "artifacts/diagnostics/ours_vs_classic_budget_curve_methods.csv",
+    "artifacts/diagnostics/ours_vs_classic_budget_curve_gaps.csv"
+  ]
+}

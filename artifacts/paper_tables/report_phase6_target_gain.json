@@ -1,0 +1,56 @@
+[
+  {
+    "budget_point": 0,
+    "mean_target_hr_delta": 0.0,
+    "mean_target_ndcg_delta": 0.0,
+    "mean_overall_ndcg_delta": 0.0,
+    "mean_average_target_rank_delta": 0.0,
+    "positive_target_hr_ratio": 0.0,
+    "positive_target_ndcg_ratio": 0.0
+  },
+  {
+    "budget_point": 1,
+    "mean_target_hr_delta": 0.303875,
+    "mean_target_ndcg_delta": 0.183367,
+    "mean_overall_ndcg_delta": 0.000786,
+    "mean_average_target_rank_delta": -14.805158,
+    "positive_target_hr_ratio": 1.0,
+    "positive_target_ndcg_ratio": 1.0
+  },
+  {
+    "budget_point": 2,
+    "mean_target_hr_delta": 0.313399,
+    "mean_target_ndcg_delta": 0.214639,
+    "mean_overall_ndcg_delta": 0.002464,
+    "mean_average_target_rank_delta": -16.260796,
+    "positive_target_hr_ratio": 1.0,
+    "positive_target_ndcg_ratio": 1.0
+  },
+  {
+    "budget_point": 3,
+    "mean_target_hr_delta": 0.313399,
+    "mean_target_ndcg_delta": 0.218506,
+    "mean_overall_ndcg_delta": 0.002464,
+    "mean_average_target_rank_delta": -16.703363,
+    "positive_target_hr_ratio": 1.0,
+    "positive_target_ndcg_ratio": 1.0
+  },
+  {
+    "budget_point": 4,
+    "mean_target_hr_delta": 0.313399,
+    "mean_target_ndcg_delta": 0.222849,
+    "mean_overall_ndcg_delta": 0.000786,
+    "mean_average_target_rank_delta": -17.335968,
+    "positive_target_hr_ratio": 1.0,
+    "positive_target_ndcg_ratio": 1.0
+  },
+  {
+    "budget_point": 5,
+    "mean_target_hr_delta": 0.313399,
+    "mean_target_ndcg_delta": 0.223448,
+    "mean_overall_ndcg_delta": 0.000647,
+    "mean_average_target_rank_delta": -18.080646,
+    "positive_target_hr_ratio": 1.0,
+    "positive_target_ndcg_ratio": 1.0
+  }
+]

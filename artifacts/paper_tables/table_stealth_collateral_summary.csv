@@ -1,0 +1,7 @@
+budget_point,mean_payload_unique_item_ratio,mean_target_record_ratio,mean_changed_edge_ratio,mean_edge_weight_delta_ratio,mean_normalized_degree_l1_shift,mean_non_target_ndcg_delta,mean_non_target_hr_delta,mean_non_target_positive_rank_delta,mean_top_k_overlap_at_k,mean_top_k_churn_at_k,mean_reference_top_k_popularity_shift
+0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+1,0.444444,0.222222,0.12766,0.116667,0.116667,0.000823,0.0,0.216286,0.946281,0.053719,-0.57
+2,0.222222,0.222222,0.12766,0.266667,0.266667,0.002581,0.0,0.271904,0.944628,0.055372,-1.039546
+3,0.148148,0.222222,0.12766,0.45,0.45,0.002581,0.0,0.271904,0.941185,0.058815,-0.157727
+4,0.111111,0.222222,0.12766,0.566667,0.566667,0.000823,0.0,0.276666,0.941185,0.058815,-0.157727
+5,0.088889,0.222222,0.12766,0.716667,0.716667,0.000681,0.0,0.281317,0.940358,0.059642,-0.124091

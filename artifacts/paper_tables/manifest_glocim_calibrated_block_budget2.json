@@ -1,0 +1,18 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "path_type": "proxy",
+  "budget_point": 2,
+  "source_files": {
+    "strongest_table": "/home/zhuzy/projects/modular_attack_project/artifacts/glocim_calibrated_block/glocim_calibrated_block_strongest_main_table_budget2.csv",
+    "top5_table": "/home/zhuzy/projects/modular_attack_project/artifacts/glocim_calibrated_block/glocim_calibrated_block_top5_main_table_budget2.csv",
+    "bundle": "/home/zhuzy/projects/modular_attack_project/artifacts/glocim_calibrated_block/glocim_calibrated_block_bundle.json"
+  },
+  "generated_files": [
+    "table_glocim_calibrated_strongest_budget2.csv",
+    "table_glocim_calibrated_top5_budget2.csv",
+    "summary_glocim_calibrated_block_budget2.json",
+    "summary_glocim_calibrated_block_budget2.md",
+    "manifest_glocim_calibrated_block_budget2.json"
+  ]
+}

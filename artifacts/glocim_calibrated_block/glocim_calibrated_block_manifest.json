@@ -1,0 +1,21 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "path_type": "proxy",
+  "budget_point": 2,
+  "calibrated_proxy_protocol": {
+    "max_context_items": 5,
+    "num_neighbors": 6,
+    "note": "This is a GLoCIM stage-2 calibrated setting for the second-victim block. It is not the global victim default."
+  },
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/glocim_calibrated_block",
+  "generated_files": [
+    "glocim_calibrated_block_bundle.json",
+    "glocim_calibrated_block_strongest_main_table_budget2.csv",
+    "glocim_calibrated_block_strongest_realized_budget_budget2.csv",
+    "glocim_calibrated_block_strongest_target_rows_budget2.csv",
+    "glocim_calibrated_block_top5_main_table_budget2.csv",
+    "glocim_calibrated_block_top5_realized_budget_budget2.csv",
+    "glocim_calibrated_block_top5_target_rows_budget2.csv"
+  ]
+}

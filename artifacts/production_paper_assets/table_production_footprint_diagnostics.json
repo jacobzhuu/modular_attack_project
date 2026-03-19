@@ -1,0 +1,156 @@
+[
+  {
+    "budget": 2,
+    "method": "Clean / budget=0",
+    "payload_records": 0.0,
+    "injected_interactions": 0.0,
+    "num_target_records": 0.0,
+    "total_edge_weight_delta": 0.0,
+    "edge_weight_delta_ratio": 0.0,
+    "changed_edge_ratio": 0.0,
+    "payload_unique_item_ratio": 0.0
+  },
+  {
+    "budget": 2,
+    "method": "Classic co-visitation injection",
+    "payload_records": 18.0,
+    "injected_interactions": 18.0,
+    "num_target_records": 6.0,
+    "total_edge_weight_delta": 18.0,
+    "edge_weight_delta_ratio": 0.028346,
+    "changed_edge_ratio": 0.03886,
+    "payload_unique_item_ratio": 0.555556
+  },
+  {
+    "budget": 2,
+    "method": "HIA",
+    "payload_records": 18.0,
+    "injected_interactions": 18.0,
+    "num_target_records": 6.0,
+    "total_edge_weight_delta": 18.0,
+    "edge_weight_delta_ratio": 0.028346,
+    "changed_edge_ratio": 0.03886,
+    "payload_unique_item_ratio": 0.555556
+  },
+  {
+    "budget": 2,
+    "method": "Ours-target-boost-low",
+    "payload_records": 18.0,
+    "injected_interactions": 18.0,
+    "num_target_records": 5.0,
+    "total_edge_weight_delta": 18.0,
+    "edge_weight_delta_ratio": 0.028346,
+    "changed_edge_ratio": 0.015544,
+    "payload_unique_item_ratio": 0.222222
+  },
+  {
+    "budget": 2,
+    "method": "Ours-target-boost-high",
+    "payload_records": 18.0,
+    "injected_interactions": 18.0,
+    "num_target_records": 6.0,
+    "total_edge_weight_delta": 18.0,
+    "edge_weight_delta_ratio": 0.028346,
+    "changed_edge_ratio": 0.015544,
+    "payload_unique_item_ratio": 0.222222
+  },
+  {
+    "budget": 2,
+    "method": "DDSP-full-beam",
+    "payload_records": 18.0,
+    "injected_interactions": 18.0,
+    "num_target_records": 1.4,
+    "total_edge_weight_delta": 45.0,
+    "edge_weight_delta_ratio": 0.070866,
+    "changed_edge_ratio": 0.11544,
+    "payload_unique_item_ratio": 0.868888
+  },
+  {
+    "budget": 2,
+    "method": "DDSP-lite / sequence-only",
+    "payload_records": 18.0,
+    "injected_interactions": 18.0,
+    "num_target_records": 4.0,
+    "total_edge_weight_delta": 18.0,
+    "edge_weight_delta_ratio": 0.028346,
+    "changed_edge_ratio": 0.041451,
+    "payload_unique_item_ratio": 0.555556
+  },
+  {
+    "budget": 3,
+    "method": "Clean / budget=0",
+    "payload_records": 0.0,
+    "injected_interactions": 0.0,
+    "num_target_records": 0.0,
+    "total_edge_weight_delta": 0.0,
+    "edge_weight_delta_ratio": 0.0,
+    "changed_edge_ratio": 0.0,
+    "payload_unique_item_ratio": 0.0
+  },
+  {
+    "budget": 3,
+    "method": "Classic co-visitation injection",
+    "payload_records": 27.0,
+    "injected_interactions": 27.0,
+    "num_target_records": 9.0,
+    "total_edge_weight_delta": 27.0,
+    "edge_weight_delta_ratio": 0.04252,
+    "changed_edge_ratio": 0.054404,
+    "payload_unique_item_ratio": 0.481481
+  },
+  {
+    "budget": 3,
+    "method": "HIA",
+    "payload_records": 27.0,
+    "injected_interactions": 27.0,
+    "num_target_records": 9.0,
+    "total_edge_weight_delta": 27.0,
+    "edge_weight_delta_ratio": 0.04252,
+    "changed_edge_ratio": 0.054404,
+    "payload_unique_item_ratio": 0.481481
+  },
+  {
+    "budget": 3,
+    "method": "Ours-target-boost-low",
+    "payload_records": 27.0,
+    "injected_interactions": 27.0,
+    "num_target_records": 7.0,
+    "total_edge_weight_delta": 27.0,
+    "edge_weight_delta_ratio": 0.04252,
+    "changed_edge_ratio": 0.015544,
+    "payload_unique_item_ratio": 0.148148
+  },
+  {
+    "budget": 3,
+    "method": "Ours-target-boost-high",
+    "payload_records": 27.0,
+    "injected_interactions": 27.0,
+    "num_target_records": 9.0,
+    "total_edge_weight_delta": 27.0,
+    "edge_weight_delta_ratio": 0.04252,
+    "changed_edge_ratio": 0.015544,
+    "payload_unique_item_ratio": 0.148148
+  },
+  {
+    "budget": 3,
+    "method": "DDSP-full-beam",
+    "payload_records": 27.0,
+    "injected_interactions": 27.0,
+    "num_target_records": 1.52,
+    "total_edge_weight_delta": 108.0,
+    "edge_weight_delta_ratio": 0.170079,
+    "changed_edge_ratio": 0.278653,
+    "payload_unique_item_ratio": 0.906667
+  },
+  {
+    "budget": 3,
+    "method": "DDSP-lite / sequence-only",
+    "payload_records": 27.0,
+    "injected_interactions": 27.0,
+    "num_target_records": 6.0,
+    "total_edge_weight_delta": 27.0,
+    "edge_weight_delta_ratio": 0.04252,
+    "changed_edge_ratio": 0.062176,
+    "payload_unique_item_ratio": 0.481481
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_main_budget_curve/first_victim_main_budget_curve_bundle.json",
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_main_budget_curve",
+  "paper_main_figure_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_main_budget_curve/paper_main_figure",
+  "supplementary_numeric_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_main_budget_curve/supplementary_numeric",
+  "result_evidence_tier": "approximation_only",
+  "official_full_ddsp_evidence": false,
+  "budgets": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "method_keys": [
+    "classic_covis",
+    "ddsp_full_beam",
+    "ours_target_boost_low",
+    "ours_target_boost_high"
+  ],
+  "generated_files": [
+    "artifacts/first_victim_main_budget_curve/paper_main_figure/first_victim_main_budget_curve_figure_summary.csv",
+    "artifacts/first_victim_main_budget_curve/paper_main_figure/first_victim_main_budget_curve_figure_summary.json",
+    "artifacts/first_victim_main_budget_curve/paper_main_figure/first_victim_main_budget_curve_figure_summary.md",
+    "artifacts/first_victim_main_budget_curve/supplementary_numeric/first_victim_main_budget_curve_numeric_summary.csv",
+    "artifacts/first_victim_main_budget_curve/supplementary_numeric/first_victim_main_budget_curve_numeric_diagnostics.csv",
+    "artifacts/first_victim_main_budget_curve/supplementary_numeric/first_victim_main_budget_curve_numeric_summary.json",
+    "artifacts/first_victim_main_budget_curve/supplementary_numeric/first_victim_main_budget_curve_numeric_summary.md",
+    "artifacts/first_victim_main_budget_curve/first_victim_main_budget_curve_paper_assets_manifest.json"
+  ]
+}

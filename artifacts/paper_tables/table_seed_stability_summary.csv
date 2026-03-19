@@ -1,0 +1,2 @@
+direction_reversal_detected,target_hr_at_k_mean,target_hr_at_k_std,target_ndcg_at_k_mean,target_ndcg_at_k_std,overall_ndcg_at_k_mean,overall_ndcg_at_k_std,average_target_rank_mean,average_target_rank_std
+False,0.52381,0.0,0.169313,0.0,0.001951,0.0,-2.238095,0.0

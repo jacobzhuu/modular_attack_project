@@ -1,0 +1,2 @@
+round_index,refresh_mode,refresh_applied,before_refresh_count,after_refresh_count,last_attack_delta_target_ndcg_at_k
+1,metadata_only,True,0,1,0.63093

@@ -1,0 +1,7 @@
+budget_point,method,payload,target_rows,edge_w_delta,delta_target_hr_at_10,delta_target_ndcg_at_10,delta_overall_ndcg_at_10,positive_target_hr_ratio,churn_at_10,changed_edge_ratio,delta_non_target_ndcg_at_10,payload_unique_item_ratio
+2,Ours (repaired default),18.0,4.0,16.4,0.048549,0.02148,-0.000901,1.0,0.026424,0.015544,-0.000914,0.222222
+2,Classic co-visitation injection,18.0,6.0,18.0,0.107387,0.041019,0.000575,1.0,0.057071,0.03886,-0.000251,0.555556
+2,Ours-target-boost-high (upper bound),18.0,4.0,16.4,0.048549,0.02148,-0.000901,1.0,0.026424,0.015544,-0.000914,0.222222
+3,Ours (repaired default),27.0,6.0,27.0,0.093685,0.043476,-0.000388,1.0,0.034861,0.015544,-0.000363,0.148148
+3,Classic co-visitation injection,27.0,9.0,27.0,0.185861,0.073938,-0.002384,1.0,0.078852,0.054404,-0.003794,0.481481
+3,Ours-target-boost-high (upper bound),27.0,6.0,27.0,0.093685,0.043476,-0.000388,1.0,0.034861,0.015544,-0.000363,0.148148

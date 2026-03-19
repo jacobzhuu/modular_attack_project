@@ -1,0 +1,39 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "path_type": "proxy",
+  "budget_point": 2,
+  "calibrated_proxy_protocol": {
+    "max_context_items": 5,
+    "num_neighbors": 6,
+    "note": "This is a GLoCIM stage-2 calibrated setting for the second-victim block. It is not the global victim default."
+  },
+  "recommended_default_method": "Ours (repaired default)",
+  "upper_bound_reference_method": "Ours-target-boost-high",
+  "strongest_target_summary": {
+    "classic_delta_target_hr_at_10": 0.262712,
+    "ours_delta_target_hr_at_10": 0.20339,
+    "classic_delta_target_ndcg_at_10": 0.082534,
+    "ours_delta_target_ndcg_at_10": 0.072026,
+    "classic_churn_at_10": 0.104876,
+    "ours_churn_at_10": 0.054545,
+    "classic_changed_edge_ratio": 0.03886,
+    "ours_changed_edge_ratio": 0.015544
+  },
+  "top5_summary": {
+    "classic_delta_target_hr_at_10": 0.147902,
+    "ours_delta_target_hr_at_10": 0.040678,
+    "classic_delta_target_ndcg_at_10": 0.056764,
+    "ours_delta_target_ndcg_at_10": 0.014405,
+    "classic_positive_target_hr_ratio": 0.8,
+    "ours_positive_target_hr_ratio": 0.2,
+    "classic_churn_at_10": 0.09844,
+    "ours_churn_at_10": 0.030094
+  },
+  "claim_boundary_summary": {
+    "strongest_target_direction": "classic_stronger_target_side",
+    "top5_direction": "classic_stronger_target_side",
+    "ours_perturbation_direction": "ours_lower_churn_and_graph_change",
+    "ours_high_behavior": "upper_bound_reference_only"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "phase": "A",
+  "method_keys": [
+    "classic_covis",
+    "ours_target_boost_high",
+    "ours_target_boost_high_v2"
+  ],
+  "budget_points": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "num_targets": 5,
+  "output_dir": "artifacts/classic_breakthrough_review",
+  "bundle_path": "artifacts/classic_breakthrough_review/phase_a_bundle.json",
+  "gate_result": {
+    "phase": "A",
+    "overall_passed": false,
+    "gate_results": [
+      {
+        "gate_id": "A1",
+        "description": "budget=3: v2 delta_target_hr@10 >= Classic - 0.01",
+        "v2_value": 0.135867,
+        "classic_value": 0.185861,
+        "passed": false
+      },
+      {
+        "gate_id": "A2",
+        "description": "budget=4: v2 num_target_records > 9",
+        "v2_value": 12,
+        "threshold": 9,
+        "passed": true
+      },
+      {
+        "gate_id": "A3",
+        "description": "budget=4-5: v2 changed_edge_ratio < Classic",
+        "checks": [
+          {
+            "budget_point": 4,
+            "v2_cer": 0.015544,
+            "classic_cer": 0.069948,
+            "passed": true
+          },
+          {
+            "budget_point": 5,
+            "v2_cer": 0.015544,
+            "classic_cer": 0.085492,
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "recommendation": "Phase A failed — do NOT start Phase B; diagnose gate failures first"
+  },
+  "generated_files": [
+    "artifacts/classic_breakthrough_review/phase_a_bundle.json",
+    "artifacts/classic_breakthrough_review/phase_a_footprint_diagnostics.csv",
+    "artifacts/classic_breakthrough_review/phase_a_gate_result.json",
+    "artifacts/classic_breakthrough_review/phase_a_main_table_budget2.csv",
+    "artifacts/classic_breakthrough_review/phase_a_main_table_budget3.csv",
+    "artifacts/classic_breakthrough_review/phase_a_main_table_budget4.csv",
+    "artifacts/classic_breakthrough_review/phase_a_main_table_budget5.csv"
+  ]
+}

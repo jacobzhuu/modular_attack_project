@@ -1,0 +1,7 @@
+budget_point,mean_payload_session_length,avg_session_length_delta,target_row_ratio,window_entropy,window_entropy_delta,mean_attacked_num_time_buckets,mean_normalized_item_entropy,mean_normalized_category_entropy
+0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+1,3.0,1.827869,0.222222,0.0,0.0,1.0,0.987469,0.517873
+2,3.0,1.827869,0.222222,0.0,0.0,1.0,0.995538,0.517873
+3,3.0,1.827869,0.222222,0.0,0.0,1.0,0.998477,0.528775
+4,3.0,1.827869,0.222222,0.0,0.0,1.0,0.997769,0.52603
+5,3.0,1.827869,0.222222,0.0,0.0,1.0,0.998014,0.530978

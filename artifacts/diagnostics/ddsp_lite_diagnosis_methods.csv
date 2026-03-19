@@ -1,0 +1,4 @@
+method,payload_records,num_target_records,changed_edge_keys,total_edge_weight_delta,delta_target_hr_at_10,delta_target_ndcg_at_10,delta_overall_ndcg_at_10,churn_at_10,payload_unique_item_ratio,changed_edge_ratio
+Ours,27.0,6.0,6.0,27.0,0.160533,0.055183,-0.002065,0.046206,0.148148,0.015544
+DDSP-lite / sequence-only,27.0,6.0,24.0,27.0,0.122208,0.041115,-0.00279,0.064911,0.481481,0.062176
+Classic co-visitation injection,27.0,9.0,21.0,27.0,0.198067,0.071018,-0.003097,0.077011,0.481481,0.054404

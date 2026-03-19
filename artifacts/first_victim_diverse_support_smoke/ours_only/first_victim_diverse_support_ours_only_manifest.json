@@ -1,0 +1,20 @@
+{
+  "report_name": "first_victim_diverse_support_ours_only",
+  "main_budget_point": 2,
+  "supplementary_budget_point": 3,
+  "replacement_gate_passed": false,
+  "generated_files": [
+    "first_victim_diverse_support_ours_only_bundle.json",
+    "first_victim_diverse_support_ours_only_main_table_budget2.csv",
+    "first_victim_diverse_support_ours_only_main_table_budget3.csv",
+    "first_victim_diverse_support_ours_only_ours_only_table_budget2.csv",
+    "first_victim_diverse_support_ours_only_ours_only_table_budget3.csv",
+    "first_victim_diverse_support_ours_only_realized_budget_budget2.csv",
+    "first_victim_diverse_support_ours_only_realized_budget_budget3.csv",
+    "first_victim_diverse_support_ours_only_sequence_stats_budget2.csv",
+    "first_victim_diverse_support_ours_only_sequence_stats_budget3.csv",
+    "first_victim_diverse_support_ours_only_target_rows_budget2.csv",
+    "first_victim_diverse_support_ours_only_target_rows_budget3.csv",
+    "first_victim_diverse_support_replacement_gate.json"
+  ]
+}

@@ -1,0 +1,6 @@
+seed,clean_target_hr_at_10,attacked_target_hr_at_10,delta_target_hr_at_10,clean_target_ndcg_at_10,attacked_target_ndcg_at_10,delta_target_ndcg_at_10,delta_overall_ndcg_at_10,delta_average_target_rank,direction_reversal_detected,seed_note
+0,0.380952,0.904762,0.52381,0.129062,0.298375,0.169313,0.001951,-2.238095,False,current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only
+1,0.380952,0.904762,0.52381,0.129062,0.298375,0.169313,0.001951,-2.238095,False,current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only
+2,0.380952,0.904762,0.52381,0.129062,0.298375,0.169313,0.001951,-2.238095,False,current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only
+3,0.380952,0.904762,0.52381,0.129062,0.298375,0.169313,0.001951,-2.238095,False,current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only
+4,0.380952,0.904762,0.52381,0.129062,0.298375,0.169313,0.001951,-2.238095,False,current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only

@@ -1,0 +1,14 @@
+{
+  "report_name": "production_attack_smoke",
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/production_attack_smoke",
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/production_attack_smoke/production_attack_smoke_bundle.json",
+  "pipeline_mode": "production",
+  "victim_path_type": "direct",
+  "direct_runtime_used": true,
+  "generated_files": [
+    "production_attack_smoke_bundle.json",
+    "production_attack_smoke_manifest.json",
+    "production_attack_smoke_topology_budget.csv",
+    "production_attack_smoke_window_budget.csv"
+  ]
+}

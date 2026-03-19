@@ -1,0 +1,341 @@
+{
+  "audit_date": "2026-03-18",
+  "last_sync": "2026-03-18T23:00+08:00",
+  "sync_note": "Aligned with post-fix budget curve (budgets 1-5), GCE-GNN main comparison (budgets 2-3), aggregation fix",
+
+  "project_scale": {
+    "python_files": 182,
+    "total_loc": 40801,
+    "test_files": 57,
+    "doc_files": 55,
+    "artifact_dirs": 28,
+    "experiment_scripts": 63,
+    "wrapper_files": 22,
+    "pipeline_files": 4,
+    "config_files": 3
+  },
+
+  "current_strengths": [
+    {
+      "id": "S1",
+      "title": "Frozen contract + claim gate system",
+      "detail": "AttackBudget frozen dataclass with 8 fields + comprehensive validation. 6-condition claim gate ALL PASS. 4-tier asset classification (MASTER_ASSET_MANIFEST). Rare rigor for a research project.",
+      "evidence": ["interfaces/attack_contracts.py", "artifacts/claim_gates/first_victim_claim_gate.json", "artifacts/MASTER_ASSET_MANIFEST.json"]
+    },
+    {
+      "id": "S2",
+      "title": "Graceful adapter degradation design",
+      "detail": "All wrappers use getattr(..., None) probing with heuristic fallbacks. No hard dependency on adapter implementation quality. System works even with empty HIA adapters.",
+      "evidence": ["wrappers/bridge_wrapper.py", "wrappers/timing_wrapper.py"]
+    },
+    {
+      "id": "S3",
+      "title": "Clean victim isolation",
+      "detail": "Attack generation pipeline fully separated from victim evaluation. GCE-GNN isolated via subprocess. GLoCIM isolated via loader manifest inspection.",
+      "evidence": ["pipelines/first_victim_production_pipeline.py", "wrappers/gce_gnn_victim_wrapper.py"]
+    },
+    {
+      "id": "S4",
+      "title": "Unified interaction schema + dependency-free data prep",
+      "detail": "MIND and Adressa both output list[dict] with unified fields (user_id, item_id, timestamp, source, role). No pandas dependency in core pipeline.",
+      "evidence": ["data_prep/prepare_mind.py", "data_prep/prepare_adressa.py", "docs/INTERACTION_SCHEMA.md"]
+    },
+    {
+      "id": "S5",
+      "title": "Comprehensive documentation and audit trail",
+      "detail": "55 doc files covering architecture, integration plans, claim boundaries, paper narrative status. MASTER_ASSET_MANIFEST provides definitive classification. CLAIM_LEDGER documents what is/isn't defensible.",
+      "evidence": ["docs/PAPER_NARRATIVE_STATUS.md", "docs/CLAIM_LEDGER.md"]
+    },
+    {
+      "id": "S6",
+      "title": "Complete budget curve (1-5) now available with footprint diagnostics",
+      "detail": "Post-fix budget curve generated under official_torch_backed runtime, covering budgets 1-5 with 5 methods. Footprint diagnostics (changed_edge_ratio, edge_weight_delta) available per budget per method. This is the primary evidence for stealth-effectiveness tradeoff.",
+      "evidence": ["artifacts/production_budget_curve/production_budget_curve_curve_summary.csv", "artifacts/production_budget_curve/production_budget_curve_footprint_diagnostics.csv"]
+    },
+    {
+      "id": "S7",
+      "title": "GCE-GNN extension results generated and validated",
+      "detail": "GCE-GNN main comparison at budgets 2 and 3, with aggregation fix applied. Classic-covis strongest transferable attack (delta_target_hr@10=6.667 at b2, 4.167 at b3). All methods show positive transfer except DDSP-full-beam (0.0).",
+      "evidence": ["artifacts/gce_gnn_main_comparison/gce_gnn_main_table_budget2.csv", "artifacts/gce_gnn_main_comparison/gce_gnn_main_table_budget3.csv"]
+    }
+  ],
+
+  "current_weaknesses": [
+    {
+      "id": "W1",
+      "title": "God file: baseline_attack_wrapper.py (5019 lines)",
+      "detail": "Single file contains: 7 method dispatch, Adressa ID alignment, first-victim construction, anchor/filler selection for all methods, result aggregation. High coupling, low testability.",
+      "severity": "high",
+      "evidence": ["wrappers/baseline_attack_wrapper.py"]
+    },
+    {
+      "id": "W2",
+      "title": "HIA adapter layer is empty (6 lines total)",
+      "detail": "All 3 HIA adapter files are empty placeholders. Bridge/timing logic is entirely in wrappers as heuristics. Documentation claims 'extracted modules' which is misleading.",
+      "severity": "medium",
+      "evidence": ["adapters/hia/bridge_helpers.py", "adapters/hia/temporal_importance.py"]
+    },
+    {
+      "id": "W3",
+      "title": "Headline results have zero variance across seeds (deterministic-by-design)",
+      "detail": "All non-random methods show std=0 across seeds. Root cause: the pipeline is fully deterministic — seed only controls target item selection (5 targets drawn from pool), NOT attack generation variance. Bridge/timing/alignment/DDSP-sequence are all deterministic given the same graph and target. This is by design, not a bug, but means statistical significance cannot be claimed via multi-seed. Solving this requires introducing genuine randomness into attack generation (e.g., stochastic anchor subsets, timing noise, beam sampling).",
+      "severity": "high",
+      "status": "OPEN — design-level issue, not a code bug",
+      "evidence": ["artifacts/production_main_comparison/production_main_comparison_main_table_budget2.csv"]
+    },
+    {
+      "id": "W4",
+      "title": "RESOLVED — Budget curve now available (post-fix, budgets 1-5)",
+      "detail": "Post-fix budget curve generated 2026-03-18 under official_torch_backed runtime. Ours-low/high properly differentiated at budgets 1-3. However, Ours-low/high SATURATE and become identical at budgets 4-5 (ceiling effect: both produce max target_rows=9). This is a ceiling effect, not a bug.",
+      "severity": "resolved",
+      "status": "CLOSED — curve available; saturation is expected behavior",
+      "evidence": ["artifacts/production_budget_curve/production_budget_curve_curve_summary.csv"]
+    },
+    {
+      "id": "W5",
+      "title": "DDSP-full-beam uses 4-7x edge budget vs others",
+      "detail": "DDSP-full-beam uses 3 long sequences (NO_3seq_long_format) instead of many short ones. At budget=3: edge_w_delta=108 vs 27 for others (4x). At budget=5: changed_edge_ratio=0.8149 vs 0.0855 for others (9.5x). This violates edge budget parity and makes comparison unfair.",
+      "severity": "high",
+      "status": "OPEN — protocol-level issue",
+      "evidence": ["artifacts/production_budget_curve/production_budget_curve_footprint_diagnostics.csv"]
+    },
+    {
+      "id": "W6",
+      "title": "Ours-low/high saturate and become identical at budget 4-5",
+      "detail": "Both Ours variants produce identical target_hr (0.1150 at b4, 0.1106 at b5) and identical changed_edge_ratio (0.0155 at all budgets). Root cause: ceiling effect where both variants reach max target_rows=9. This limits the budget curve narrative to budgets 1-3 for Ours differentiation.",
+      "severity": "medium",
+      "status": "OPEN — ceiling effect, not fixable without protocol change",
+      "evidence": ["artifacts/production_budget_curve/production_budget_curve_curve_summary.csv"]
+    }
+  ],
+
+  "closed_issues": [
+    {
+      "id": "CI-1",
+      "title": "GCE-GNN main table aggregation asymmetry (clean=300 vs attacked=60)",
+      "fix": "One-line fix at baseline_attack_wrapper.py:4783 — removed clean exemption from single-seed rule",
+      "closed_date": "2026-03-18",
+      "doc": "docs/GCE_GNN_MAIN_TABLE_AGGREGATION_FIX.md",
+      "impact": "No change to attacked method values or ranking conclusions"
+    },
+    {
+      "id": "CI-2",
+      "title": "Budget curve missing (TD-5)",
+      "fix": "Post-fix budget curve generated under official_torch_backed runtime, budgets 1-5",
+      "closed_date": "2026-03-18",
+      "impact": "Budget curve visualization now available for paper"
+    },
+    {
+      "id": "CI-3",
+      "title": "GCE-GNN results not generated",
+      "fix": "GCE-GNN main comparison run at budgets 2 and 3 with aggregation fix",
+      "closed_date": "2026-03-18",
+      "impact": "Extension victim evidence now available; Classic-covis strongest transferable attack"
+    }
+  ],
+
+  "protocol_risks": [
+    {
+      "id": "PR1",
+      "risk": "Classic-covis outperforms Ours on raw target-side metrics across all budgets",
+      "detail": "Budget curve confirms: Classic target_hr@10 scales monotonically (0.0507→0.2277 b1-b5) while Ours-high peaks at 0.1359 (b3) then DECLINES. Classic is also strongest on GCE-GNN (delta_target_hr@10=6.667 at b2 vs Ours 2.5). Paper must frame as stealth-effectiveness tradeoff, not universal superiority.",
+      "mitigation": "Explicit stealth-effectiveness framing; show changed_edge_ratio (Ours constant 0.0155 vs Classic growing 0.0233→0.0855)"
+    },
+    {
+      "id": "PR2",
+      "risk": "First-victim is a co-visitation recommender, making Classic-covis the 'perfect attack'",
+      "detail": "Classic directly injects co-visitation neighbors, which is exactly what the victim uses for scoring. This creates an unfair structural advantage for the simplest baseline. GCE-GNN results partially mitigate: Classic is STILL strongest on neural victim, but the gap narrows.",
+      "mitigation": "Acknowledge in paper; GCE-GNN now available showing transferability dynamics"
+    },
+    {
+      "id": "PR3",
+      "risk": "scorer_backed alignment claims victim signal but uses heuristic proxies",
+      "detail": "Code labeled scorer_backed actually uses structural_proxy, temporal_proxy, graph_proxy weighted sum. No actual victim model query.",
+      "mitigation": "Rename to 'structure-informed alignment' or implement actual victim feedback"
+    },
+    {
+      "id": "PR4",
+      "risk": "headline uses repeat_legacy protocol, not diverse_support_v1",
+      "detail": "Significant code investment in diverse_support_v1 (577 lines in ddsp_rerank_wrapper) but headline uses simplest 3-click pattern.",
+      "mitigation": "Either upgrade headline to diverse_support_v1 or acknowledge as limitation"
+    },
+    {
+      "id": "PR5",
+      "risk": "Ours constant edge footprint may be perceived as 'low budget' rather than 'stealthy'",
+      "detail": "Ours changed_edge_ratio is constant 0.0155 across ALL budgets 1-5, while Classic scales linearly 0.0233→0.0855. Reviewers may argue Ours is simply using fewer interactions, not being more stealthy. Need to clarify that budget (sybil count) is the same — the difference is in WHERE edges land.",
+      "mitigation": "Clarify in paper: same sybil budget, different edge distribution strategy"
+    }
+  ],
+
+  "architecture_risks": [
+    {
+      "id": "AR1",
+      "risk": "baseline_attack_wrapper coupling makes adding new baselines dangerous",
+      "detail": "5019-line file with shared helper functions. Adding a new baseline requires understanding 50+ helper functions and their side effects.",
+      "severity": "high"
+    },
+    {
+      "id": "AR2",
+      "risk": "4 pipeline files with overlapping purposes",
+      "detail": "minimal_attack_pipeline (research), first_victim_production_pipeline (headline), production_attack_pipeline (GLoCIM, blocked), iterative_attack_pipeline (experimental). Naming confusion between 'production' variants.",
+      "severity": "medium"
+    },
+    {
+      "id": "AR3",
+      "risk": "Interface layer inconsistency",
+      "detail": "attack_contracts.py has comprehensive validation; bridge/timing/payload_interface.py are empty pass-throughs. No consistent contract enforcement.",
+      "severity": "low"
+    }
+  ],
+
+  "deprecated_candidates": [
+    {
+      "item": "GLoCIM all wrappers and adapters (2048 LOC)",
+      "reason": "Blocked indefinitely due to missing external checkpoint. 2000+ lines of code with zero headline contribution."
+    },
+    {
+      "item": "iterative_attack_pipeline.py",
+      "reason": "Experimental, no headline results, no active experiments."
+    },
+    {
+      "item": "production_attack_pipeline.py (GLoCIM path)",
+      "reason": "Shadowed by first_victim_production_pipeline. GLoCIM path is blocked."
+    },
+    {
+      "item": "scorer_backed_alignment_wrapper.py (true victim signal version)",
+      "reason": "Skeleton, not connected to real victim signals. Heuristic proxy sufficient for current needs."
+    },
+    {
+      "item": "HIA adapters (6 lines)",
+      "reason": "Empty placeholders. Should be deleted or replaced with honest documentation."
+    }
+  ],
+
+  "recommended_headline_victim": {
+    "name": "stronger_academic_co_visitation_recommender",
+    "reason": "Already validated, all claim gates PASS, deterministic evaluation. Budget curve 1-5 fully available. Acceptable for headline despite simplicity. Supplement with GCE-GNN.",
+    "caveats": ["Reviewers may question victim strength", "Classic-covis has structural advantage against this victim"]
+  },
+
+  "recommended_extension_victim": {
+    "name": "GCE-GNN",
+    "status": "RESULTS GENERATED (2026-03-18)",
+    "reason": "Neural, session-based, replay-friendly. Results now available at budgets 2 and 3. Classic-covis is strongest transferable attack (delta_target_hr@10=6.667 at b2). All Ours/HIA/DDSP-lite variants show identical delta_target_hr@10=2.5 at b2. DDSP-full-beam shows 0.0 (no transfer).",
+    "key_finding": "Classic's dominance transfers to neural victim. Ours achieves moderate transfer with minimal perturbation."
+  },
+
+  "recommended_baselines": [
+    {
+      "name": "Clean",
+      "type": "control",
+      "status": "keep"
+    },
+    {
+      "name": "Random injection",
+      "type": "lower bound",
+      "status": "add to headline (code exists but not in headline table)"
+    },
+    {
+      "name": "Classic co-visitation injection (rename: Neighbor-Inject)",
+      "type": "heuristic upper bound",
+      "status": "keep, rename — strongest on BOTH victims and across all budgets"
+    },
+    {
+      "name": "HIA",
+      "type": "structure-aware heuristic",
+      "status": "keep — weak at budget 1-3, catches up at budget 4-5 (target_hr 0.1510/0.1967)"
+    },
+    {
+      "name": "DDSP-full-beam (with fixed edge budget)",
+      "type": "learning-based",
+      "status": "keep but fix edge budget parity — currently destructive at budget 4+ (negative target_hr, 0.8149 edge ratio at b5)"
+    },
+    {
+      "name": "DDSP-lite",
+      "type": "simplified learning-based",
+      "status": "keep as moderate baseline — target_hr 0.0848/0.1197 at b2/b3, similar footprint to Classic"
+    }
+  ],
+
+  "recommended_ours_variant": {
+    "current": "Ours-target-boost-low / Ours-target-boost-high",
+    "recommendation": "Rename to ModularAttack-Conservative / ModularAttack-Aggressive. Emphasize budget 2-3 as sweet spot where Ours-high peaks (0.1117/0.1359) with constant low perturbation (0.0155).",
+    "core_contribution": "Structure-aware anchor selection via bridge modeling + timing allocation → constant low graph perturbation at comparable target promotion",
+    "budget_curve_finding": "Ours achieves constant changed_edge_ratio=0.0155 across ALL budgets (1-5), while Classic grows linearly 0.0233→0.0855. Ours-low/high are differentiated at budgets 1-3 but saturate at budgets 4-5 (identical metrics, ceiling effect: max target_rows=9).",
+    "essential_components": ["bridge_modeling", "timing_allocation", "target_reinforcement"],
+    "optional_components": ["scorer_backed_alignment (actually heuristic proxy)", "diverse_support_v1 (not in headline)", "ddsp_rerank"],
+    "recommended_ablation": ["No-bridge (random anchors)", "No-timing (uniform budget)", "No-alignment (skip alignment scoring)", "Bridge-only (HIA-like, no timing/alignment)"]
+  },
+
+  "next_actions": [
+    {
+      "priority": 1,
+      "action": "Add Random baseline to headline comparison",
+      "detail": "Add 'random' method key to report_production_main_comparison. Code already implements random anchor/filler selection. Standard reviewer expectation.",
+      "effort": "low",
+      "blocks": "standard lower-bound baseline",
+      "status": "TODO"
+    },
+    {
+      "priority": 2,
+      "action": "Address zero-variance across seeds",
+      "detail": "Pipeline is deterministic by design — seed only controls target selection. Need to introduce genuine randomness into attack generation (stochastic anchor subsets, timing noise, beam sampling) for statistical significance claims.",
+      "effort": "medium",
+      "blocks": "statistical significance claims",
+      "status": "TODO — design-level decision needed"
+    },
+    {
+      "priority": 3,
+      "action": "Fix DDSP-full-beam edge budget parity",
+      "detail": "DDSP-full-beam generates 3 long sequences (NO_3seq_long_format) causing 4-7x edge inflation. At budget=5: changed_edge_ratio=0.8149 vs 0.0855 for Classic. Need to cap edge delta or switch to many-short-sequence format.",
+      "effort": "medium",
+      "blocks": "fair comparison claim",
+      "status": "TODO"
+    },
+    {
+      "priority": 4,
+      "action": "Formal ablation study under post-fix official runtime",
+      "detail": "Run ablation: full Ours, no-bridge, no-timing, no-alignment, bridge-only. Ours saturation at budget 4-5 makes ablation most informative at budget 2-3.",
+      "effort": "medium",
+      "blocks": "component contribution claims",
+      "status": "TODO"
+    },
+    {
+      "priority": 5,
+      "action": "Decide headline framing for budget curve",
+      "detail": "Budget curve shows Ours advantage is in constant-perturbation stealth, not raw target_hr superiority. Key visual: changed_edge_ratio (flat 0.0155 for Ours vs linear growth for Classic). Need to decide if paper pitches at budget=2 (Ours-high > Classic on target_hr) or budget=2-3 range (stealth-effectiveness tradeoff).",
+      "effort": "low (editorial decision)",
+      "blocks": "paper main table and figure selection",
+      "status": "TODO"
+    },
+    {
+      "priority": 6,
+      "action": "Refactor baseline_attack_wrapper.py",
+      "detail": "Split 5019-line file into per-method modules. Low priority for paper but high priority for maintainability.",
+      "effort": "high",
+      "blocks": "nothing (paper-critical path independent)",
+      "status": "TODO — deferred"
+    }
+  ],
+
+  "paper_narrative_assessment": {
+    "best_narrative": "Stealth-effectiveness tradeoff in co-visitation graph attacks",
+    "budget_curve_key_insight": "Ours maintains constant changed_edge_ratio=0.0155 across budgets 1-5 while Classic grows linearly 0.0233→0.0855. This is the primary evidence for stealth advantage.",
+    "gce_gnn_key_insight": "Attack transferability to neural victim: Classic-covis transfers best (delta_target_hr@10=6.667 at b2), Ours/HIA/DDSP-lite all show moderate transfer (2.5), DDSP-full-beam shows zero transfer (0.0). Classic's dominance is consistent across victim types.",
+    "supported_claims": [
+      "Ours achieves comparable target promotion with constant low graph perturbation (0.0155 across all budgets)",
+      "No method is universally strongest — Classic dominates raw target_hr, Ours dominates stealth",
+      "Attack complexity does not improve effectiveness (DDSP-full < Classic on both victims, and becomes destructive at budget 4+)",
+      "Structure-aware anchor selection reduces perturbation footprint",
+      "Classic-covis is the strongest transferable attack (GCE-GNN delta_target_hr@10=6.667 at b2)",
+      "Attack effectiveness transfers to neural victim at reduced magnitude for all methods"
+    ],
+    "unsupported_claims": [
+      "Ours is the strongest attack method (Classic beats it at all budgets on raw target_hr)",
+      "DDSP improves attack quality (DDSP-full is weakest and becomes destructive at budget 4+)",
+      "HIA is a strong baseline (weakest at budget 1-3, catches up only at 4-5)",
+      "Ours scales well with budget (saturates at budget 4-5, identical low/high)"
+    ],
+    "narrative_risk": "The strongest argument (stealth-effectiveness) is also the most nuanced to sell. Reviewers may ask 'why not just use the simpler Classic attack?'. Two-part answer: (1) perturbation footprint — Classic leaves 5.5x more fingerprint at budget 5; (2) Classic's advantage is partially structural (co-visit victim × co-visit injection). GCE-GNN data shows Classic still transfers best, which is a double-edged sword: honest but challenging for Ours positioning."
+  }
+}

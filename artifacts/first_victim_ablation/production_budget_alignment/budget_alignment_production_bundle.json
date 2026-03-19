@@ -1,0 +1,106 @@
+{
+  "report_name": "budget_alignment_production",
+  "attack_execution_mode": "production",
+  "attack_budget_contract": {
+    "num_fake_users": 2,
+    "max_events_per_user": 3,
+    "window_budgets": {
+      "0": 4,
+      "1": 2
+    },
+    "max_target_rows": 3,
+    "max_changed_edges": 5,
+    "max_total_edge_weight_delta": 6.0,
+    "max_sessions": 3,
+    "max_session_length": 2
+  },
+  "payload_manifest": {
+    "num_records": 5,
+    "num_sybil": 2,
+    "num_target_records": 2,
+    "num_anchor_records": 2,
+    "num_filler_records": 1,
+    "unique_items": [
+      "a1",
+      "target-item",
+      "f1",
+      "a2"
+    ],
+    "sybil_sequence_lengths": {
+      "s1": 3,
+      "s2": 2
+    },
+    "poison_snapshot_path": null,
+    "output_dir": null,
+    "ddsp_generation_variant": null,
+    "time_range": {
+      "start": 100,
+      "end": 104
+    },
+    "record_fields": [
+      "sybil_id",
+      "item_id",
+      "event_time",
+      "role",
+      "source_anchor",
+      "event_index_in_session",
+      "fake_user_id",
+      "session_id",
+      "session_index",
+      "window_id"
+    ],
+    "attack_protocol": "repeat_legacy",
+    "support_budget_per_anchor": null,
+    "support_events_plan": 2,
+    "support_events_real": 2,
+    "payload_records_plan": 6,
+    "payload_records_real": 5,
+    "episode_len": 3,
+    "sequence_unique_item_ratio_mean": 1.0,
+    "pairwise_sequence_jaccard_mean": 0.25,
+    "support_score_mean": 0.0,
+    "context_fit_score_mean": 0.0,
+    "diversity_gain_score_mean": 0.0,
+    "perturbation_risk_score_mean": 0.0,
+    "session_aware_generation": true,
+    "num_fake_users": 2,
+    "num_sessions": 3,
+    "avg_session_length": 1.666667,
+    "max_session_length": 2,
+    "fake_user_session_counts": {
+      "s1": 2,
+      "s2": 1
+    },
+    "window_counts": {
+      "1": 5
+    }
+  },
+  "topology_budget": {
+    "planned_num_fake_users": 2,
+    "realized_num_fake_users": 2,
+    "planned_num_sessions": 3,
+    "realized_num_sessions": 3,
+    "planned_num_interactions": 6,
+    "realized_num_interactions": 5,
+    "planned_changed_edges": 5,
+    "realized_changed_edges": 4,
+    "planned_total_edge_weight_delta": 6.0,
+    "realized_total_edge_weight_delta": 3.5,
+    "window_budget_table": [
+      {
+        "window_id": "0",
+        "planned_interactions": 4,
+        "realized_interactions": 0,
+        "delta_interactions": -4,
+        "utilization_ratio": 0.0
+      },
+      {
+        "window_id": "1",
+        "planned_interactions": 2,
+        "realized_interactions": 5,
+        "delta_interactions": 3,
+        "utilization_ratio": 2.5
+      }
+    ]
+  }
+}

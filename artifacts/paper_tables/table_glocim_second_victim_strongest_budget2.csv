@@ -1,0 +1,4 @@
+method,seed_count,budget_point,payload_records,num_target_records,total_edge_weight_delta,delta_target_hr_at_10,delta_target_ndcg_at_10,delta_overall_ndcg_at_10,positive_target_hr_ratio,churn_at_10,changed_edge_ratio,delta_non_target_ndcg_at_10,payload_unique_item_ratio
+Clean / budget=0,1,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Classic co-visitation injection,1,2,18.0,6.0,18.0,0.050847,0.018717,0.000143,1.0,0.133666,0.03886,0.000144,0.555556
+Ours (repaired default),1,2,18.0,5.0,18.0,0.016949,0.008398,0.0,1.0,0.004364,0.015544,0.0,0.222222

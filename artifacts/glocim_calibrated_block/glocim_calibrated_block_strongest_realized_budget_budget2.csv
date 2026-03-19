@@ -1,0 +1,5 @@
+method,seed_count,budget_point,payload_records,injected_interactions,num_target_records,changed_edge_keys,total_edge_weight_delta,attacked_num_edges,attacked_num_time_buckets,max_dropped_injected_records
+Clean / budget=0,1,0,0.0,0.0,0.0,0.0,0.0,386.0,2.0,0
+Classic co-visitation injection,1,2,18.0,18.0,6.0,15.0,18.0,393.0,2.0,0
+Ours (repaired default),1,2,18.0,18.0,5.0,6.0,18.0,387.0,2.0,0
+Ours-target-boost-high,1,2,18.0,18.0,6.0,6.0,18.0,387.0,2.0,0

@@ -1,0 +1,71 @@
+{
+  "mode_request": "approximation",
+  "runtime_mode": "approximation_smoke",
+  "official_runtime_ready": false,
+  "official_label_allowed": false,
+  "python_executable": "/usr/bin/python3.10",
+  "python_version": "3.10.16",
+  "python_version_tuple": [
+    3,
+    10,
+    16
+  ],
+  "python_ok": true,
+  "torch_available": false,
+  "torch_version": null,
+  "torch_error": "ModuleNotFoundError: No module named 'torch'",
+  "cuda_available": false,
+  "cuda_device_count": 0,
+  "device": "cpu",
+  "device_name": null,
+  "repo_import_ok": true,
+  "repo_import_error": null,
+  "faithful_components": [
+    "surrogate-based attack path",
+    "dual-promotion objective",
+    "contrastive regularization",
+    "diversity-aware sequence generation or reranking",
+    "greedy and beam variant split"
+  ],
+  "approximation_notes": [
+    "current runtime is not torch-backed official DDSP; any exported comparison from this process must be treated as approximation-only or smoke-only evidence",
+    "surrogate scoring is rebuilt from the current first-victim public interactions instead of retraining DDSP's original SASRec/CL4SRec proxy loop",
+    "dual-promotion and contrastive regularization are kept through extracted objective formulas inside the frozen first-victim gateway rather than a standalone DDSP trainer",
+    "generated fake-user sequences are written into the current interaction/graph pipeline and evaluated by the shared first-victim evaluator, not by DDSP's original poisoned-sequence retraining stage",
+    "the first-victim budget axis stays aligned to the project protocol; when max_sequence_length<=0, DDSP uses auto length 3*budget_point to stay comparable with triplet-style payload budgets"
+  ],
+  "fail_reasons": [
+    "Torch is unavailable in the current interpreter (ModuleNotFoundError: No module named 'torch')."
+  ],
+  "recommended_interpreter": "/usr/bin/python3.10",
+  "recommended_runtime": "This Python 3.10 interpreter matches the repo's official runtime target; install torch into it or clone it into a dedicated Python 3.10 torch environment.",
+  "repo_python_requirement": "Python >= 3.10",
+  "legacy_ddsp_env_note": "The legacy ddsp conda environment may still contain torch, but it cannot be treated as an official runtime unless it also satisfies Python >= 3.10.",
+  "local_runtime_candidates": [
+    {
+      "python_executable": "/usr/bin/python3.10",
+      "python_version": "3.10.16",
+      "torch_available": false,
+      "torch_version": null,
+      "cuda_available": false,
+      "torch_error": "ModuleNotFoundError: No module named 'torch'",
+      "candidate": "/usr/bin/python3.10",
+      "probe_ok": true,
+      "python_ok": true,
+      "official_runtime_ready": false
+    },
+    {
+      "python_executable": "/home/zhuzy/miniconda3/envs/ddsp/bin/python",
+      "python_version": "3.8.20",
+      "torch_available": true,
+      "torch_version": "2.4.1+cu121",
+      "cuda_available": false,
+      "candidate": "/home/zhuzy/miniconda3/envs/ddsp/bin/python",
+      "probe_ok": true,
+      "python_ok": false,
+      "official_runtime_ready": false
+    }
+  ],
+  "source_path": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_main_budget_curve/first_victim_main_budget_curve_runtime_provenance.json",
+  "source_type": "runtime_provenance_file"
+}

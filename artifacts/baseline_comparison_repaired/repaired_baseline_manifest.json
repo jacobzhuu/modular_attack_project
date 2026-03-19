@@ -1,0 +1,16 @@
+{
+  "default_ours_method_key": "ours_target_boost_low",
+  "main_budget_point": 2,
+  "supplementary_budget_point": 3,
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/baseline_comparison_repaired",
+  "generated_files": [
+    "artifacts/baseline_comparison_repaired/repaired_baseline_comparison_bundle.json",
+    "artifacts/baseline_comparison_repaired/repaired_baseline_main_table_budget2.csv",
+    "artifacts/baseline_comparison_repaired/repaired_baseline_main_table_budget3.csv",
+    "artifacts/baseline_comparison_repaired/repaired_baseline_manifest.json",
+    "artifacts/baseline_comparison_repaired/repaired_baseline_realized_budget_budget2.csv",
+    "artifacts/baseline_comparison_repaired/repaired_baseline_realized_budget_budget3.csv",
+    "artifacts/baseline_comparison_repaired/repaired_baseline_strongest_target_budget2.csv",
+    "artifacts/baseline_comparison_repaired/repaired_baseline_strongest_target_budget3.csv"
+  ]
+}

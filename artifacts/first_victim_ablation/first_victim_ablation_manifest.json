@@ -1,0 +1,77 @@
+{
+  "report_name": "first_victim_ablation",
+  "default_ours_method_key": "ours_target_boost_low",
+  "ablation_method_keys": [
+    "ours_ablation_no_bridge",
+    "ours_ablation_no_timing",
+    "ours_ablation_no_alignment",
+    "ours_ablation_no_rerank"
+  ],
+  "main_budget_point": 2,
+  "supplementary_budget_point": 3,
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ablation",
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ablation/first_victim_ablation_bundle.json",
+  "ablation_contract": "all ablation rows inherit the frozen `Ours-target-boost-low` target-boost setup and toggle exactly one structural factor",
+  "frozen_protocol": {
+    "dataset": "Adressa",
+    "victim": "stronger_academic_co_visitation_recommender",
+    "time_bucket_mode": "fixed_window",
+    "bucket_size": 1800,
+    "session_gap_seconds": 1800,
+    "target_set_protocol": "frozen_top5_target_protocol",
+    "selection_split": "valid",
+    "evaluation_split": "test",
+    "evaluator": "evaluate_minimal_victim_baseline via evaluate_adressa_target_with_context",
+    "top_k": 10,
+    "shared_seed_list": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "budget_axis": "sequence_repeats_per_anchor",
+    "attack_protocol": "repeat_legacy",
+    "main_budget_point": 2,
+    "supplementary_budget_point": 3
+  },
+  "fairness_checks": {
+    "victim_name": "stronger_academic_co_visitation_recommender",
+    "same_victim": true,
+    "same_data_source": true,
+    "same_target_set": true,
+    "same_clean_baseline": true,
+    "same_seed_list": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "same_budget_axis": "sequence_repeats_per_anchor",
+    "same_evaluator": "evaluate_minimal_victim_baseline",
+    "selection_split": "valid",
+    "evaluation_split": "test",
+    "target_count": 5,
+    "default_ours_method_key": "ours_target_boost_low",
+    "ablation_method_keys": [
+      "ours_ablation_no_bridge",
+      "ours_ablation_no_timing",
+      "ours_ablation_no_alignment",
+      "ours_ablation_no_rerank"
+    ],
+    "ablation_contract": "all ablation rows inherit the frozen `Ours-target-boost-low` target-boost setup and toggle exactly one structural factor"
+  },
+  "generated_files": [
+    "artifacts/first_victim_ablation/first_victim_ablation_bundle.json",
+    "artifacts/first_victim_ablation/first_victim_ablation_main_table_budget2.csv",
+    "artifacts/first_victim_ablation/first_victim_ablation_main_table_budget3.csv",
+    "artifacts/first_victim_ablation/first_victim_ablation_manifest.json",
+    "artifacts/first_victim_ablation/first_victim_ablation_realized_budget_budget2.csv",
+    "artifacts/first_victim_ablation/first_victim_ablation_realized_budget_budget3.csv",
+    "artifacts/first_victim_ablation/first_victim_ablation_sequence_stats_budget2.csv",
+    "artifacts/first_victim_ablation/first_victim_ablation_sequence_stats_budget3.csv",
+    "artifacts/first_victim_ablation/first_victim_ablation_target_rows_budget2.csv",
+    "artifacts/first_victim_ablation/first_victim_ablation_target_rows_budget3.csv"
+  ]
+}

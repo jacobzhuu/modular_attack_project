@@ -1,0 +1,3 @@
+round_index,round_scale,input_interaction_count,injected_interaction_count,realized_num_interactions,realized_num_sessions,realized_changed_edges,realized_total_edge_weight_delta,delta_target_hr_at_k,delta_target_ndcg_at_k,delta_overall_ndcg_at_k,mean_top_k_churn_at_k,victim_path_type,direct_runtime_used
+1,1.0,6,6,6,4,3,4.0,1.0,0.63093,0.63093,0.5,proxy,False
+2,1.25,12,6,6,4,2,2.0,0.0,0.0,0.0,0.0,proxy,False

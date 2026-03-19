@@ -1,0 +1,10 @@
+{
+  "graph_mode": "co_visit_item_item",
+  "time_bucket_mode": "fixed_window",
+  "bucket_size": 3600,
+  "deduplicate": true,
+  "symmetric": true,
+  "allow_self_loops": false,
+  "min_edge_weight": 1,
+  "injected_time_alignment_mode": "anchor_event_time"
+}

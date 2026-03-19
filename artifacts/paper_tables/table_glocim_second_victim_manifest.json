@@ -1,0 +1,12 @@
+{
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/paper_tables",
+  "generated_files": [
+    "table_glocim_second_victim_strongest_budget2.csv",
+    "table_glocim_second_victim_top5_budget2.csv",
+    "table_glocim_second_victim_operating_points_budget2.csv",
+    "table_glocim_second_victim_same_target_rows_budget2.csv",
+    "table_glocim_second_victim_per_target_top5_budget2.csv",
+    "table_glocim_second_victim_proxy_calibration_budget2.csv",
+    "table_glocim_second_victim_summary.json"
+  ]
+}

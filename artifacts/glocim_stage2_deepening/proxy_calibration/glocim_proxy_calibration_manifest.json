@@ -1,0 +1,11 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "path_type": "proxy",
+  "budget_point": 2,
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/glocim_stage2_deepening/proxy_calibration",
+  "generated_files": [
+    "glocim_proxy_calibration_bundle.json",
+    "glocim_proxy_calibration_grid_budget2.csv"
+  ]
+}

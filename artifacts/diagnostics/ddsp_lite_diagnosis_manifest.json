@@ -1,0 +1,8 @@
+{
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/diagnostics",
+  "generated_files": [
+    "artifacts/diagnostics/ddsp_lite_diagnosis.json",
+    "artifacts/diagnostics/ddsp_lite_diagnosis_methods.csv",
+    "artifacts/diagnostics/ddsp_lite_diagnosis_comparison.csv"
+  ]
+}

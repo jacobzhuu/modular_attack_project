@@ -1,0 +1,82 @@
+[
+  {
+    "field": "dataset",
+    "value": "Adressa",
+    "notes": "single mainline dataset for the current paper draft"
+  },
+  {
+    "field": "victim",
+    "value": "stronger academic co-visitation recommender",
+    "notes": "A stronger academic co-visitation recommender that first constructs formal item-to-item top-N candidate lists from the user's history, then aggregates them into a shortlist and performs recency-weighted similarity reranking."
+  },
+  {
+    "field": "graph_mode",
+    "value": "co_visit_item_item",
+    "notes": "frozen graph builder mode"
+  },
+  {
+    "field": "time_bucket_mode",
+    "value": "fixed_window",
+    "notes": "frozen time bucketing"
+  },
+  {
+    "field": "bucket_size",
+    "value": "1800",
+    "notes": "Adressa default"
+  },
+  {
+    "field": "session_gap_seconds",
+    "value": "1800",
+    "notes": "Adressa default"
+  },
+  {
+    "field": "candidate_universe_size",
+    "value": "74",
+    "notes": "uniquely matched processed ids only"
+  },
+  {
+    "field": "alignment_match_rate",
+    "value": "0.880952",
+    "notes": "raw -> processed conservative alignment"
+  },
+  {
+    "field": "unresolved_raw_items",
+    "value": "10",
+    "notes": "explicitly excluded from victim universe"
+  },
+  {
+    "field": "target_set_size",
+    "value": "5",
+    "notes": "top-N targets under the frozen rule"
+  },
+  {
+    "field": "budget_axis",
+    "value": "sequence_repeats_per_anchor",
+    "notes": "single audited budget axis"
+  },
+  {
+    "field": "budget_points",
+    "value": "0|1|2|3|4|5",
+    "notes": "main-paper budget curve"
+  },
+  {
+    "field": "seed_stability_seeds",
+    "value": "0|1|2|3|4",
+    "notes": "used only for stability check, not budget sweep"
+  },
+  {
+    "field": "target_selection_rule",
+    "value": "uniquely matched processed ids with valid positive support and clean TargetHR@10 < 0.5",
+    "notes": "ranked by clean frequency and positive support"
+  },
+  {
+    "field": "current_operating_region",
+    "value": "1|2|3|4|5",
+    "notes": "selected the lowest budget points that retain at least 40% of the maximum TargetNDCG gain while keeping OverallNDCG loss and Top-K churn modest"
+  },
+  {
+    "field": "seed_stability_direction_reversal",
+    "value": "False",
+    "notes": "false means no sign flip under recorded seeds"
+  }
+]

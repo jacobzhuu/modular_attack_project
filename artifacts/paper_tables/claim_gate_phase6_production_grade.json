@@ -1,0 +1,101 @@
+{
+  "gate_name": "phase6_production_grade_claim_gate",
+  "passed": false,
+  "evaluation_basis": "headline_evidence_only",
+  "evaluation_note": "Gate evaluated against headline evidence (main comparison baselines), not production pipeline smoke. Previous version incorrectly passed by mixing production-smoke evidence with headline-gate conditions.",
+  "failed_conditions": [
+    "direct_runtime_reproducible",
+    "scorer_backed_alignment_replaced_placeholder",
+    "production_graph_assets_source_of_truth"
+  ],
+  "conditions": [
+    {
+      "condition_id": "direct_runtime_reproducible",
+      "description": "direct runtime 已稳定可复现",
+      "passed": false,
+      "evidence": {
+        "headline_victim": "stronger_academic_co_visitation_recommender",
+        "headline_victim_is_direct_runtime": false,
+        "headline_victim_type": "built_in_co_visit_proxy",
+        "glocim_direct_runtime_available": false,
+        "glocim_direct_runtime_blocker": "external_checkpoint_not_present",
+        "production_pipeline_smoke_uses_proxy_fallback": true,
+        "official_runtime_ready": false
+      }
+    },
+    {
+      "condition_id": "scorer_backed_alignment_replaced_placeholder",
+      "description": "scorer-backed alignment 已替代 placeholder",
+      "passed": false,
+      "evidence": {
+        "headline_methods": [
+          "Ours-target-boost-low",
+          "DDSP-full-beam"
+        ],
+        "headline_alignment_modes": [
+          "heuristic",
+          "None"
+        ],
+        "scorer_backed_wrapper_exists": true,
+        "scorer_backed_wrapper_is_placeholder": false,
+        "scorer_backed_wrapper_signals": [
+          "target_anchor_logit_lift_estimate",
+          "target_embedding_proximity",
+          "local_graph_influence_estimate"
+        ],
+        "headline_uses_scorer_backed": false,
+        "blocker": "headline_baselines_not_migrated_to_scorer_backed"
+      }
+    },
+    {
+      "condition_id": "production_graph_assets_source_of_truth",
+      "description": "production graph assets 已成为主路径 source of truth",
+      "passed": false,
+      "evidence": {
+        "headline_methods": [
+          "Ours-target-boost-low",
+          "DDSP-full-beam",
+          "Classic-covis",
+          "Clean"
+        ],
+        "headline_graph_source": "minimal_proxy_co_visit_item_item",
+        "headline_graph_builder": "wrappers/graph_builder_wrapper.py",
+        "headline_graph_tier": "minimal_proxy",
+        "production_graph_builder_exists": true,
+        "production_graph_builder_file": "wrappers/production_graph_builder.py",
+        "headline_uses_production_assets": false,
+        "blocker": "headline_baselines_not_migrated_to_production_graph_assets"
+      }
+    },
+    {
+      "condition_id": "realized_budget_4d_coverage",
+      "description": "realized budget 已覆盖 interaction / session / edge / window 四维",
+      "passed": true,
+      "evidence": {
+        "headline_method": "Ours-target-boost-low",
+        "has_interaction_budget": true,
+        "has_session_budget": true,
+        "has_edge_budget": true,
+        "has_window_budget": true
+      }
+    },
+    {
+      "condition_id": "headline_evidence_without_glocim_proxy_victim",
+      "description": "结果不再依赖 glocim_proxy_victim 作为 headline evidence",
+      "passed": true,
+      "evidence": {
+        "main_victim_name": "stronger_academic_co_visitation_recommender",
+        "main_headline_victims": [],
+        "glocim_proxy_used_as_headline": false
+      }
+    }
+  ],
+  "headline_budget_point": 2,
+  "headline_method": "Ours-target-boost-low",
+  "correction_log": {
+    "previous_gate_passed": true,
+    "corrected_gate_passed": false,
+    "correction_date": "2026-03-16",
+    "correction_reason": "Previous gate evaluated production pipeline smoke as passing evidence for headline-gate conditions. Corrected to evaluate only headline evidence path."
+  }
+}

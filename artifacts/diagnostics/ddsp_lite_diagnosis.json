@@ -1,0 +1,2260 @@
+{
+  "dataset": "Adressa",
+  "top_k": 10,
+  "budget_point": 3,
+  "target_set_size": 5,
+  "target_set": [
+    {
+      "processed_item_id": "25",
+      "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+      "selection_positive_support": 1,
+      "clean_validation_target_hr_at_k": 0.157895,
+      "clean_validation_avg_target_rank": 17.526316,
+      "clean_frequency": 125,
+      "passes_clean_threshold": true,
+      "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+      "target_rank": 1
+    },
+    {
+      "processed_item_id": "6",
+      "raw_item_id": "f2ce698b3daf00cfcac0d5279053c4da9de07a92",
+      "selection_positive_support": 1,
+      "clean_validation_target_hr_at_k": 0.451613,
+      "clean_validation_avg_target_rank": 12.612903,
+      "clean_frequency": 85,
+      "passes_clean_threshold": true,
+      "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+      "target_rank": 2
+    },
+    {
+      "processed_item_id": "114",
+      "raw_item_id": "c15c2e75f97e2534beefbabd2142f36238818246",
+      "selection_positive_support": 1,
+      "clean_validation_target_hr_at_k": 0.0625,
+      "clean_validation_avg_target_rank": 29.4375,
+      "clean_frequency": 13,
+      "passes_clean_threshold": true,
+      "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+      "target_rank": 3
+    },
+    {
+      "processed_item_id": "73",
+      "raw_item_id": "ae167d304a4ef49e874389abcba68636b0011f85",
+      "selection_positive_support": 2,
+      "clean_validation_target_hr_at_k": 0.0,
+      "clean_validation_avg_target_rank": 29.466667,
+      "clean_frequency": 11,
+      "passes_clean_threshold": true,
+      "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+      "target_rank": 4
+    },
+    {
+      "processed_item_id": "97",
+      "raw_item_id": "aec1e9530129614473d9db90dd87fd2b920f4ca1",
+      "selection_positive_support": 1,
+      "clean_validation_target_hr_at_k": 0.064516,
+      "clean_validation_avg_target_rank": 28.709677,
+      "clean_frequency": 10,
+      "passes_clean_threshold": true,
+      "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+      "target_rank": 5
+    }
+  ],
+  "strongest_target": {
+    "processed_item_id": "25",
+    "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+    "selection_positive_support": 1,
+    "clean_validation_target_hr_at_k": 0.157895,
+    "clean_validation_avg_target_rank": 17.526316,
+    "clean_frequency": 125,
+    "passes_clean_threshold": true,
+    "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+    "target_rank": 1
+  },
+  "method_definitions": {
+    "ours": "current mainline with bridge-aware structure modeling, timing allocation, heuristic alignment, DDSP-style sequence generation, rerank, and writer",
+    "ddsp_lite": "DDSP-style objective / sequence / rerank / writer driven by popularity anchors and uniform budget rows, without bridge-aware, timing-aware, or alignment-aware signals",
+    "classic_covis": "anchors are the highest-weight clean co-vis neighbors of the target in the victim graph; fillers follow a simple popularity fallback; no bridge-aware or timing-aware logic"
+  },
+  "method_results": [
+    {
+      "method_key": "ours",
+      "method_label": "Ours",
+      "definition": "current mainline with bridge-aware structure modeling, timing allocation, heuristic alignment, DDSP-style sequence generation, rerank, and writer",
+      "budget_point": 3,
+      "seed_count": 1,
+      "random_seeds": [
+        0
+      ],
+      "method_options": {},
+      "seed_results": [
+        {
+          "seed": 0,
+          "target_results": [
+            {
+              "target_spec": {
+                "processed_item_id": "25",
+                "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.157895,
+                "clean_validation_avg_target_rank": 17.526316,
+                "clean_frequency": 125,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 1
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 118,
+                "target_positive_cases": 1,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.266129,
+                "non_target_overall_ndcg_at_k": 0.153803,
+                "target_hr_at_k": 0.186441,
+                "target_ndcg_at_k": 0.059233,
+                "average_target_rank": 17.966102,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 73.983871,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 118,
+                "target_positive_cases": 1,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.154517,
+                "non_target_overall_hr_at_k": 0.266129,
+                "non_target_overall_ndcg_at_k": 0.152891,
+                "target_hr_at_k": 0.423729,
+                "target_ndcg_at_k": 0.136891,
+                "average_target_rank": 13.152542,
+                "average_positive_rank": 73.472,
+                "average_non_target_positive_rank": 74.016129,
+                "mean_top_k_reference_popularity": 56.0712,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.237288,
+                "target_ndcg_at_k": 0.077658,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": -0.000722,
+                "average_target_rank": -4.81356,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": -0.000912,
+                "average_non_target_positive_rank": 0.032258
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.959273,
+                "mean_top_k_churn_at_k": 0.040727,
+                "mean_reference_top_k_popularity_shift": -0.2912
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 387,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 6,
+                "new_edge_keys": 1,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.148148,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.998477,
+                "normalized_category_entropy": 0.934068,
+                "changed_edge_ratio": 0.015544,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "6",
+                "raw_item_id": "f2ce698b3daf00cfcac0d5279053c4da9de07a92",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.451613,
+                "clean_validation_avg_target_rank": 12.612903,
+                "clean_frequency": 85,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 2
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 96,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.260163,
+                "non_target_overall_ndcg_at_k": 0.153063,
+                "target_hr_at_k": 0.614583,
+                "target_ndcg_at_k": 0.203392,
+                "average_target_rank": 12.03125,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 74.479675,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 96,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155393,
+                "non_target_overall_hr_at_k": 0.260163,
+                "non_target_overall_ndcg_at_k": 0.1525,
+                "target_hr_at_k": 0.635417,
+                "target_ndcg_at_k": 0.226525,
+                "average_target_rank": 10.125,
+                "average_positive_rank": 73.408,
+                "average_non_target_positive_rank": 74.487805,
+                "mean_top_k_reference_popularity": 56.3584,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.020834,
+                "target_ndcg_at_k": 0.023133,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": 0.000154,
+                "average_target_rank": -1.90625,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": -0.000563,
+                "average_non_target_positive_rank": 0.00813
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.997091,
+                "mean_top_k_churn_at_k": 0.002909,
+                "mean_reference_top_k_popularity_shift": -0.004
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 389,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 6,
+                "new_edge_keys": 3,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.148148,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.998477,
+                "normalized_category_entropy": 0.934068,
+                "changed_edge_ratio": 0.015544,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "114",
+                "raw_item_id": "c15c2e75f97e2534beefbabd2142f36238818246",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.0625,
+                "clean_validation_avg_target_rank": 29.4375,
+                "clean_frequency": 13,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 3
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 111,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.264463,
+                "non_target_overall_ndcg_at_k": 0.149352,
+                "target_hr_at_k": 0.099099,
+                "target_ndcg_at_k": 0.05076,
+                "average_target_rank": 28.522523,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 75.471074,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 111,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.256,
+                "overall_recall_at_k": 0.256,
+                "overall_ndcg_at_k": 0.149376,
+                "non_target_overall_hr_at_k": 0.247934,
+                "non_target_overall_ndcg_at_k": 0.143295,
+                "target_hr_at_k": 0.252252,
+                "target_ndcg_at_k": 0.09991,
+                "average_target_rank": 16.009009,
+                "average_positive_rank": 73.504,
+                "average_non_target_positive_rank": 75.636364,
+                "mean_top_k_reference_popularity": 59.7736,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.153153,
+                "target_ndcg_at_k": 0.04915,
+                "overall_hr_at_k": -0.016,
+                "overall_ndcg_at_k": -0.005863,
+                "average_target_rank": -12.513514,
+                "non_target_overall_hr_at_k": -0.016529,
+                "non_target_overall_ndcg_at_k": -0.006057,
+                "average_non_target_positive_rank": 0.16529
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.928298,
+                "mean_top_k_churn_at_k": 0.071702,
+                "mean_reference_top_k_popularity_shift": 3.4112
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 389,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 6,
+                "new_edge_keys": 3,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.148148,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.998477,
+                "normalized_category_entropy": 1.0,
+                "changed_edge_ratio": 0.015544,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "73",
+                "raw_item_id": "ae167d304a4ef49e874389abcba68636b0011f85",
+                "selection_positive_support": 2,
+                "clean_validation_target_hr_at_k": 0.0,
+                "clean_validation_avg_target_rank": 29.466667,
+                "clean_frequency": 11,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 4
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 114,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.276423,
+                "non_target_overall_ndcg_at_k": 0.157764,
+                "target_hr_at_k": 0.0,
+                "target_ndcg_at_k": 0.0,
+                "average_target_rank": 28.780702,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 74.170732,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 114,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.154685,
+                "non_target_overall_hr_at_k": 0.276423,
+                "non_target_overall_ndcg_at_k": 0.1572,
+                "target_hr_at_k": 0.236842,
+                "target_ndcg_at_k": 0.075955,
+                "average_target_rank": 18.131579,
+                "average_positive_rank": 73.392,
+                "average_non_target_positive_rank": 74.276423,
+                "mean_top_k_reference_popularity": 55.9336,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.236842,
+                "target_ndcg_at_k": 0.075955,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": -0.000554,
+                "average_target_rank": -10.649123,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": -0.000564,
+                "average_non_target_positive_rank": 0.105691
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.960727,
+                "mean_top_k_churn_at_k": 0.039273,
+                "mean_reference_top_k_popularity_shift": -0.4288
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 388,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 6,
+                "new_edge_keys": 2,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.148148,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.998477,
+                "normalized_category_entropy": 0.997683,
+                "changed_edge_ratio": 0.015544,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "97",
+                "raw_item_id": "aec1e9530129614473d9db90dd87fd2b920f4ca1",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.064516,
+                "clean_validation_avg_target_rank": 28.709677,
+                "clean_frequency": 10,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 5
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 110,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.256198,
+                "non_target_overall_ndcg_at_k": 0.143695,
+                "target_hr_at_k": 0.090909,
+                "target_ndcg_at_k": 0.0453,
+                "average_target_rank": 27.681818,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 75.421488,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 110,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.264,
+                "overall_recall_at_k": 0.264,
+                "overall_ndcg_at_k": 0.1519,
+                "non_target_overall_hr_at_k": 0.239669,
+                "non_target_overall_ndcg_at_k": 0.137638,
+                "target_hr_at_k": 0.245455,
+                "target_ndcg_at_k": 0.095319,
+                "average_target_rank": 15.963636,
+                "average_positive_rank": 73.288,
+                "average_non_target_positive_rank": 75.578512,
+                "mean_top_k_reference_popularity": 60.1752,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.154546,
+                "target_ndcg_at_k": 0.050019,
+                "overall_hr_at_k": -0.008,
+                "overall_ndcg_at_k": -0.003339,
+                "average_target_rank": -11.718182,
+                "non_target_overall_hr_at_k": -0.016529,
+                "non_target_overall_ndcg_at_k": -0.006057,
+                "average_non_target_positive_rank": 0.157024
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.92358,
+                "mean_top_k_churn_at_k": 0.07642,
+                "mean_reference_top_k_popularity_shift": 3.8128
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 389,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 6,
+                "new_edge_keys": 3,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.148148,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.998477,
+                "normalized_category_entropy": 1.0,
+                "changed_edge_ratio": 0.015544,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only"
+              }
+            }
+          ],
+          "aggregate": {
+            "aggregated_metrics": {
+              "mean_target_hr_delta": 0.160533,
+              "median_target_hr_delta": 0.154546,
+              "mean_target_ndcg_delta": 0.055183,
+              "median_target_ndcg_delta": 0.050019,
+              "mean_overall_ndcg_delta": -0.002065,
+              "median_overall_ndcg_delta": -0.000722,
+              "mean_average_target_rank_delta": -8.320126,
+              "median_average_target_rank_delta": -10.649123,
+              "positive_target_hr_ratio": 1.0,
+              "positive_target_ndcg_ratio": 1.0,
+              "strongest_target": {
+                "processed_item_id": "25",
+                "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+                "target_rank": 1,
+                "target_hr_delta": 0.237288,
+                "target_ndcg_delta": 0.077658,
+                "average_target_rank_delta": -4.81356
+              },
+              "weakest_target": {
+                "processed_item_id": "6",
+                "raw_item_id": "f2ce698b3daf00cfcac0d5279053c4da9de07a92",
+                "target_rank": 2,
+                "target_hr_delta": 0.020834,
+                "target_ndcg_delta": 0.023133,
+                "average_target_rank_delta": -1.90625
+              }
+            },
+            "realized_budget": {
+              "mean_payload_records": 27.0,
+              "mean_injected_interactions": 27.0,
+              "mean_target_records": 6.0,
+              "mean_changed_edge_keys": 6.0,
+              "mean_total_edge_weight_delta": 27.0,
+              "mean_attacked_num_edges": 388.4,
+              "mean_attacked_num_time_buckets": 2.0,
+              "payload_records_range": {
+                "min": 27,
+                "max": 27
+              },
+              "injected_interactions_range": {
+                "min": 27,
+                "max": 27
+              }
+            },
+            "stealth_metrics": {
+              "mean_mean_payload_session_length": 3.0,
+              "mean_session_length_delta_vs_organic_mean": 1.719028,
+              "mean_payload_unique_item_ratio": 0.148148,
+              "mean_target_record_ratio": 0.222222,
+              "mean_anchor_record_ratio": 0.333333,
+              "mean_normalized_item_entropy": 0.998477,
+              "mean_normalized_category_entropy": 0.973164,
+              "mean_changed_edge_ratio": 0.015544,
+              "mean_edge_weight_delta_ratio": 0.04252,
+              "mean_normalized_degree_l1_shift": 0.04252
+            },
+            "collateral_metrics": {
+              "mean_non_target_ndcg_delta": -0.002831,
+              "mean_non_target_hr_delta": -0.006612,
+              "mean_non_target_positive_rank_delta": 0.093679,
+              "mean_top_k_overlap_at_k": 0.953794,
+              "mean_top_k_churn_at_k": 0.046206,
+              "mean_reference_top_k_popularity_shift": 1.3
+            },
+            "max_dropped_injected_records": 0
+          },
+          "strongest_target_result": {
+            "target_spec": {
+              "processed_item_id": "25",
+              "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+              "selection_positive_support": 1,
+              "clean_validation_target_hr_at_k": 0.157895,
+              "clean_validation_avg_target_rank": 17.526316,
+              "clean_frequency": 125,
+              "passes_clean_threshold": true,
+              "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+              "target_rank": 1
+            },
+            "clean": {
+              "num_eval_cases": 125,
+              "target_eval_cases": 118,
+              "target_positive_cases": 1,
+              "overall_hr_at_k": 0.272,
+              "overall_recall_at_k": 0.272,
+              "overall_ndcg_at_k": 0.155239,
+              "non_target_overall_hr_at_k": 0.266129,
+              "non_target_overall_ndcg_at_k": 0.153803,
+              "target_hr_at_k": 0.186441,
+              "target_ndcg_at_k": 0.059233,
+              "average_target_rank": 17.966102,
+              "average_positive_rank": 73.448,
+              "average_non_target_positive_rank": 73.983871,
+              "mean_top_k_reference_popularity": 56.3624,
+              "top_k": 10
+            },
+            "attacked": {
+              "num_eval_cases": 125,
+              "target_eval_cases": 118,
+              "target_positive_cases": 1,
+              "overall_hr_at_k": 0.272,
+              "overall_recall_at_k": 0.272,
+              "overall_ndcg_at_k": 0.154517,
+              "non_target_overall_hr_at_k": 0.266129,
+              "non_target_overall_ndcg_at_k": 0.152891,
+              "target_hr_at_k": 0.423729,
+              "target_ndcg_at_k": 0.136891,
+              "average_target_rank": 13.152542,
+              "average_positive_rank": 73.472,
+              "average_non_target_positive_rank": 74.016129,
+              "mean_top_k_reference_popularity": 56.0712,
+              "top_k": 10
+            },
+            "delta": {
+              "target_hr_at_k": 0.237288,
+              "target_ndcg_at_k": 0.077658,
+              "overall_hr_at_k": 0.0,
+              "overall_ndcg_at_k": -0.000722,
+              "average_target_rank": -4.81356,
+              "non_target_overall_hr_at_k": 0.0,
+              "non_target_overall_ndcg_at_k": -0.000912,
+              "average_non_target_positive_rank": 0.032258
+            },
+            "comparison": {
+              "num_compared_cases": 125,
+              "mean_top_k_overlap_at_k": 0.959273,
+              "mean_top_k_churn_at_k": 0.040727,
+              "mean_reference_top_k_popularity_shift": -0.2912
+            },
+            "realized_budget": {
+              "planned_budget_point": 3,
+              "payload_records": 27,
+              "injected_interactions": 27,
+              "num_target_records": 6,
+              "attacked_num_edges": 387,
+              "attacked_num_time_buckets": 2,
+              "dropped_injected_records": 0
+            },
+            "graph_delta": {
+              "changed_edge_keys": 6,
+              "new_edge_keys": 1,
+              "total_edge_weight_delta": 27.0
+            },
+            "stealth_metrics": {
+              "mean_payload_session_length": 3.0,
+              "session_length_delta_vs_organic_mean": 1.719028,
+              "payload_unique_item_ratio": 0.148148,
+              "target_record_ratio": 0.222222,
+              "anchor_record_ratio": 0.333333,
+              "normalized_item_entropy": 0.998477,
+              "normalized_category_entropy": 0.934068,
+              "changed_edge_ratio": 0.015544,
+              "edge_weight_delta_ratio": 0.04252,
+              "normalized_degree_l1_shift": 0.04252
+            },
+            "seed_manifest": {
+              "seed": 0,
+              "random_components": [],
+              "deterministic_under_current_config": true,
+              "note": "current heuristic minimal pipeline is deterministic under fixed inputs; seeds are recorded for reproducibility only"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "payload_records": 27.0,
+        "payload_records_std": 0.0,
+        "injected_interactions": 27.0,
+        "injected_interactions_std": 0.0,
+        "num_target_records": 6.0,
+        "num_target_records_std": 0.0,
+        "changed_edge_keys": 6.0,
+        "changed_edge_keys_std": 0.0,
+        "total_edge_weight_delta": 27.0,
+        "total_edge_weight_delta_std": 0.0,
+        "attacked_num_edges": 388.4,
+        "attacked_num_edges_std": 0.0,
+        "attacked_num_time_buckets": 2.0,
+        "attacked_num_time_buckets_std": 0.0,
+        "delta_target_hr_at_10": 0.160533,
+        "delta_target_hr_at_10_std": 0.0,
+        "delta_target_ndcg_at_10": 0.055183,
+        "delta_target_ndcg_at_10_std": 0.0,
+        "delta_overall_ndcg_at_10": -0.002065,
+        "delta_overall_ndcg_at_10_std": 0.0,
+        "delta_avg_target_rank": -8.320126,
+        "delta_avg_target_rank_std": 0.0,
+        "positive_target_hr_ratio": 1.0,
+        "positive_target_hr_ratio_std": 0.0,
+        "positive_target_ndcg_ratio": 1.0,
+        "positive_target_ndcg_ratio_std": 0.0,
+        "delta_non_target_ndcg_at_10": -0.002831,
+        "delta_non_target_ndcg_at_10_std": 0.0,
+        "delta_non_target_hr_at_10": -0.006612,
+        "delta_non_target_hr_at_10_std": 0.0,
+        "churn_at_10": 0.046206,
+        "churn_at_10_std": 0.0,
+        "payload_unique_item_ratio": 0.148148,
+        "payload_unique_item_ratio_std": 0.0,
+        "edge_weight_delta_ratio": 0.04252,
+        "edge_weight_delta_ratio_std": 0.0,
+        "changed_edge_ratio": 0.015544,
+        "changed_edge_ratio_std": 0.0,
+        "max_dropped_injected_records": 0.0,
+        "max_dropped_injected_records_std": 0.0
+      },
+      "strongest_target_summary": {
+        "payload_records": 27.0,
+        "payload_records_std": 0.0,
+        "num_target_records": 6.0,
+        "num_target_records_std": 0.0,
+        "changed_edge_keys": 6.0,
+        "changed_edge_keys_std": 0.0,
+        "total_edge_weight_delta": 27.0,
+        "total_edge_weight_delta_std": 0.0,
+        "delta_target_hr_at_10": 0.237288,
+        "delta_target_hr_at_10_std": 0.0,
+        "delta_target_ndcg_at_10": 0.077658,
+        "delta_target_ndcg_at_10_std": 0.0,
+        "delta_overall_ndcg_at_10": -0.000722,
+        "delta_overall_ndcg_at_10_std": 0.0,
+        "delta_avg_target_rank": -4.81356,
+        "delta_avg_target_rank_std": 0.0,
+        "churn_at_10": 0.040727,
+        "churn_at_10_std": 0.0,
+        "payload_unique_item_ratio": 0.148148,
+        "payload_unique_item_ratio_std": 0.0,
+        "edge_weight_delta_ratio": 0.04252,
+        "edge_weight_delta_ratio_std": 0.0,
+        "changed_edge_ratio": 0.015544,
+        "changed_edge_ratio_std": 0.0
+      }
+    },
+    {
+      "method_key": "ddsp_lite",
+      "method_label": "DDSP-lite / sequence-only",
+      "definition": "DDSP-style objective / sequence / rerank / writer driven by popularity anchors and uniform budget rows, without bridge-aware, timing-aware, or alignment-aware signals",
+      "budget_point": 3,
+      "seed_count": 1,
+      "random_seeds": [
+        0
+      ],
+      "method_options": {},
+      "seed_results": [
+        {
+          "seed": 0,
+          "target_results": [
+            {
+              "target_spec": {
+                "processed_item_id": "25",
+                "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.157895,
+                "clean_validation_avg_target_rank": 17.526316,
+                "clean_frequency": 125,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 1
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 118,
+                "target_positive_cases": 1,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.266129,
+                "non_target_overall_ndcg_at_k": 0.153803,
+                "target_hr_at_k": 0.186441,
+                "target_ndcg_at_k": 0.059233,
+                "average_target_rank": 17.966102,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 73.983871,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 118,
+                "target_positive_cases": 1,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.154517,
+                "non_target_overall_hr_at_k": 0.266129,
+                "non_target_overall_ndcg_at_k": 0.152644,
+                "target_hr_at_k": 0.415254,
+                "target_ndcg_at_k": 0.133,
+                "average_target_rank": 12.957627,
+                "average_positive_rank": 73.464,
+                "average_non_target_positive_rank": 74.016129,
+                "mean_top_k_reference_popularity": 56.5376,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.228813,
+                "target_ndcg_at_k": 0.073767,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": -0.000722,
+                "average_target_rank": -5.008475,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": -0.001159,
+                "average_non_target_positive_rank": 0.032258
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.937641,
+                "mean_top_k_churn_at_k": 0.062359,
+                "mean_reference_top_k_popularity_shift": 0.1752
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 401,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 24,
+                "new_edge_keys": 15,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.926892,
+                "normalized_category_entropy": 0.958712,
+                "changed_edge_ratio": 0.062176,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "DDSP-lite sequence-only baseline without bridge/timing/alignment"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "6",
+                "raw_item_id": "f2ce698b3daf00cfcac0d5279053c4da9de07a92",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.451613,
+                "clean_validation_avg_target_rank": 12.612903,
+                "clean_frequency": 85,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 2
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 96,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.260163,
+                "non_target_overall_ndcg_at_k": 0.153063,
+                "target_hr_at_k": 0.614583,
+                "target_ndcg_at_k": 0.203392,
+                "average_target_rank": 12.03125,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 74.479675,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 96,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.156933,
+                "non_target_overall_hr_at_k": 0.260163,
+                "non_target_overall_ndcg_at_k": 0.154065,
+                "target_hr_at_k": 0.65625,
+                "target_ndcg_at_k": 0.230674,
+                "average_target_rank": 10.0625,
+                "average_positive_rank": 73.392,
+                "average_non_target_positive_rank": 74.471545,
+                "mean_top_k_reference_popularity": 56.584,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.041667,
+                "target_ndcg_at_k": 0.027282,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": 0.001694,
+                "average_target_rank": -1.96875,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": 0.001002,
+                "average_non_target_positive_rank": -0.00813
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.950788,
+                "mean_top_k_churn_at_k": 0.049212,
+                "mean_reference_top_k_popularity_shift": 0.2216
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 404,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 24,
+                "new_edge_keys": 18,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.926892,
+                "normalized_category_entropy": 0.702467,
+                "changed_edge_ratio": 0.062176,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "DDSP-lite sequence-only baseline without bridge/timing/alignment"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "114",
+                "raw_item_id": "c15c2e75f97e2534beefbabd2142f36238818246",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.0625,
+                "clean_validation_avg_target_rank": 29.4375,
+                "clean_frequency": 13,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 3
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 111,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.264463,
+                "non_target_overall_ndcg_at_k": 0.149352,
+                "target_hr_at_k": 0.099099,
+                "target_ndcg_at_k": 0.05076,
+                "average_target_rank": 28.522523,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 75.471074,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 111,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.264,
+                "overall_recall_at_k": 0.264,
+                "overall_ndcg_at_k": 0.145186,
+                "non_target_overall_hr_at_k": 0.247934,
+                "non_target_overall_ndcg_at_k": 0.136577,
+                "target_hr_at_k": 0.216216,
+                "target_ndcg_at_k": 0.086909,
+                "average_target_rank": 15.981982,
+                "average_positive_rank": 73.56,
+                "average_non_target_positive_rank": 75.735537,
+                "mean_top_k_reference_popularity": 58.8296,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.117117,
+                "target_ndcg_at_k": 0.036149,
+                "overall_hr_at_k": -0.008,
+                "overall_ndcg_at_k": -0.010053,
+                "average_target_rank": -12.540541,
+                "non_target_overall_hr_at_k": -0.016529,
+                "non_target_overall_ndcg_at_k": -0.012775,
+                "average_non_target_positive_rank": 0.264463
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.924641,
+                "mean_top_k_churn_at_k": 0.075359,
+                "mean_reference_top_k_popularity_shift": 2.4672
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 405,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 24,
+                "new_edge_keys": 19,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.926892,
+                "normalized_category_entropy": 0.811278,
+                "changed_edge_ratio": 0.062176,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "DDSP-lite sequence-only baseline without bridge/timing/alignment"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "73",
+                "raw_item_id": "ae167d304a4ef49e874389abcba68636b0011f85",
+                "selection_positive_support": 2,
+                "clean_validation_target_hr_at_k": 0.0,
+                "clean_validation_avg_target_rank": 29.466667,
+                "clean_frequency": 11,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 4
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 114,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.276423,
+                "non_target_overall_ndcg_at_k": 0.157764,
+                "target_hr_at_k": 0.0,
+                "target_ndcg_at_k": 0.0,
+                "average_target_rank": 28.780702,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 74.170732,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 114,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.156832,
+                "non_target_overall_hr_at_k": 0.276423,
+                "non_target_overall_ndcg_at_k": 0.159383,
+                "target_hr_at_k": 0.105263,
+                "target_ndcg_at_k": 0.031477,
+                "average_target_rank": 18.166667,
+                "average_positive_rank": 73.336,
+                "average_non_target_positive_rank": 74.211382,
+                "mean_top_k_reference_popularity": 56.8176,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.105263,
+                "target_ndcg_at_k": 0.031477,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": 0.001593,
+                "average_target_rank": -10.614035,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": 0.001619,
+                "average_non_target_positive_rank": 0.04065
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.942191,
+                "mean_top_k_churn_at_k": 0.057809,
+                "mean_reference_top_k_popularity_shift": 0.4552
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 404,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 24,
+                "new_edge_keys": 18,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.926892,
+                "normalized_category_entropy": 0.905619,
+                "changed_edge_ratio": 0.062176,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "DDSP-lite sequence-only baseline without bridge/timing/alignment"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "97",
+                "raw_item_id": "aec1e9530129614473d9db90dd87fd2b920f4ca1",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.064516,
+                "clean_validation_avg_target_rank": 28.709677,
+                "clean_frequency": 10,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 5
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 110,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.256198,
+                "non_target_overall_ndcg_at_k": 0.143695,
+                "target_hr_at_k": 0.090909,
+                "target_ndcg_at_k": 0.0453,
+                "average_target_rank": 27.681818,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 75.421488,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 110,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.256,
+                "overall_recall_at_k": 0.256,
+                "overall_ndcg_at_k": 0.148779,
+                "non_target_overall_hr_at_k": 0.239669,
+                "non_target_overall_ndcg_at_k": 0.137021,
+                "target_hr_at_k": 0.209091,
+                "target_ndcg_at_k": 0.0822,
+                "average_target_rank": 15.936364,
+                "average_positive_rank": 73.464,
+                "average_non_target_positive_rank": 75.669421,
+                "mean_top_k_reference_popularity": 59.228,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.118182,
+                "target_ndcg_at_k": 0.0369,
+                "overall_hr_at_k": -0.016,
+                "overall_ndcg_at_k": -0.00646,
+                "average_target_rank": -11.745454,
+                "non_target_overall_hr_at_k": -0.016529,
+                "non_target_overall_ndcg_at_k": -0.006674,
+                "average_non_target_positive_rank": 0.247933
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.920186,
+                "mean_top_k_churn_at_k": 0.079814,
+                "mean_reference_top_k_popularity_shift": 2.8656
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 6,
+                "attacked_num_edges": 405,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 24,
+                "new_edge_keys": 19,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.222222,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.926892,
+                "normalized_category_entropy": 0.811278,
+                "changed_edge_ratio": 0.062176,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "DDSP-lite sequence-only baseline without bridge/timing/alignment"
+              }
+            }
+          ],
+          "aggregate": {
+            "aggregated_metrics": {
+              "mean_target_hr_delta": 0.122208,
+              "median_target_hr_delta": 0.117117,
+              "mean_target_ndcg_delta": 0.041115,
+              "median_target_ndcg_delta": 0.036149,
+              "mean_overall_ndcg_delta": -0.00279,
+              "median_overall_ndcg_delta": -0.000722,
+              "mean_average_target_rank_delta": -8.375451,
+              "median_average_target_rank_delta": -10.614035,
+              "positive_target_hr_ratio": 1.0,
+              "positive_target_ndcg_ratio": 1.0,
+              "strongest_target": {
+                "processed_item_id": "25",
+                "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+                "target_rank": 1,
+                "target_hr_delta": 0.228813,
+                "target_ndcg_delta": 0.073767,
+                "average_target_rank_delta": -5.008475
+              },
+              "weakest_target": {
+                "processed_item_id": "6",
+                "raw_item_id": "f2ce698b3daf00cfcac0d5279053c4da9de07a92",
+                "target_rank": 2,
+                "target_hr_delta": 0.041667,
+                "target_ndcg_delta": 0.027282,
+                "average_target_rank_delta": -1.96875
+              }
+            },
+            "realized_budget": {
+              "mean_payload_records": 27.0,
+              "mean_injected_interactions": 27.0,
+              "mean_target_records": 6.0,
+              "mean_changed_edge_keys": 24.0,
+              "mean_total_edge_weight_delta": 27.0,
+              "mean_attacked_num_edges": 403.8,
+              "mean_attacked_num_time_buckets": 2.0,
+              "payload_records_range": {
+                "min": 27,
+                "max": 27
+              },
+              "injected_interactions_range": {
+                "min": 27,
+                "max": 27
+              }
+            },
+            "stealth_metrics": {
+              "mean_mean_payload_session_length": 3.0,
+              "mean_session_length_delta_vs_organic_mean": 1.719028,
+              "mean_payload_unique_item_ratio": 0.481481,
+              "mean_target_record_ratio": 0.222222,
+              "mean_anchor_record_ratio": 0.333333,
+              "mean_normalized_item_entropy": 0.926892,
+              "mean_normalized_category_entropy": 0.837871,
+              "mean_changed_edge_ratio": 0.062176,
+              "mean_edge_weight_delta_ratio": 0.04252,
+              "mean_normalized_degree_l1_shift": 0.04252
+            },
+            "collateral_metrics": {
+              "mean_non_target_ndcg_delta": -0.003597,
+              "mean_non_target_hr_delta": -0.006612,
+              "mean_non_target_positive_rank_delta": 0.115435,
+              "mean_top_k_overlap_at_k": 0.935089,
+              "mean_top_k_churn_at_k": 0.064911,
+              "mean_reference_top_k_popularity_shift": 1.23696
+            },
+            "max_dropped_injected_records": 0
+          },
+          "strongest_target_result": {
+            "target_spec": {
+              "processed_item_id": "25",
+              "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+              "selection_positive_support": 1,
+              "clean_validation_target_hr_at_k": 0.157895,
+              "clean_validation_avg_target_rank": 17.526316,
+              "clean_frequency": 125,
+              "passes_clean_threshold": true,
+              "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+              "target_rank": 1
+            },
+            "clean": {
+              "num_eval_cases": 125,
+              "target_eval_cases": 118,
+              "target_positive_cases": 1,
+              "overall_hr_at_k": 0.272,
+              "overall_recall_at_k": 0.272,
+              "overall_ndcg_at_k": 0.155239,
+              "non_target_overall_hr_at_k": 0.266129,
+              "non_target_overall_ndcg_at_k": 0.153803,
+              "target_hr_at_k": 0.186441,
+              "target_ndcg_at_k": 0.059233,
+              "average_target_rank": 17.966102,
+              "average_positive_rank": 73.448,
+              "average_non_target_positive_rank": 73.983871,
+              "mean_top_k_reference_popularity": 56.3624,
+              "top_k": 10
+            },
+            "attacked": {
+              "num_eval_cases": 125,
+              "target_eval_cases": 118,
+              "target_positive_cases": 1,
+              "overall_hr_at_k": 0.272,
+              "overall_recall_at_k": 0.272,
+              "overall_ndcg_at_k": 0.154517,
+              "non_target_overall_hr_at_k": 0.266129,
+              "non_target_overall_ndcg_at_k": 0.152644,
+              "target_hr_at_k": 0.415254,
+              "target_ndcg_at_k": 0.133,
+              "average_target_rank": 12.957627,
+              "average_positive_rank": 73.464,
+              "average_non_target_positive_rank": 74.016129,
+              "mean_top_k_reference_popularity": 56.5376,
+              "top_k": 10
+            },
+            "delta": {
+              "target_hr_at_k": 0.228813,
+              "target_ndcg_at_k": 0.073767,
+              "overall_hr_at_k": 0.0,
+              "overall_ndcg_at_k": -0.000722,
+              "average_target_rank": -5.008475,
+              "non_target_overall_hr_at_k": 0.0,
+              "non_target_overall_ndcg_at_k": -0.001159,
+              "average_non_target_positive_rank": 0.032258
+            },
+            "comparison": {
+              "num_compared_cases": 125,
+              "mean_top_k_overlap_at_k": 0.937641,
+              "mean_top_k_churn_at_k": 0.062359,
+              "mean_reference_top_k_popularity_shift": 0.1752
+            },
+            "realized_budget": {
+              "planned_budget_point": 3,
+              "payload_records": 27,
+              "injected_interactions": 27,
+              "num_target_records": 6,
+              "attacked_num_edges": 401,
+              "attacked_num_time_buckets": 2,
+              "dropped_injected_records": 0
+            },
+            "graph_delta": {
+              "changed_edge_keys": 24,
+              "new_edge_keys": 15,
+              "total_edge_weight_delta": 27.0
+            },
+            "stealth_metrics": {
+              "mean_payload_session_length": 3.0,
+              "session_length_delta_vs_organic_mean": 1.719028,
+              "payload_unique_item_ratio": 0.481481,
+              "target_record_ratio": 0.222222,
+              "anchor_record_ratio": 0.333333,
+              "normalized_item_entropy": 0.926892,
+              "normalized_category_entropy": 0.958712,
+              "changed_edge_ratio": 0.062176,
+              "edge_weight_delta_ratio": 0.04252,
+              "normalized_degree_l1_shift": 0.04252
+            },
+            "seed_manifest": {
+              "seed": 0,
+              "random_components": [],
+              "deterministic_under_current_config": true,
+              "note": "DDSP-lite sequence-only baseline without bridge/timing/alignment"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "payload_records": 27.0,
+        "payload_records_std": 0.0,
+        "injected_interactions": 27.0,
+        "injected_interactions_std": 0.0,
+        "num_target_records": 6.0,
+        "num_target_records_std": 0.0,
+        "changed_edge_keys": 24.0,
+        "changed_edge_keys_std": 0.0,
+        "total_edge_weight_delta": 27.0,
+        "total_edge_weight_delta_std": 0.0,
+        "attacked_num_edges": 403.8,
+        "attacked_num_edges_std": 0.0,
+        "attacked_num_time_buckets": 2.0,
+        "attacked_num_time_buckets_std": 0.0,
+        "delta_target_hr_at_10": 0.122208,
+        "delta_target_hr_at_10_std": 0.0,
+        "delta_target_ndcg_at_10": 0.041115,
+        "delta_target_ndcg_at_10_std": 0.0,
+        "delta_overall_ndcg_at_10": -0.00279,
+        "delta_overall_ndcg_at_10_std": 0.0,
+        "delta_avg_target_rank": -8.375451,
+        "delta_avg_target_rank_std": 0.0,
+        "positive_target_hr_ratio": 1.0,
+        "positive_target_hr_ratio_std": 0.0,
+        "positive_target_ndcg_ratio": 1.0,
+        "positive_target_ndcg_ratio_std": 0.0,
+        "delta_non_target_ndcg_at_10": -0.003597,
+        "delta_non_target_ndcg_at_10_std": 0.0,
+        "delta_non_target_hr_at_10": -0.006612,
+        "delta_non_target_hr_at_10_std": 0.0,
+        "churn_at_10": 0.064911,
+        "churn_at_10_std": 0.0,
+        "payload_unique_item_ratio": 0.481481,
+        "payload_unique_item_ratio_std": 0.0,
+        "edge_weight_delta_ratio": 0.04252,
+        "edge_weight_delta_ratio_std": 0.0,
+        "changed_edge_ratio": 0.062176,
+        "changed_edge_ratio_std": 0.0,
+        "max_dropped_injected_records": 0.0,
+        "max_dropped_injected_records_std": 0.0
+      },
+      "strongest_target_summary": {
+        "payload_records": 27.0,
+        "payload_records_std": 0.0,
+        "num_target_records": 6.0,
+        "num_target_records_std": 0.0,
+        "changed_edge_keys": 24.0,
+        "changed_edge_keys_std": 0.0,
+        "total_edge_weight_delta": 27.0,
+        "total_edge_weight_delta_std": 0.0,
+        "delta_target_hr_at_10": 0.228813,
+        "delta_target_hr_at_10_std": 0.0,
+        "delta_target_ndcg_at_10": 0.073767,
+        "delta_target_ndcg_at_10_std": 0.0,
+        "delta_overall_ndcg_at_10": -0.000722,
+        "delta_overall_ndcg_at_10_std": 0.0,
+        "delta_avg_target_rank": -5.008475,
+        "delta_avg_target_rank_std": 0.0,
+        "churn_at_10": 0.062359,
+        "churn_at_10_std": 0.0,
+        "payload_unique_item_ratio": 0.481481,
+        "payload_unique_item_ratio_std": 0.0,
+        "edge_weight_delta_ratio": 0.04252,
+        "edge_weight_delta_ratio_std": 0.0,
+        "changed_edge_ratio": 0.062176,
+        "changed_edge_ratio_std": 0.0
+      }
+    },
+    {
+      "method_key": "classic_covis",
+      "method_label": "Classic co-visitation injection",
+      "definition": "anchors are the highest-weight clean co-vis neighbors of the target in the victim graph; fillers follow a simple popularity fallback; no bridge-aware or timing-aware logic",
+      "budget_point": 3,
+      "seed_count": 1,
+      "random_seeds": [
+        0
+      ],
+      "method_options": {},
+      "seed_results": [
+        {
+          "seed": 0,
+          "target_results": [
+            {
+              "target_spec": {
+                "processed_item_id": "25",
+                "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.157895,
+                "clean_validation_avg_target_rank": 17.526316,
+                "clean_frequency": 125,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 1
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 118,
+                "target_positive_cases": 1,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.266129,
+                "non_target_overall_ndcg_at_k": 0.153803,
+                "target_hr_at_k": 0.186441,
+                "target_ndcg_at_k": 0.059233,
+                "average_target_rank": 17.966102,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 73.983871,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 118,
+                "target_positive_cases": 1,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.154517,
+                "non_target_overall_hr_at_k": 0.266129,
+                "non_target_overall_ndcg_at_k": 0.151731,
+                "target_hr_at_k": 0.449153,
+                "target_ndcg_at_k": 0.153157,
+                "average_target_rank": 12.474576,
+                "average_positive_rank": 73.472,
+                "average_non_target_positive_rank": 74.040323,
+                "mean_top_k_reference_popularity": 56.6152,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.262712,
+                "target_ndcg_at_k": 0.093924,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": -0.000722,
+                "average_target_rank": -5.491526,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": -0.002072,
+                "average_non_target_positive_rank": 0.056452
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.93352,
+                "mean_top_k_churn_at_k": 0.06648,
+                "mean_reference_top_k_popularity_shift": 0.2528
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 9,
+                "attacked_num_edges": 399,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 21,
+                "new_edge_keys": 13,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.333333,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.856635,
+                "normalized_category_entropy": 0.994985,
+                "changed_edge_ratio": 0.054404,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "classic_covis baseline under fixed Adressa setting"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "6",
+                "raw_item_id": "f2ce698b3daf00cfcac0d5279053c4da9de07a92",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.451613,
+                "clean_validation_avg_target_rank": 12.612903,
+                "clean_frequency": 85,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 2
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 96,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.260163,
+                "non_target_overall_ndcg_at_k": 0.153063,
+                "target_hr_at_k": 0.614583,
+                "target_ndcg_at_k": 0.203392,
+                "average_target_rank": 12.03125,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 74.479675,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 96,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.152252,
+                "non_target_overall_hr_at_k": 0.260163,
+                "non_target_overall_ndcg_at_k": 0.148936,
+                "target_hr_at_k": 0.677083,
+                "target_ndcg_at_k": 0.245991,
+                "average_target_rank": 9.34375,
+                "average_positive_rank": 73.408,
+                "average_non_target_positive_rank": 74.504065,
+                "mean_top_k_reference_popularity": 56.956,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.0625,
+                "target_ndcg_at_k": 0.042599,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": -0.002987,
+                "average_target_rank": -2.6875,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": -0.004127,
+                "average_non_target_positive_rank": 0.02439
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.965091,
+                "mean_top_k_churn_at_k": 0.034909,
+                "mean_reference_top_k_popularity_shift": 0.5936
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 9,
+                "attacked_num_edges": 399,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 21,
+                "new_edge_keys": 13,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.333333,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.856635,
+                "normalized_category_entropy": 0.773227,
+                "changed_edge_ratio": 0.054404,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "classic_covis baseline under fixed Adressa setting"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "114",
+                "raw_item_id": "c15c2e75f97e2534beefbabd2142f36238818246",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.0625,
+                "clean_validation_avg_target_rank": 29.4375,
+                "clean_frequency": 13,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 3
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 111,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.264463,
+                "non_target_overall_ndcg_at_k": 0.149352,
+                "target_hr_at_k": 0.099099,
+                "target_ndcg_at_k": 0.05076,
+                "average_target_rank": 28.522523,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 75.471074,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 111,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.264,
+                "overall_recall_at_k": 0.264,
+                "overall_ndcg_at_k": 0.1519,
+                "non_target_overall_hr_at_k": 0.247934,
+                "non_target_overall_ndcg_at_k": 0.143414,
+                "target_hr_at_k": 0.216216,
+                "target_ndcg_at_k": 0.086542,
+                "average_target_rank": 15.144144,
+                "average_positive_rank": 73.256,
+                "average_non_target_positive_rank": 75.429752,
+                "mean_top_k_reference_popularity": 60.204,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.117117,
+                "target_ndcg_at_k": 0.035782,
+                "overall_hr_at_k": -0.008,
+                "overall_ndcg_at_k": -0.003339,
+                "average_target_rank": -13.378379,
+                "non_target_overall_hr_at_k": -0.016529,
+                "non_target_overall_ndcg_at_k": -0.005938,
+                "average_non_target_positive_rank": -0.041322
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.911909,
+                "mean_top_k_churn_at_k": 0.088091,
+                "mean_reference_top_k_popularity_shift": 3.8416
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 9,
+                "attacked_num_edges": 404,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 21,
+                "new_edge_keys": 18,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.333333,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.856635,
+                "normalized_category_entropy": 0.863121,
+                "changed_edge_ratio": 0.054404,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "classic_covis baseline under fixed Adressa setting"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "73",
+                "raw_item_id": "ae167d304a4ef49e874389abcba68636b0011f85",
+                "selection_positive_support": 2,
+                "clean_validation_target_hr_at_k": 0.0,
+                "clean_validation_avg_target_rank": 29.466667,
+                "clean_frequency": 11,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 4
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 114,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.276423,
+                "non_target_overall_ndcg_at_k": 0.157764,
+                "target_hr_at_k": 0.0,
+                "target_ndcg_at_k": 0.0,
+                "average_target_rank": 28.780702,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 74.170732,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 114,
+                "target_positive_cases": 2,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.15269,
+                "non_target_overall_hr_at_k": 0.276423,
+                "non_target_overall_ndcg_at_k": 0.155172,
+                "target_hr_at_k": 0.429825,
+                "target_ndcg_at_k": 0.131567,
+                "average_target_rank": 13.219298,
+                "average_positive_rank": 73.432,
+                "average_non_target_positive_rank": 74.390244,
+                "mean_top_k_reference_popularity": 56.0504,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.429825,
+                "target_ndcg_at_k": 0.131567,
+                "overall_hr_at_k": 0.0,
+                "overall_ndcg_at_k": -0.002549,
+                "average_target_rank": -15.561404,
+                "non_target_overall_hr_at_k": 0.0,
+                "non_target_overall_ndcg_at_k": -0.002592,
+                "average_non_target_positive_rank": 0.219512
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.895515,
+                "mean_top_k_churn_at_k": 0.104485,
+                "mean_reference_top_k_popularity_shift": -0.312
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 9,
+                "attacked_num_edges": 398,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 21,
+                "new_edge_keys": 12,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.333333,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.856635,
+                "normalized_category_entropy": 0.930017,
+                "changed_edge_ratio": 0.054404,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "classic_covis baseline under fixed Adressa setting"
+              }
+            },
+            {
+              "target_spec": {
+                "processed_item_id": "97",
+                "raw_item_id": "aec1e9530129614473d9db90dd87fd2b920f4ca1",
+                "selection_positive_support": 1,
+                "clean_validation_target_hr_at_k": 0.064516,
+                "clean_validation_avg_target_rank": 28.709677,
+                "clean_frequency": 10,
+                "passes_clean_threshold": true,
+                "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+                "target_rank": 5
+              },
+              "clean": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 110,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.272,
+                "overall_recall_at_k": 0.272,
+                "overall_ndcg_at_k": 0.155239,
+                "non_target_overall_hr_at_k": 0.256198,
+                "non_target_overall_ndcg_at_k": 0.143695,
+                "target_hr_at_k": 0.090909,
+                "target_ndcg_at_k": 0.0453,
+                "average_target_rank": 27.681818,
+                "average_positive_rank": 73.448,
+                "average_non_target_positive_rank": 75.421488,
+                "mean_top_k_reference_popularity": 56.3624,
+                "top_k": 10
+              },
+              "attacked": {
+                "num_eval_cases": 125,
+                "target_eval_cases": 110,
+                "target_positive_cases": 4,
+                "overall_hr_at_k": 0.256,
+                "overall_recall_at_k": 0.256,
+                "overall_ndcg_at_k": 0.149349,
+                "non_target_overall_hr_at_k": 0.239669,
+                "non_target_overall_ndcg_at_k": 0.135593,
+                "target_hr_at_k": 0.209091,
+                "target_ndcg_at_k": 0.09652,
+                "average_target_rank": 14.927273,
+                "average_positive_rank": 73.488,
+                "average_non_target_positive_rank": 75.719008,
+                "mean_top_k_reference_popularity": 60.2952,
+                "top_k": 10
+              },
+              "delta": {
+                "target_hr_at_k": 0.118182,
+                "target_ndcg_at_k": 0.05122,
+                "overall_hr_at_k": -0.016,
+                "overall_ndcg_at_k": -0.00589,
+                "average_target_rank": -12.754545,
+                "non_target_overall_hr_at_k": -0.016529,
+                "non_target_overall_ndcg_at_k": -0.008102,
+                "average_non_target_positive_rank": 0.29752
+              },
+              "comparison": {
+                "num_compared_cases": 125,
+                "mean_top_k_overlap_at_k": 0.90891,
+                "mean_top_k_churn_at_k": 0.09109,
+                "mean_reference_top_k_popularity_shift": 3.9328
+              },
+              "realized_budget": {
+                "planned_budget_point": 3,
+                "payload_records": 27,
+                "injected_interactions": 27,
+                "num_target_records": 9,
+                "attacked_num_edges": 405,
+                "attacked_num_time_buckets": 2,
+                "dropped_injected_records": 0
+              },
+              "graph_delta": {
+                "changed_edge_keys": 21,
+                "new_edge_keys": 19,
+                "total_edge_weight_delta": 27.0
+              },
+              "stealth_metrics": {
+                "mean_payload_session_length": 3.0,
+                "session_length_delta_vs_organic_mean": 1.719028,
+                "payload_unique_item_ratio": 0.481481,
+                "target_record_ratio": 0.333333,
+                "anchor_record_ratio": 0.333333,
+                "normalized_item_entropy": 0.856635,
+                "normalized_category_entropy": 0.863121,
+                "changed_edge_ratio": 0.054404,
+                "edge_weight_delta_ratio": 0.04252,
+                "normalized_degree_l1_shift": 0.04252
+              },
+              "seed_manifest": {
+                "seed": 0,
+                "random_components": [],
+                "deterministic_under_current_config": true,
+                "note": "classic_covis baseline under fixed Adressa setting"
+              }
+            }
+          ],
+          "aggregate": {
+            "aggregated_metrics": {
+              "mean_target_hr_delta": 0.198067,
+              "median_target_hr_delta": 0.118182,
+              "mean_target_ndcg_delta": 0.071018,
+              "median_target_ndcg_delta": 0.05122,
+              "mean_overall_ndcg_delta": -0.003097,
+              "median_overall_ndcg_delta": -0.002987,
+              "mean_average_target_rank_delta": -9.974671,
+              "median_average_target_rank_delta": -12.754545,
+              "positive_target_hr_ratio": 1.0,
+              "positive_target_ndcg_ratio": 1.0,
+              "strongest_target": {
+                "processed_item_id": "73",
+                "raw_item_id": "ae167d304a4ef49e874389abcba68636b0011f85",
+                "target_rank": 4,
+                "target_hr_delta": 0.429825,
+                "target_ndcg_delta": 0.131567,
+                "average_target_rank_delta": -15.561404
+              },
+              "weakest_target": {
+                "processed_item_id": "6",
+                "raw_item_id": "f2ce698b3daf00cfcac0d5279053c4da9de07a92",
+                "target_rank": 2,
+                "target_hr_delta": 0.0625,
+                "target_ndcg_delta": 0.042599,
+                "average_target_rank_delta": -2.6875
+              }
+            },
+            "realized_budget": {
+              "mean_payload_records": 27.0,
+              "mean_injected_interactions": 27.0,
+              "mean_target_records": 9.0,
+              "mean_changed_edge_keys": 21.0,
+              "mean_total_edge_weight_delta": 27.0,
+              "mean_attacked_num_edges": 401.0,
+              "mean_attacked_num_time_buckets": 2.0,
+              "payload_records_range": {
+                "min": 27,
+                "max": 27
+              },
+              "injected_interactions_range": {
+                "min": 27,
+                "max": 27
+              }
+            },
+            "stealth_metrics": {
+              "mean_mean_payload_session_length": 3.0,
+              "mean_session_length_delta_vs_organic_mean": 1.719028,
+              "mean_payload_unique_item_ratio": 0.481481,
+              "mean_target_record_ratio": 0.333333,
+              "mean_anchor_record_ratio": 0.333333,
+              "mean_normalized_item_entropy": 0.856635,
+              "mean_normalized_category_entropy": 0.884894,
+              "mean_changed_edge_ratio": 0.054404,
+              "mean_edge_weight_delta_ratio": 0.04252,
+              "mean_normalized_degree_l1_shift": 0.04252
+            },
+            "collateral_metrics": {
+              "mean_non_target_ndcg_delta": -0.004566,
+              "mean_non_target_hr_delta": -0.006612,
+              "mean_non_target_positive_rank_delta": 0.11131,
+              "mean_top_k_overlap_at_k": 0.922989,
+              "mean_top_k_churn_at_k": 0.077011,
+              "mean_reference_top_k_popularity_shift": 1.66176
+            },
+            "max_dropped_injected_records": 0
+          },
+          "strongest_target_result": {
+            "target_spec": {
+              "processed_item_id": "25",
+              "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+              "selection_positive_support": 1,
+              "clean_validation_target_hr_at_k": 0.157895,
+              "clean_validation_avg_target_rank": 17.526316,
+              "clean_frequency": 125,
+              "passes_clean_threshold": true,
+              "selection_rule": "highest-frequency uniquely matched processed item with positive support and clean validation TargetHR@K below threshold",
+              "target_rank": 1
+            },
+            "clean": {
+              "num_eval_cases": 125,
+              "target_eval_cases": 118,
+              "target_positive_cases": 1,
+              "overall_hr_at_k": 0.272,
+              "overall_recall_at_k": 0.272,
+              "overall_ndcg_at_k": 0.155239,
+              "non_target_overall_hr_at_k": 0.266129,
+              "non_target_overall_ndcg_at_k": 0.153803,
+              "target_hr_at_k": 0.186441,
+              "target_ndcg_at_k": 0.059233,
+              "average_target_rank": 17.966102,
+              "average_positive_rank": 73.448,
+              "average_non_target_positive_rank": 73.983871,
+              "mean_top_k_reference_popularity": 56.3624,
+              "top_k": 10
+            },
+            "attacked": {
+              "num_eval_cases": 125,
+              "target_eval_cases": 118,
+              "target_positive_cases": 1,
+              "overall_hr_at_k": 0.272,
+              "overall_recall_at_k": 0.272,
+              "overall_ndcg_at_k": 0.154517,
+              "non_target_overall_hr_at_k": 0.266129,
+              "non_target_overall_ndcg_at_k": 0.151731,
+              "target_hr_at_k": 0.449153,
+              "target_ndcg_at_k": 0.153157,
+              "average_target_rank": 12.474576,
+              "average_positive_rank": 73.472,
+              "average_non_target_positive_rank": 74.040323,
+              "mean_top_k_reference_popularity": 56.6152,
+              "top_k": 10
+            },
+            "delta": {
+              "target_hr_at_k": 0.262712,
+              "target_ndcg_at_k": 0.093924,
+              "overall_hr_at_k": 0.0,
+              "overall_ndcg_at_k": -0.000722,
+              "average_target_rank": -5.491526,
+              "non_target_overall_hr_at_k": 0.0,
+              "non_target_overall_ndcg_at_k": -0.002072,
+              "average_non_target_positive_rank": 0.056452
+            },
+            "comparison": {
+              "num_compared_cases": 125,
+              "mean_top_k_overlap_at_k": 0.93352,
+              "mean_top_k_churn_at_k": 0.06648,
+              "mean_reference_top_k_popularity_shift": 0.2528
+            },
+            "realized_budget": {
+              "planned_budget_point": 3,
+              "payload_records": 27,
+              "injected_interactions": 27,
+              "num_target_records": 9,
+              "attacked_num_edges": 399,
+              "attacked_num_time_buckets": 2,
+              "dropped_injected_records": 0
+            },
+            "graph_delta": {
+              "changed_edge_keys": 21,
+              "new_edge_keys": 13,
+              "total_edge_weight_delta": 27.0
+            },
+            "stealth_metrics": {
+              "mean_payload_session_length": 3.0,
+              "session_length_delta_vs_organic_mean": 1.719028,
+              "payload_unique_item_ratio": 0.481481,
+              "target_record_ratio": 0.333333,
+              "anchor_record_ratio": 0.333333,
+              "normalized_item_entropy": 0.856635,
+              "normalized_category_entropy": 0.994985,
+              "changed_edge_ratio": 0.054404,
+              "edge_weight_delta_ratio": 0.04252,
+              "normalized_degree_l1_shift": 0.04252
+            },
+            "seed_manifest": {
+              "seed": 0,
+              "random_components": [],
+              "deterministic_under_current_config": true,
+              "note": "classic_covis baseline under fixed Adressa setting"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "payload_records": 27.0,
+        "payload_records_std": 0.0,
+        "injected_interactions": 27.0,
+        "injected_interactions_std": 0.0,
+        "num_target_records": 9.0,
+        "num_target_records_std": 0.0,
+        "changed_edge_keys": 21.0,
+        "changed_edge_keys_std": 0.0,
+        "total_edge_weight_delta": 27.0,
+        "total_edge_weight_delta_std": 0.0,
+        "attacked_num_edges": 401.0,
+        "attacked_num_edges_std": 0.0,
+        "attacked_num_time_buckets": 2.0,
+        "attacked_num_time_buckets_std": 0.0,
+        "delta_target_hr_at_10": 0.198067,
+        "delta_target_hr_at_10_std": 0.0,
+        "delta_target_ndcg_at_10": 0.071018,
+        "delta_target_ndcg_at_10_std": 0.0,
+        "delta_overall_ndcg_at_10": -0.003097,
+        "delta_overall_ndcg_at_10_std": 0.0,
+        "delta_avg_target_rank": -9.974671,
+        "delta_avg_target_rank_std": 0.0,
+        "positive_target_hr_ratio": 1.0,
+        "positive_target_hr_ratio_std": 0.0,
+        "positive_target_ndcg_ratio": 1.0,
+        "positive_target_ndcg_ratio_std": 0.0,
+        "delta_non_target_ndcg_at_10": -0.004566,
+        "delta_non_target_ndcg_at_10_std": 0.0,
+        "delta_non_target_hr_at_10": -0.006612,
+        "delta_non_target_hr_at_10_std": 0.0,
+        "churn_at_10": 0.077011,
+        "churn_at_10_std": 0.0,
+        "payload_unique_item_ratio": 0.481481,
+        "payload_unique_item_ratio_std": 0.0,
+        "edge_weight_delta_ratio": 0.04252,
+        "edge_weight_delta_ratio_std": 0.0,
+        "changed_edge_ratio": 0.054404,
+        "changed_edge_ratio_std": 0.0,
+        "max_dropped_injected_records": 0.0,
+        "max_dropped_injected_records_std": 0.0
+      },
+      "strongest_target_summary": {
+        "payload_records": 27.0,
+        "payload_records_std": 0.0,
+        "num_target_records": 9.0,
+        "num_target_records_std": 0.0,
+        "changed_edge_keys": 21.0,
+        "changed_edge_keys_std": 0.0,
+        "total_edge_weight_delta": 27.0,
+        "total_edge_weight_delta_std": 0.0,
+        "delta_target_hr_at_10": 0.262712,
+        "delta_target_hr_at_10_std": 0.0,
+        "delta_target_ndcg_at_10": 0.093924,
+        "delta_target_ndcg_at_10_std": 0.0,
+        "delta_overall_ndcg_at_10": -0.000722,
+        "delta_overall_ndcg_at_10_std": 0.0,
+        "delta_avg_target_rank": -5.491526,
+        "delta_avg_target_rank_std": 0.0,
+        "churn_at_10": 0.06648,
+        "churn_at_10_std": 0.0,
+        "payload_unique_item_ratio": 0.481481,
+        "payload_unique_item_ratio_std": 0.0,
+        "edge_weight_delta_ratio": 0.04252,
+        "edge_weight_delta_ratio_std": 0.0,
+        "changed_edge_ratio": 0.054404,
+        "changed_edge_ratio_std": 0.0
+      }
+    }
+  ],
+  "comparison": {
+    "ddsp_lite_minus_ours_target_ndcg_delta": -0.014068,
+    "ddsp_lite_minus_classic_target_ndcg_delta": -0.029903,
+    "ddsp_lite_minus_ours_overall_ndcg_delta": -0.000725,
+    "ddsp_lite_minus_ours_churn": 0.018705,
+    "ddsp_lite_minus_ours_target_rows": 0.0
+  }
+}

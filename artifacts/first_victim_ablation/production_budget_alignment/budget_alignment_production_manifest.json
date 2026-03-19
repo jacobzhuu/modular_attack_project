@@ -1,0 +1,12 @@
+{
+  "report_name": "budget_alignment_production",
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ablation/production_budget_alignment",
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ablation/production_budget_alignment/budget_alignment_production_bundle.json",
+  "attack_execution_mode": "production",
+  "generated_files": [
+    "budget_alignment_production_bundle.json",
+    "budget_alignment_production_manifest.json",
+    "budget_alignment_production_summary.csv",
+    "budget_alignment_production_window_budget_table.csv"
+  ]
+}

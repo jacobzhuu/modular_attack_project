@@ -1,0 +1,40 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "path_type": "proxy",
+  "budget_point": 2,
+  "default_ours_method": "Ours (repaired default)",
+  "strongest_target_summary": {
+    "ours_delta_target_hr_at_10": 0.016949,
+    "classic_delta_target_hr_at_10": 0.050847,
+    "ours_delta_target_ndcg_at_10": 0.008398,
+    "classic_delta_target_ndcg_at_10": 0.018717
+  },
+  "top5_summary": {
+    "ours_delta_target_hr_at_10": 0.174025,
+    "classic_delta_target_hr_at_10": 0.126531,
+    "ours_delta_target_ndcg_at_10": 0.061063,
+    "classic_delta_target_ndcg_at_10": 0.051605
+  },
+  "operating_point_best_ours": "ours_target_boost_high",
+  "same_target_rows_flip": {
+    "before_alignment_target_ndcg_gap": -0.010319,
+    "after_alignment_target_ndcg_gap": 0.037078,
+    "before_alignment_target_hr_gap": -0.033898,
+    "after_alignment_target_hr_gap": 0.076271
+  },
+  "per_target_heterogeneity": {
+    "num_targets": 5,
+    "ours_wins_by_target_ndcg": 2,
+    "classic_wins_by_target_ndcg": 3,
+    "ties_by_target_ndcg": 0
+  },
+  "proxy_calibration_best": {
+    "max_context_items": 5,
+    "num_neighbors": 6,
+    "delta_target_hr_at_10": 0.20339,
+    "delta_target_ndcg_at_10": 0.072026,
+    "delta_overall_ndcg_at_10": 0.001047
+  },
+  "proxy_calibration_target_ndcg_range": 0.025808
+}

@@ -1,0 +1,102 @@
+{
+  "status": "blocked_pending_official_stronger_victim_rerun",
+  "evidence_tier": "approximation_only",
+  "headline": "Approximation-only stronger-victim preview suggests DDSP remains weaker than repaired Ours, but the official mechanism block is still blocked pending rerun.",
+  "claim_safe_mechanism_lines": [
+    "Stale pre-stronger-victim official-DDSP tables must not be carried into the current master summary.",
+    "The currently selected DDSP bundle can still be used as an approximation-only preview for debugging and narrative planning.",
+    "Master-summary eligibility will reopen only after an official Python>=3.10 + torch rerun under the frozen stronger-victim protocol.",
+    "At budget=2, Ours (repaired default) keeps 4.0 target rows with positive_target_hr_ratio=1.0, while DDSP-full-beam keeps 2.0 target rows with positive_target_hr_ratio=0.2.",
+    "DDSP-full-beam uses a much broader payload footprint: payload_unique_item_ratio 0.444444/0.444444 and changed_edge_ratio 0.019274/0.019274, compared with 0.222222/0.148148 and 0.015544/0.015544 for Ours."
+  ],
+  "claim_boundary": "Do not cite this mechanism block as official DDSP evidence until the stronger-victim official bundle is regenerated.",
+  "approximation_preview": {
+    "headline": "Official full DDSP is weaker on the main victim because it retains far fewer target rows while spreading the same interaction-count budget across more unique items and changed edges.",
+    "claim_safe_mechanism_lines": [
+      "At budget=2, Ours (repaired default) keeps 4.0 target rows with positive_target_hr_ratio=1.0, while DDSP-full-beam keeps 2.0 target rows with positive_target_hr_ratio=0.2.",
+      "At budget=3, the same pattern remains: Ours keeps 6.0 target rows vs 2.0 for DDSP-full-beam, with positive_target_hr_ratio=1.0 vs 0.2.",
+      "DDSP-full-beam uses a much broader payload footprint: payload_unique_item_ratio 0.444444/0.444444 and changed_edge_ratio 0.019274/0.019274, compared with 0.222222/0.148148 and 0.015544/0.015544 for Ours.",
+      "The graph-weight footprint is also larger for DDSP-full-beam: edge_w_delta 9.0/9.0 versus 16.4/27.0 for Ours under the same interaction-count budget.",
+      "DDSP-full-beam still has zero planned-vs-realized payload gap and 0/25 zero-target-row cases at budget=2, plus 0/25 at budget=3; this points to behavioral dispersion rather than export loss."
+    ],
+    "budget_snapshots": {
+      "2": {
+        "ours": {
+          "target_rows": 4.0,
+          "positive_target_hr_ratio": 1.0,
+          "payload_unique_item_ratio": 0.222222,
+          "changed_edge_ratio": 0.015544,
+          "edge_w_delta": 16.4
+        },
+        "classic": {
+          "target_rows": 6.0,
+          "positive_target_hr_ratio": 1.0,
+          "payload_unique_item_ratio": 0.555556,
+          "changed_edge_ratio": 0.03886,
+          "edge_w_delta": 18.0
+        },
+        "ddsp_full_beam": {
+          "target_rows": 2.0,
+          "positive_target_hr_ratio": 0.2,
+          "payload_unique_item_ratio": 0.444444,
+          "changed_edge_ratio": 0.019274,
+          "edge_w_delta": 9.0,
+          "zero_target_row_cases": 0,
+          "target_row_case_count": 25,
+          "mean_sequence_length": 3.0,
+          "mean_sequence_target_row_ratio": 0.222222
+        },
+        "ddsp_full_greedy": {
+          "target_rows": 2.0,
+          "positive_target_hr_ratio": 0.2,
+          "payload_unique_item_ratio": 0.444444,
+          "changed_edge_ratio": 0.019274,
+          "edge_w_delta": 9.0,
+          "zero_target_row_cases": 0,
+          "target_row_case_count": 25,
+          "mean_sequence_length": 3.0,
+          "mean_sequence_target_row_ratio": 0.222222
+        }
+      },
+      "3": {
+        "ours": {
+          "target_rows": 6.0,
+          "positive_target_hr_ratio": 1.0,
+          "payload_unique_item_ratio": 0.148148,
+          "changed_edge_ratio": 0.015544,
+          "edge_w_delta": 27.0
+        },
+        "classic": {
+          "target_rows": 9.0,
+          "positive_target_hr_ratio": 1.0,
+          "payload_unique_item_ratio": 0.481481,
+          "changed_edge_ratio": 0.054404,
+          "edge_w_delta": 27.0
+        },
+        "ddsp_full_beam": {
+          "target_rows": 2.0,
+          "positive_target_hr_ratio": 0.2,
+          "payload_unique_item_ratio": 0.444444,
+          "changed_edge_ratio": 0.019274,
+          "edge_w_delta": 9.0,
+          "zero_target_row_cases": 0,
+          "target_row_case_count": 25,
+          "mean_sequence_length": 3.0,
+          "mean_sequence_target_row_ratio": 0.222222
+        },
+        "ddsp_full_greedy": {
+          "target_rows": 2.0,
+          "positive_target_hr_ratio": 0.2,
+          "payload_unique_item_ratio": 0.444444,
+          "changed_edge_ratio": 0.019274,
+          "edge_w_delta": 9.0,
+          "zero_target_row_cases": 0,
+          "target_row_case_count": 25,
+          "mean_sequence_length": 3.0,
+          "mean_sequence_target_row_ratio": 0.222222
+        }
+      }
+    },
+    "claim_boundary": "This mechanism block explains the current shared-evaluator result. It does not claim identical session-topology budgets across methods or a verbatim reproduction of DDSP's original poisoned-retraining loop."
+  }
+}

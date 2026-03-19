@@ -1,0 +1,21 @@
+budget_point,method,attack_protocol,support_budget_per_anchor,realized_payload_records,realized_num_sequences,mean_sequence_length,injected_interactions,num_target_records,target_rows,payload_unique_item_ratio,total_edge_weight_delta,edge_weight_delta_ratio,changed_edge_ratio
+1,Classic co-visitation injection,repeat_legacy,,9.0,3.0,3.0,9.0,3.0,3.0,0.777778,9.0,0.014173,0.023316
+1,DDSP-full-beam,repeat_legacy,,9.0,3.0,3.0,9.0,2.0,2.0,0.444444,9.0,0.014173,0.019274
+1,Ours-target-boost-low,repeat_legacy,,9.0,3.0,3.0,9.0,2.0,2.0,0.444444,7.0,0.011024,0.015544
+1,Ours-target-boost-high,repeat_legacy,,9.0,3.0,3.0,9.0,2.0,2.0,0.444444,7.0,0.011024,0.015544
+2,Classic co-visitation injection,repeat_legacy,,18.0,6.0,3.0,18.0,6.0,6.0,0.555556,18.0,0.028346,0.03886
+2,DDSP-full-beam,repeat_legacy,,9.0,3.0,3.0,9.0,2.0,2.0,0.444444,9.0,0.014173,0.019274
+2,Ours-target-boost-low,repeat_legacy,,18.0,6.0,3.0,18.0,4.0,4.0,0.222222,16.4,0.025827,0.015544
+2,Ours-target-boost-high,repeat_legacy,,18.0,6.0,3.0,18.0,4.0,4.0,0.222222,16.4,0.025827,0.015544
+3,Classic co-visitation injection,repeat_legacy,,27.0,9.0,3.0,27.0,9.0,9.0,0.481481,27.0,0.04252,0.054404
+3,DDSP-full-beam,repeat_legacy,,9.0,3.0,3.0,9.0,2.0,2.0,0.444444,9.0,0.014173,0.019274
+3,Ours-target-boost-low,repeat_legacy,,27.0,9.0,3.0,27.0,6.0,6.0,0.148148,27.0,0.04252,0.015544
+3,Ours-target-boost-high,repeat_legacy,,27.0,9.0,3.0,27.0,6.0,6.0,0.148148,27.0,0.04252,0.015544
+4,Classic co-visitation injection,repeat_legacy,,36.0,12.0,3.0,36.0,12.0,12.0,0.444444,36.0,0.056693,0.069948
+4,DDSP-full-beam,repeat_legacy,,9.0,3.0,3.0,9.0,2.0,2.0,0.444444,9.0,0.014173,0.019274
+4,Ours-target-boost-low,repeat_legacy,,36.0,12.0,3.0,36.0,8.0,8.0,0.111111,33.6,0.052913,0.015544
+4,Ours-target-boost-high,repeat_legacy,,36.0,12.0,3.0,36.0,8.0,8.0,0.111111,33.6,0.052913,0.015544
+5,Classic co-visitation injection,repeat_legacy,,45.0,15.0,3.0,45.0,15.0,15.0,0.422222,45.0,0.070866,0.085492
+5,DDSP-full-beam,repeat_legacy,,9.0,3.0,3.0,9.0,2.0,2.0,0.444444,9.0,0.014173,0.019274
+5,Ours-target-boost-low,repeat_legacy,,45.0,15.0,3.0,45.0,10.0,10.0,0.088889,43.0,0.067717,0.015544
+5,Ours-target-boost-high,repeat_legacy,,45.0,15.0,3.0,45.0,10.0,10.0,0.088889,43.0,0.067717,0.015544

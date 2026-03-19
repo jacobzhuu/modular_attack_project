@@ -1,0 +1,14 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "path_type": "proxy",
+  "budget_point": 2,
+  "num_targets": 5,
+  "include_upper_bound": true,
+  "output_dir": "artifacts/glocim_stage2_deepening/per_target_breakdown_with_high",
+  "generated_files": [
+    "glocim_per_target_breakdown_bundle.json",
+    "glocim_per_target_breakdown_rows_budget2.csv",
+    "glocim_per_target_breakdown_comparison_budget2.csv"
+  ]
+}

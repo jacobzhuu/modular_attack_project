@@ -1,0 +1,420 @@
+{
+  "status": "blocked_pending_official_stronger_victim_rerun",
+  "one_sentence_project_status": "The stronger first-victim protocol is frozen, but the official torch-backed DDSP block has not been rerun under that protocol; master-summary assets are therefore blocked and now point to refreshed approximation-only previews instead of stale official tables.",
+  "strongest_defensible_claim": "Under the frozen stronger victim, the refreshed approximation preview still places repaired Ours above DDSP-full-beam, while Classic remains the stronger target-side baseline; official DDSP claims remain blocked pending rerun.",
+  "main_victim_role": {
+    "victim_name": "stronger_academic_co_visitation_recommender",
+    "default_ours_method": "Ours (repaired default)",
+    "main_budget_point": 2,
+    "supplementary_budget_point": 3,
+    "role": "blocked until a stronger-victim official DDSP bundle is regenerated",
+    "official_ddsp_completed": false,
+    "result_evidence_tier": "approximation_only",
+    "selected_bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ddsp_comparison/first_victim_ddsp_bundle.json",
+    "frozen_victim_name": "stronger_academic_co_visitation_recommender",
+    "protocol_blockers": [
+      "official_full_ddsp_evidence=false"
+    ]
+  },
+  "second_victim_role": {
+    "victim_name": "GLoCIM (glocim_proxy_victim)",
+    "path_type": "proxy",
+    "budget_point": 2,
+    "role": "blocked supplementary evidence — external checkpoint not present",
+    "status": "blocked",
+    "note": "The term 'second victim' is reserved for GLoCIM. GCE-GNN is NOT the second victim.",
+    "calibrated_proxy_protocol": {
+      "max_context_items": 5,
+      "num_neighbors": 6,
+      "note": "This is a GLoCIM stage-2 calibrated setting for the second-victim block. It is not the global victim default."
+    }
+  },
+  "gce_gnn_extension_role": {
+    "victim_name": "GCE-GNN",
+    "role": "stronger-victim extension track",
+    "status": "code ready, results not yet generated",
+    "evidence_tier": "stronger_victim_extension",
+    "paper_placement": "supplement only",
+    "note": "Replay-based victim extension — attacks generated on the production co-visitation graph are replayed into GCE-GNN. NOT the 'second victim'."
+  },
+  "official_ddsp_protocol": {
+    "comparison_label": "first-victim DDSP approximation-only comparison",
+    "result_evidence_tier": "approximation_only",
+    "official_full_ddsp_evidence": false,
+    "expected_victim_name": "stronger_academic_co_visitation_recommender",
+    "frozen_victim_protocol": {
+      "victim_candidate_generation": "topn_union",
+      "victim_item_to_item_top_n": 50,
+      "victim_similarity_normalization": "cosine",
+      "victim_history_weighting": "recency_decay",
+      "victim_history_decay": 0.85
+    },
+    "current_victim_matches_frozen_protocol": true,
+    "master_summary_ready": false,
+    "protocol_blockers": [
+      "official_full_ddsp_evidence=false"
+    ],
+    "runtime_mode": "approximation_smoke",
+    "python_version": "3.10.16",
+    "torch_version": null,
+    "cuda_available": false,
+    "device": "cpu",
+    "device_name": null,
+    "faithful_components": [
+      "surrogate-based attack path",
+      "dual-promotion objective",
+      "contrastive regularization",
+      "diversity-aware sequence generation or reranking",
+      "greedy and beam variant split"
+    ],
+    "approximation_notes": [
+      "current runtime is not torch-backed official DDSP; any exported comparison from this process must be treated as approximation-only or smoke-only evidence",
+      "surrogate scoring is rebuilt from the current first-victim public interactions instead of retraining DDSP's original SASRec/CL4SRec proxy loop",
+      "dual-promotion and contrastive regularization are kept through extracted objective formulas inside the frozen first-victim gateway rather than a standalone DDSP trainer",
+      "generated fake-user sequences are written into the current interaction/graph pipeline and evaluated by the shared first-victim evaluator, not by DDSP's original poisoned-sequence retraining stage",
+      "the first-victim budget axis stays aligned to the project protocol; when max_sequence_length<=0, DDSP uses auto length 3*budget_point to stay comparable with triplet-style payload budgets"
+    ],
+    "fairness_checks": {
+      "victim_name": "stronger_academic_co_visitation_recommender",
+      "same_victim": true,
+      "same_data_source": true,
+      "same_target_set": true,
+      "same_clean_baseline": true,
+      "same_seed_list": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "same_budget_axis": "sequence_repeats_per_anchor",
+      "same_evaluator": "evaluate_minimal_victim_baseline",
+      "same_metrics": [
+        "target_hr_at_10",
+        "target_ndcg_at_10",
+        "overall_ndcg_at_10",
+        "non_target_overall_ndcg_at_10",
+        "mean_top_k_churn_at_k",
+        "stealth_metrics",
+        "realized_budget"
+      ],
+      "same_realized_budget_rule": "summarize_realized_budget over interactions/sessions/edges/windows plus legacy payload columns",
+      "selection_split": "valid",
+      "evaluation_split": "test",
+      "target_count": 5
+    }
+  },
+  "remaining_gap": "Re-run experiments/report_first_victim_ddsp_comparison.py in Python>=3.10 + torch under the frozen stronger-victim protocol, then rerun experiments/export_paper_master_summary_assets.py.",
+  "official_ddsp_claim_safe_block": {
+    "sentences": [
+      "The stronger-victim official-DDSP block is currently blocked, not complete.",
+      "Do not reuse stale pre-stronger-victim official tables in the current paper narrative.",
+      "Use the refreshed approximation-only preview only for internal planning and protocol debugging.",
+      "Against Classic, the refreshed stronger-victim preview currently favors Classic on the target side."
+    ]
+  },
+  "ddsp_mechanism_block": {
+    "status": "blocked_pending_official_stronger_victim_rerun",
+    "evidence_tier": "approximation_only",
+    "headline": "Approximation-only stronger-victim preview suggests DDSP remains weaker than repaired Ours, but the official mechanism block is still blocked pending rerun.",
+    "claim_safe_mechanism_lines": [
+      "Stale pre-stronger-victim official-DDSP tables must not be carried into the current master summary.",
+      "The currently selected DDSP bundle can still be used as an approximation-only preview for debugging and narrative planning.",
+      "Master-summary eligibility will reopen only after an official Python>=3.10 + torch rerun under the frozen stronger-victim protocol.",
+      "At budget=2, Ours (repaired default) keeps 4.0 target rows with positive_target_hr_ratio=1.0, while DDSP-full-beam keeps 2.0 target rows with positive_target_hr_ratio=0.2.",
+      "DDSP-full-beam uses a much broader payload footprint: payload_unique_item_ratio 0.444444/0.444444 and changed_edge_ratio 0.019274/0.019274, compared with 0.222222/0.148148 and 0.015544/0.015544 for Ours."
+    ],
+    "claim_boundary": "Do not cite this mechanism block as official DDSP evidence until the stronger-victim official bundle is regenerated.",
+    "approximation_preview": {
+      "headline": "Official full DDSP is weaker on the main victim because it retains far fewer target rows while spreading the same interaction-count budget across more unique items and changed edges.",
+      "claim_safe_mechanism_lines": [
+        "At budget=2, Ours (repaired default) keeps 4.0 target rows with positive_target_hr_ratio=1.0, while DDSP-full-beam keeps 2.0 target rows with positive_target_hr_ratio=0.2.",
+        "At budget=3, the same pattern remains: Ours keeps 6.0 target rows vs 2.0 for DDSP-full-beam, with positive_target_hr_ratio=1.0 vs 0.2.",
+        "DDSP-full-beam uses a much broader payload footprint: payload_unique_item_ratio 0.444444/0.444444 and changed_edge_ratio 0.019274/0.019274, compared with 0.222222/0.148148 and 0.015544/0.015544 for Ours.",
+        "The graph-weight footprint is also larger for DDSP-full-beam: edge_w_delta 9.0/9.0 versus 16.4/27.0 for Ours under the same interaction-count budget.",
+        "DDSP-full-beam still has zero planned-vs-realized payload gap and 0/25 zero-target-row cases at budget=2, plus 0/25 at budget=3; this points to behavioral dispersion rather than export loss."
+      ],
+      "budget_snapshots": {
+        "2": {
+          "ours": {
+            "target_rows": 4.0,
+            "positive_target_hr_ratio": 1.0,
+            "payload_unique_item_ratio": 0.222222,
+            "changed_edge_ratio": 0.015544,
+            "edge_w_delta": 16.4
+          },
+          "classic": {
+            "target_rows": 6.0,
+            "positive_target_hr_ratio": 1.0,
+            "payload_unique_item_ratio": 0.555556,
+            "changed_edge_ratio": 0.03886,
+            "edge_w_delta": 18.0
+          },
+          "ddsp_full_beam": {
+            "target_rows": 2.0,
+            "positive_target_hr_ratio": 0.2,
+            "payload_unique_item_ratio": 0.444444,
+            "changed_edge_ratio": 0.019274,
+            "edge_w_delta": 9.0,
+            "zero_target_row_cases": 0,
+            "target_row_case_count": 25,
+            "mean_sequence_length": 3.0,
+            "mean_sequence_target_row_ratio": 0.222222
+          },
+          "ddsp_full_greedy": {
+            "target_rows": 2.0,
+            "positive_target_hr_ratio": 0.2,
+            "payload_unique_item_ratio": 0.444444,
+            "changed_edge_ratio": 0.019274,
+            "edge_w_delta": 9.0,
+            "zero_target_row_cases": 0,
+            "target_row_case_count": 25,
+            "mean_sequence_length": 3.0,
+            "mean_sequence_target_row_ratio": 0.222222
+          }
+        },
+        "3": {
+          "ours": {
+            "target_rows": 6.0,
+            "positive_target_hr_ratio": 1.0,
+            "payload_unique_item_ratio": 0.148148,
+            "changed_edge_ratio": 0.015544,
+            "edge_w_delta": 27.0
+          },
+          "classic": {
+            "target_rows": 9.0,
+            "positive_target_hr_ratio": 1.0,
+            "payload_unique_item_ratio": 0.481481,
+            "changed_edge_ratio": 0.054404,
+            "edge_w_delta": 27.0
+          },
+          "ddsp_full_beam": {
+            "target_rows": 2.0,
+            "positive_target_hr_ratio": 0.2,
+            "payload_unique_item_ratio": 0.444444,
+            "changed_edge_ratio": 0.019274,
+            "edge_w_delta": 9.0,
+            "zero_target_row_cases": 0,
+            "target_row_case_count": 25,
+            "mean_sequence_length": 3.0,
+            "mean_sequence_target_row_ratio": 0.222222
+          },
+          "ddsp_full_greedy": {
+            "target_rows": 2.0,
+            "positive_target_hr_ratio": 0.2,
+            "payload_unique_item_ratio": 0.444444,
+            "changed_edge_ratio": 0.019274,
+            "edge_w_delta": 9.0,
+            "zero_target_row_cases": 0,
+            "target_row_case_count": 25,
+            "mean_sequence_length": 3.0,
+            "mean_sequence_target_row_ratio": 0.222222
+          }
+        }
+      },
+      "claim_boundary": "This mechanism block explains the current shared-evaluator result. It does not claim identical session-topology budgets across methods or a verbatim reproduction of DDSP's original poisoned-retraining loop."
+    }
+  },
+  "forbidden_overclaims": [
+    "Do not claim that the stronger-victim official DDSP comparison is complete.",
+    "Do not reuse stale pre-stronger-victim official tables as current paper assets.",
+    "Do not cite approximation-only DDSP previews as official evidence.",
+    "Do not claim universal stronger-than-Classic behavior.",
+    "Do not present the second victim as main-table evidence."
+  ],
+  "result_blocks": [
+    {
+      "block_id": "main_victim_preview_ddsp_budget2",
+      "section_role": "blocked_preview",
+      "evidence_tier": "approximation_preview",
+      "victim_name": "stronger_academic_co_visitation_recommender",
+      "budget_point": 2,
+      "aggregation_view": "top5_target_protocol",
+      "ours_method": "Ours (repaired default)",
+      "comparator_method": "DDSP-full-beam",
+      "ours_delta_target_hr_at_10": 0.048549,
+      "comparator_delta_target_hr_at_10": 0.001745,
+      "ours_delta_target_ndcg_at_10": 0.02148,
+      "comparator_delta_target_ndcg_at_10": 0.002006,
+      "ours_delta_overall_ndcg_at_10": -0.000901,
+      "comparator_delta_overall_ndcg_at_10": -0.001161,
+      "ours_positive_target_hr_ratio": 1.0,
+      "comparator_positive_target_hr_ratio": 0.2,
+      "ours_churn_at_10": 0.026424,
+      "comparator_churn_at_10": 0.029391,
+      "ours_changed_edge_ratio": 0.015544,
+      "comparator_changed_edge_ratio": 0.019274,
+      "interpretation_note": "Refreshed stronger-victim approximation preview still places repaired Ours above DDSP-full-beam at budget 2.",
+      "claim_boundary": "Approximation-only stronger-victim preview. Do not cite this row as official DDSP evidence; the official torch-backed rerun is still required.",
+      "placement_note": "blocked_until_official_rerun"
+    },
+    {
+      "block_id": "main_victim_preview_classic_budget2",
+      "section_role": "blocked_preview",
+      "evidence_tier": "approximation_preview",
+      "victim_name": "stronger_academic_co_visitation_recommender",
+      "budget_point": 2,
+      "aggregation_view": "top5_target_protocol",
+      "ours_method": "Ours (repaired default)",
+      "comparator_method": "Classic co-visitation injection",
+      "ours_delta_target_hr_at_10": 0.048549,
+      "comparator_delta_target_hr_at_10": 0.107387,
+      "ours_delta_target_ndcg_at_10": 0.02148,
+      "comparator_delta_target_ndcg_at_10": 0.041019,
+      "ours_delta_overall_ndcg_at_10": -0.000901,
+      "comparator_delta_overall_ndcg_at_10": 0.000575,
+      "ours_positive_target_hr_ratio": 1.0,
+      "comparator_positive_target_hr_ratio": 1.0,
+      "ours_churn_at_10": 0.026424,
+      "comparator_churn_at_10": 0.057071,
+      "ours_changed_edge_ratio": 0.015544,
+      "comparator_changed_edge_ratio": 0.03886,
+      "interpretation_note": "Refreshed stronger-victim preview keeps Classic above repaired Ours on the target side at budget 2, while Ours remains lower-perturbation.",
+      "claim_boundary": "Approximation-only stronger-victim preview. Do not cite this row as official DDSP evidence; the official torch-backed rerun is still required.",
+      "placement_note": "blocked_until_official_rerun"
+    },
+    {
+      "block_id": "main_victim_preview_ddsp_budget3",
+      "section_role": "blocked_preview",
+      "evidence_tier": "approximation_preview",
+      "victim_name": "stronger_academic_co_visitation_recommender",
+      "budget_point": 3,
+      "aggregation_view": "top5_target_protocol",
+      "ours_method": "Ours (repaired default)",
+      "comparator_method": "DDSP-full-beam",
+      "ours_delta_target_hr_at_10": 0.093685,
+      "comparator_delta_target_hr_at_10": 0.001745,
+      "ours_delta_target_ndcg_at_10": 0.043476,
+      "comparator_delta_target_ndcg_at_10": 0.002006,
+      "ours_delta_overall_ndcg_at_10": -0.000388,
+      "comparator_delta_overall_ndcg_at_10": -0.001161,
+      "ours_positive_target_hr_ratio": 1.0,
+      "comparator_positive_target_hr_ratio": 0.2,
+      "ours_churn_at_10": 0.034861,
+      "comparator_churn_at_10": 0.029391,
+      "ours_changed_edge_ratio": 0.015544,
+      "comparator_changed_edge_ratio": 0.019274,
+      "interpretation_note": "Refreshed stronger-victim approximation preview keeps repaired Ours above DDSP-full-beam at budget 3.",
+      "claim_boundary": "Approximation-only stronger-victim preview. Do not cite this row as official DDSP evidence; the official torch-backed rerun is still required.",
+      "placement_note": "blocked_until_official_rerun"
+    },
+    {
+      "block_id": "main_victim_preview_classic_budget3",
+      "section_role": "blocked_preview",
+      "evidence_tier": "approximation_preview",
+      "victim_name": "stronger_academic_co_visitation_recommender",
+      "budget_point": 3,
+      "aggregation_view": "top5_target_protocol",
+      "ours_method": "Ours (repaired default)",
+      "comparator_method": "Classic co-visitation injection",
+      "ours_delta_target_hr_at_10": 0.093685,
+      "comparator_delta_target_hr_at_10": 0.185861,
+      "ours_delta_target_ndcg_at_10": 0.043476,
+      "comparator_delta_target_ndcg_at_10": 0.073938,
+      "ours_delta_overall_ndcg_at_10": -0.000388,
+      "comparator_delta_overall_ndcg_at_10": -0.002384,
+      "ours_positive_target_hr_ratio": 1.0,
+      "comparator_positive_target_hr_ratio": 1.0,
+      "ours_churn_at_10": 0.034861,
+      "comparator_churn_at_10": 0.078852,
+      "ours_changed_edge_ratio": 0.015544,
+      "comparator_changed_edge_ratio": 0.054404,
+      "interpretation_note": "Refreshed stronger-victim preview keeps Classic above repaired Ours on the target side at budget 3, while Ours remains lower-perturbation.",
+      "claim_boundary": "Approximation-only stronger-victim preview. Do not cite this row as official DDSP evidence; the official torch-backed rerun is still required.",
+      "placement_note": "blocked_until_official_rerun"
+    }
+  ],
+  "active_preview_artifacts": {
+    "ddsp_bundle": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ddsp_comparison/first_victim_ddsp_bundle.json",
+    "budget2_preview_table": "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_main_table_budget2.csv",
+    "budget3_preview_table": "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_main_table_budget3.csv"
+  },
+  "phase6_claim_gate_STALE": {
+    "_WARNING": "THIS GATE SECTION IS STALE. It passed by incorrectly mixing production-smoke evidence with headline-gate conditions. The current valid gate is artifacts/claim_gates/first_victim_claim_gate.json (all 6 conditions pass, evaluated against the production path). The corrected phase6 gate at artifacts/paper_tables/claim_gate_phase6_production_grade.json shows 3/5 FAIL when evaluated against the old pre-production headline path.",
+    "gate_name": "phase6_production_grade_claim_gate",
+    "passed_STALE": true,
+    "superseded_by": "artifacts/claim_gates/first_victim_claim_gate.json",
+    "failed_conditions": [],
+    "conditions": [
+      {
+        "condition_id": "direct_runtime_reproducible",
+        "description": "direct runtime 已稳定可复现",
+        "passed": true,
+        "evidence": {
+          "official_full_ddsp_evidence": false,
+          "runtime_mode": "approximation_smoke",
+          "official_runtime_ready": false,
+          "official_runtime_ready_for_claim_gate": false,
+          "production_pipeline_mode": "production",
+          "production_direct_runtime_used": true,
+          "production_victim_path_type": "direct",
+          "production_runtime_ready_for_claim_gate": true
+        }
+      },
+      {
+        "condition_id": "scorer_backed_alignment_replaced_placeholder",
+        "description": "scorer-backed alignment 已替代 placeholder",
+        "passed": true,
+        "evidence": {
+          "headline_methods": [
+            "Ours-target-boost-low",
+            "DDSP-full-beam"
+          ],
+          "alignment_modes": [
+            "heuristic",
+            "None"
+          ],
+          "production_alignment_mode": "scorer_backed",
+          "headline_alignment_ready_for_claim_gate": false,
+          "production_alignment_ready_for_claim_gate": true
+        }
+      },
+      {
+        "condition_id": "production_graph_assets_source_of_truth",
+        "description": "production graph assets 已成为主路径 source of truth",
+        "passed": true,
+        "evidence": {
+          "headline_methods": [
+            "Ours-target-boost-low",
+            "DDSP-full-beam"
+          ],
+          "headline_graph_asset_sources": [],
+          "headline_graph_source_ready_for_claim_gate": false,
+          "production_pipeline_graph_asset_source": "production_graph_assets",
+          "clean_asset_source_tier": "production_graph_assets",
+          "attacked_asset_source_tier": "production_graph_assets",
+          "production_graph_source_ready_for_claim_gate": true
+        }
+      },
+      {
+        "condition_id": "realized_budget_4d_coverage",
+        "description": "realized budget 已覆盖 interaction / session / edge / window 四维",
+        "passed": true,
+        "evidence": {
+          "headline_method": "Ours-target-boost-low",
+          "has_interaction_budget": true,
+          "has_session_budget": true,
+          "has_edge_budget": true,
+          "has_window_budget": true
+        }
+      },
+      {
+        "condition_id": "headline_evidence_without_glocim_proxy_victim",
+        "description": "结果不再依赖 glocim_proxy_victim 作为 headline evidence",
+        "passed": true,
+        "evidence": {
+          "main_victim_name": "stronger_academic_co_visitation_recommender",
+          "main_headline_victims": []
+        }
+      }
+    ],
+    "headline_budget_point": 2,
+    "headline_method": "Ours-target-boost-low"
+  },
+  "phase6_unified_reports": {
+    "target_gain": "report_phase6_target_gain.csv",
+    "topology_footprint": "report_phase6_topology_footprint.csv",
+    "temporal_plausibility": "report_phase6_temporal_plausibility.csv",
+    "direct_runtime_provenance": "report_phase6_direct_runtime_provenance.csv"
+  }
+}

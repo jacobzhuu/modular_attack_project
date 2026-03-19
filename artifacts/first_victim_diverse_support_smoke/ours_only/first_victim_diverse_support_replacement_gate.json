@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "thresholds": {
+    "min_delta_target_ndcg_gap": -0.002,
+    "max_churn_gap": 0.02,
+    "max_changed_edge_ratio_gap": 0.02,
+    "min_payload_unique_item_ratio_gain": 0.0,
+    "min_pairwise_jaccard_reduction": 0.05
+  },
+  "budget_checks": [
+    {
+      "budget_point": 2,
+      "ndcg_gap": 0.024504,
+      "churn_gap": 0.001653,
+      "changed_edge_ratio_gap": 0.0,
+      "payload_unique_item_ratio_gain": 0.0,
+      "pairwise_jaccard_reduction": 0.166667,
+      "checks": {
+        "target_ndcg_not_clearly_worse": true,
+        "churn_not_significantly_worse": true,
+        "changed_edge_ratio_not_significantly_worse": true,
+        "payload_unique_item_ratio_not_worse": true,
+        "pairwise_sequence_jaccard_clearly_better": true
+      }
+    },
+    {
+      "budget_point": 3,
+      "ndcg_gap": 0.068694,
+      "churn_gap": 0.003305,
+      "changed_edge_ratio_gap": 0.085106,
+      "payload_unique_item_ratio_gain": 0.037037,
+      "pairwise_jaccard_reduction": 0.166667,
+      "checks": {
+        "target_ndcg_not_clearly_worse": true,
+        "churn_not_significantly_worse": true,
+        "changed_edge_ratio_not_significantly_worse": false,
+        "payload_unique_item_ratio_not_worse": true,
+        "pairwise_sequence_jaccard_clearly_better": true
+      }
+    }
+  ],
+  "decision": "candidate protocol stays supplementary until the gate is cleared"
+}

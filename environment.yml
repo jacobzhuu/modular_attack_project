@@ -1,0 +1,14 @@
+name: modular-attack
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.24,<1.27
+  - scipy>=1.10,<1.11
+  - scikit-learn>=1.3,<1.4
+  - numba>=0.58,<0.59
+  - matplotlib>=3.7,<3.8
+  - tqdm>=4.67,<5
+  - pytorch>=2.4,<2.5
+  - pip

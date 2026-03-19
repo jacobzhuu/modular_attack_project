@@ -1,0 +1,22 @@
+{
+  "output_dir": "artifacts/first_victim_diverse_support_smoke",
+  "ours_only_bundle_path": "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_bundle.json",
+  "replacement_gate_passed": false,
+  "expanded_comparison_generated": false,
+  "expanded_manifest_path": null,
+  "generated_files": [
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_bundle.json",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_main_table_budget2.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_main_table_budget3.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_manifest.json",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_ours_only_table_budget2.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_ours_only_table_budget3.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_realized_budget_budget2.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_realized_budget_budget3.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_sequence_stats_budget2.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_sequence_stats_budget3.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_target_rows_budget2.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_ours_only_target_rows_budget3.csv",
+    "artifacts/first_victim_diverse_support_smoke/ours_only/first_victim_diverse_support_replacement_gate.json"
+  ]
+}

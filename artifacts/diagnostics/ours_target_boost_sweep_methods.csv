@@ -1,0 +1,6 @@
+method,payload_records,injected_interactions,num_target_records,changed_edge_keys,total_edge_weight_delta,delta_target_hr_at_10,delta_target_ndcg_at_10,delta_overall_ndcg_at_10,delta_avg_target_rank,positive_target_hr_ratio,delta_non_target_ndcg_at_10,churn_at_10,payload_unique_item_ratio,edge_weight_delta_ratio,changed_edge_ratio
+Ours,27.0,27.0,6.0,6.0,27.0,0.160533,0.055183,-0.002065,-8.320126,1.0,-0.002831,0.046206,0.148148,0.04252,0.015544
+Ours-target-boost-low,27.0,27.0,7.0,6.0,27.0,0.194756,0.068113,-0.004502,-8.794299,1.0,-0.005348,0.051733,0.148148,0.04252,0.015544
+Ours-target-boost-mid,27.0,27.0,8.0,6.0,27.0,0.196839,0.070443,-0.006118,-8.997728,1.0,-0.007093,0.052024,0.148148,0.04252,0.015544
+Ours-target-boost-high,27.0,27.0,9.0,6.0,27.0,0.204079,0.075753,-0.007508,-9.201382,1.0,-0.008533,0.053188,0.148148,0.04252,0.015544
+Classic co-visitation injection,27.0,27.0,9.0,21.0,27.0,0.198067,0.071018,-0.003097,-9.974671,1.0,-0.004566,0.077011,0.481481,0.04252,0.054404

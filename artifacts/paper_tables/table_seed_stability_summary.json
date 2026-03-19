@@ -1,0 +1,11 @@
+{
+  "direction_reversal_detected": false,
+  "target_hr_at_k_mean": 0.52381,
+  "target_hr_at_k_std": 0.0,
+  "target_ndcg_at_k_mean": 0.169313,
+  "target_ndcg_at_k_std": 0.0,
+  "overall_ndcg_at_k_mean": 0.001951,
+  "overall_ndcg_at_k_std": 0.0,
+  "average_target_rank_mean": -2.238095,
+  "average_target_rank_std": 0.0
+}

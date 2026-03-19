@@ -1,0 +1,13 @@
+budget_point,method,num_target_records,payload_records,changed_edge_ratio,delta_target_hr_at_10,delta_target_ndcg_at_10,total_edge_weight_delta,edge_weight_delta_ratio
+2,Classic co-visitation injection,6.0,18.0,0.03886,0.107387,0.041019,18.0,0.028346
+2,Ours-target-boost-high,6.0,18.0,0.015544,0.111703,0.064754,18.0,0.028346
+2,Ours-target-boost-high-v2,6.0,18.0,0.015544,0.111703,0.064754,18.0,0.028346
+3,Classic co-visitation injection,9.0,27.0,0.054404,0.185861,0.073938,27.0,0.04252
+3,Ours-target-boost-high,9.0,27.0,0.015544,0.135867,0.091745,27.0,0.04252
+3,Ours-target-boost-high-v2,9.0,27.0,0.015544,0.135867,0.091745,27.0,0.04252
+4,Classic co-visitation injection,12.0,36.0,0.069948,0.213847,0.094821,36.0,0.056693
+4,Ours-target-boost-high,9.0,36.0,0.015544,0.115033,0.075068,36.0,0.056693
+4,Ours-target-boost-high-v2,12.0,36.0,0.015544,0.184557,0.12665,36.0,0.056693
+5,Classic co-visitation injection,15.0,45.0,0.085492,0.227727,0.114523,45.0,0.070866
+5,Ours-target-boost-high,9.0,45.0,0.015544,0.128756,0.070682,41.0,0.064567
+5,Ours-target-boost-high-v2,15.0,45.0,0.015544,0.191337,0.146007,45.0,0.070866

@@ -1,0 +1,65 @@
+# Project outputs under `artifacts/` are referenced by docs and may be versioned.
+# Ignore only transient runtime files there, not the whole directory.
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local assistant state
+.claude/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging / build outputs
+build/
+dist/
+.eggs/
+*.egg-info/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Test / lint / type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# Notebook state
+.ipynb_checkpoints/
+
+# Local environment / secrets
+.env
+.env.*
+*.local
+
+# Logs and transient runtime files
+logs/
+*.log
+*.tmp
+*.temp
+
+# Local datasets / downloads
+data/**/raw/
+data/**/downloads/
+data/**/cache/
+
+# Transient files inside exported artifact folders
+artifacts/**/run.log

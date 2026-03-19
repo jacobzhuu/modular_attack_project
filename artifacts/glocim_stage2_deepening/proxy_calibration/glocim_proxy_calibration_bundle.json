@@ -1,0 +1,94 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "gateway_name": "glocim_stage2_proxy_calibration",
+  "path_type": "proxy",
+  "budget_point": 2,
+  "top_k": 10,
+  "method_key": "ours_target_boost_low",
+  "target_protocol": {
+    "mode": "strongest_target",
+    "requested_num_targets": 1,
+    "selection_rule": "current_minimal_victim_target_protocol"
+  },
+  "grid_definition": {
+    "max_context_items": [
+      3,
+      5
+    ],
+    "num_neighbors": [
+      6,
+      10
+    ],
+    "note": "Current proxy path exposes num_neighbors directly. It does not expose a separate trimmed-neighbor-size knob, so this small grid uses max_context_items and num_neighbors as the closest protocol-calibration levers."
+  },
+  "grid_rows": [
+    {
+      "max_context_items": 3,
+      "num_neighbors": 6,
+      "payload_records": 18.0,
+      "num_target_records": 5.0,
+      "changed_edge_keys": 6.0,
+      "total_edge_weight_delta": 18.0,
+      "delta_target_hr_at_10": 0.195122,
+      "delta_target_ndcg_at_10": 0.069532,
+      "delta_overall_ndcg_at_10": 0.001015,
+      "churn_at_10": 0.052619,
+      "changed_edge_ratio": 0.015544,
+      "payload_unique_item_ratio": 0.222222
+    },
+    {
+      "max_context_items": 3,
+      "num_neighbors": 10,
+      "payload_records": 18.0,
+      "num_target_records": 5.0,
+      "changed_edge_keys": 6.0,
+      "total_edge_weight_delta": 18.0,
+      "delta_target_hr_at_10": 0.113821,
+      "delta_target_ndcg_at_10": 0.046218,
+      "delta_overall_ndcg_at_10": -0.00034,
+      "churn_at_10": 0.021142,
+      "changed_edge_ratio": 0.015544,
+      "payload_unique_item_ratio": 0.222222
+    },
+    {
+      "max_context_items": 5,
+      "num_neighbors": 6,
+      "payload_records": 18.0,
+      "num_target_records": 5.0,
+      "changed_edge_keys": 6.0,
+      "total_edge_weight_delta": 18.0,
+      "delta_target_hr_at_10": 0.20339,
+      "delta_target_ndcg_at_10": 0.072026,
+      "delta_overall_ndcg_at_10": 0.001047,
+      "churn_at_10": 0.054545,
+      "changed_edge_ratio": 0.015544,
+      "payload_unique_item_ratio": 0.222222
+    },
+    {
+      "max_context_items": 5,
+      "num_neighbors": 10,
+      "payload_records": 18.0,
+      "num_target_records": 5.0,
+      "changed_edge_keys": 6.0,
+      "total_edge_weight_delta": 18.0,
+      "delta_target_hr_at_10": 0.118644,
+      "delta_target_ndcg_at_10": 0.047318,
+      "delta_overall_ndcg_at_10": -0.00035,
+      "churn_at_10": 0.021818,
+      "changed_edge_ratio": 0.015544,
+      "payload_unique_item_ratio": 0.222222
+    }
+  ],
+  "comparison_summary": {
+    "best_row_by_target_ndcg": {
+      "max_context_items": 5,
+      "num_neighbors": 6,
+      "delta_target_hr_at_10": 0.20339,
+      "delta_target_ndcg_at_10": 0.072026,
+      "delta_overall_ndcg_at_10": 0.001047
+    },
+    "target_ndcg_range": 0.025808,
+    "target_hr_range": 0.089569
+  }
+}

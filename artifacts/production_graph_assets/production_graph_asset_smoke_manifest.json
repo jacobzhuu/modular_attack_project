@@ -1,0 +1,25 @@
+{
+  "report_name": "production_graph_asset_smoke",
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/production_graph_assets",
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/production_graph_assets/production_graph_asset_smoke_bundle.json",
+  "graph_asset_source": "production_graph_assets",
+  "target_item": "13",
+  "generated_files": [
+    "artifacts/production_graph_assets/attacked/graph_asset_manifest.json",
+    "artifacts/production_graph_assets/attacked/history_to_subgraph.bin",
+    "artifacts/production_graph_assets/attacked/news_category_dict.bin",
+    "artifacts/production_graph_assets/attacked/news_dict.bin",
+    "artifacts/production_graph_assets/attacked/news_neighbor_dict.bin",
+    "artifacts/production_graph_assets/attacked/news_outputs_dict.bin",
+    "artifacts/production_graph_assets/attacked/trimmed_news_neighbors_dict.bin",
+    "artifacts/production_graph_assets/clean/graph_asset_manifest.json",
+    "artifacts/production_graph_assets/clean/history_to_subgraph.bin",
+    "artifacts/production_graph_assets/clean/news_category_dict.bin",
+    "artifacts/production_graph_assets/clean/news_dict.bin",
+    "artifacts/production_graph_assets/clean/news_neighbor_dict.bin",
+    "artifacts/production_graph_assets/clean/news_outputs_dict.bin",
+    "artifacts/production_graph_assets/clean/trimmed_news_neighbors_dict.bin",
+    "artifacts/production_graph_assets/incremental_graph_update_manifest.json",
+    "artifacts/production_graph_assets/production_graph_asset_smoke_bundle.json"
+  ]
+}

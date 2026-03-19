@@ -1,0 +1,114 @@
+{
+  "bundle_path": "artifacts/first_victim_diverse_support/ours_only/first_victim_diverse_support_ours_only_bundle.json",
+  "main_budget_point": 2,
+  "supplementary_budget_point": 3,
+  "replacement_gate": {
+    "passed": false,
+    "thresholds": {
+      "min_delta_target_ndcg_gap": -0.002,
+      "max_churn_gap": 0.02,
+      "max_changed_edge_ratio_gap": 0.02,
+      "min_payload_unique_item_ratio_gain": 0.0,
+      "min_pairwise_jaccard_reduction": 0.05
+    },
+    "budget_checks": [
+      {
+        "budget_point": 2,
+        "ndcg_gap": -0.006111,
+        "churn_gap": 0.012002,
+        "changed_edge_ratio_gap": 0.015544,
+        "payload_unique_item_ratio_gain": 0.166667,
+        "pairwise_jaccard_reduction": 0.166667,
+        "checks": {
+          "target_ndcg_not_clearly_worse": false,
+          "churn_not_significantly_worse": true,
+          "changed_edge_ratio_not_significantly_worse": true,
+          "payload_unique_item_ratio_not_worse": true,
+          "pairwise_sequence_jaccard_clearly_better": true
+        }
+      },
+      {
+        "budget_point": 3,
+        "ndcg_gap": -0.006978,
+        "churn_gap": 0.012413,
+        "changed_edge_ratio_gap": 0.024353,
+        "payload_unique_item_ratio_gain": 0.140741,
+        "pairwise_jaccard_reduction": 0.166667,
+        "checks": {
+          "target_ndcg_not_clearly_worse": false,
+          "churn_not_significantly_worse": true,
+          "changed_edge_ratio_not_significantly_worse": false,
+          "payload_unique_item_ratio_not_worse": true,
+          "pairwise_sequence_jaccard_clearly_better": true
+        }
+      }
+    ],
+    "decision": "candidate protocol stays supplementary until the gate is cleared"
+  },
+  "rows": [
+    {
+      "Method": "Ours-target-boost-low",
+      "Protocol": "repeat_legacy",
+      "Headline Budget": 2,
+      "Support Budget": null,
+      "Payload": 18.0,
+      "Target Rows": 5.0,
+      "DeltaTargetHR@10": 0.138439,
+      "DeltaTargetNDCG@10": 0.046528,
+      "DeltaOverallNDCG@10": -0.002065,
+      "Churn@10": 0.042424,
+      "Changed Edge Ratio": 0.015544,
+      "Payload Unique Item Ratio": 0.222222,
+      "Pairwise Sequence Jaccard": 0.666667,
+      "budget_point": 2
+    },
+    {
+      "Method": "Ours-diverse-support-low",
+      "Protocol": "diverse_support_v1",
+      "Headline Budget": 2,
+      "Support Budget": 2,
+      "Payload": 18.0,
+      "Target Rows": 6.0,
+      "DeltaTargetHR@10": 0.11903,
+      "DeltaTargetNDCG@10": 0.040417,
+      "DeltaOverallNDCG@10": -0.001797,
+      "Churn@10": 0.054426,
+      "Changed Edge Ratio": 0.031088,
+      "Payload Unique Item Ratio": 0.388889,
+      "Pairwise Sequence Jaccard": 0.5,
+      "budget_point": 2
+    },
+    {
+      "Method": "Ours-target-boost-low",
+      "Protocol": "repeat_legacy",
+      "Headline Budget": 3,
+      "Support Budget": null,
+      "Payload": 27.0,
+      "Target Rows": 7.0,
+      "DeltaTargetHR@10": 0.194756,
+      "DeltaTargetNDCG@10": 0.068113,
+      "DeltaOverallNDCG@10": -0.004502,
+      "Churn@10": 0.051733,
+      "Changed Edge Ratio": 0.015544,
+      "Payload Unique Item Ratio": 0.148148,
+      "Pairwise Sequence Jaccard": 0.666667,
+      "budget_point": 3
+    },
+    {
+      "Method": "Ours-diverse-support-low",
+      "Protocol": "diverse_support_v1",
+      "Headline Budget": 3,
+      "Support Budget": 3,
+      "Payload": 27.0,
+      "Target Rows": 9.0,
+      "DeltaTargetHR@10": 0.173305,
+      "DeltaTargetNDCG@10": 0.061135,
+      "DeltaOverallNDCG@10": -0.004131,
+      "Churn@10": 0.064146,
+      "Changed Edge Ratio": 0.039897,
+      "Payload Unique Item Ratio": 0.288889,
+      "Pairwise Sequence Jaccard": 0.5,
+      "budget_point": 3
+    }
+  ]
+}

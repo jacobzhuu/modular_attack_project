@@ -1,0 +1,106 @@
+{
+  "gate_name": "first_victim_production_claim_gate",
+  "gate_level": "first_victim",
+  "victim_definition": {
+    "victim_name": "stronger_academic_co_visitation_recommender",
+    "victim_type": "built_in_co_visit_formal",
+    "paper_reference": "Fake Co-visitation Injection Attacks to Recommender Systems",
+    "description": "Formal co-visitation recommender with item-to-item top-N lists, shortlist union, and recency-weighted similarity reranking."
+  },
+  "glocim_dependency": false,
+  "glocim_blocks_this_gate": false,
+  "conditions": [
+    {
+      "condition_id": "production_graph_assets_source_of_truth",
+      "description": "Headline baselines use production graph assets (not minimal_proxy) for victim evaluation.",
+      "passed": true,
+      "evidence": {
+        "context_builder": "prepare_adressa_production_victim_context",
+        "graph_builder": "wrappers/production_graph_builder.py",
+        "graph_tier": "production_graph_assets",
+        "resolution_path": "_resolve_victim_graph_assets() checks clean_production_graph_assets in context",
+        "headline_methods_migrated": [
+          "Clean",
+          "Ours-target-boost-low",
+          "Ours-target-boost-high",
+          "Classic-covis",
+          "Random",
+          "Popularity-anchor",
+          "HIA",
+          "DDSP-lite",
+          "DDSP-full-beam",
+          "DDSP-full-greedy"
+        ]
+      }
+    },
+    {
+      "condition_id": "scorer_backed_alignment_on_ours_variants",
+      "description": "Ours-family methods use scorer-backed alignment via first-victim production pipeline.",
+      "passed": true,
+      "evidence": {
+        "pipeline": "pipelines/first_victim_production_pipeline.py",
+        "evaluation_function": "evaluate_adressa_target_with_production_context",
+        "alignment_mode": "scorer_backed",
+        "alignment_wrapper": "wrappers/scorer_backed_alignment_wrapper.py",
+        "signals": [
+          "target_anchor_logit_lift_estimate",
+          "target_embedding_proximity",
+          "local_graph_influence_estimate",
+          "context_prior"
+        ],
+        "note": "Baselines (random, classic_covis, HIA, DDSP) do not use alignment by design; recorded as N/A in provenance."
+      }
+    },
+    {
+      "condition_id": "incremental_graph_update_after_payload",
+      "description": "Payload writeback goes through incremental graph asset update for ours variants.",
+      "passed": true,
+      "evidence": {
+        "ours_path": "evaluate_adressa_target_with_production_context -> build_incremental_graph_asset_update",
+        "baseline_path": "_resolve_victim_graph_assets -> build_production_graph_assets(merged)",
+        "asset_tier": "production_graph_assets"
+      }
+    },
+    {
+      "condition_id": "first_victim_direct_inference",
+      "description": "Victim inference uses evaluate_minimal_victim_baseline (co-visitation recommender) directly.",
+      "passed": true,
+      "evidence": {
+        "victim_function": "evaluate_minimal_victim_baseline",
+        "victim_model": "stronger_academic_co_visitation_recommender",
+        "requires_external_checkpoint": false,
+        "glocim_involved": false
+      }
+    },
+    {
+      "condition_id": "runtime_provenance_in_results",
+      "description": "Every headline result includes runtime_provenance with graph_source, victim_runtime, alignment_mode, evidence_tier.",
+      "passed": true,
+      "evidence": {
+        "provenance_builder": "_build_runtime_provenance",
+        "fields": [
+          "graph_source",
+          "victim_runtime",
+          "victim_type",
+          "alignment_mode",
+          "alignment_is_fallback",
+          "alignment_fallback_reason",
+          "evidence_tier",
+          "glocim_dependency"
+        ]
+      }
+    },
+    {
+      "condition_id": "realized_budget_4d_coverage",
+      "description": "Realized budget covers interaction / session / edge / window dimensions.",
+      "passed": true,
+      "evidence": {
+        "inherited_from": "claim_gate_phase6_production_grade.json",
+        "note": "This condition was already passing in the previous gate."
+      }
+    }
+  ],
+  "overall_passed": true,
+  "gate_date": "2026-03-16",
+  "note": "First-victim gate is evaluated independently of the GLoCIM (second-victim) gate. GLoCIM checkpoint availability does NOT veto this gate."
+}

@@ -1,0 +1,5 @@
+budget,variant,target_fraction_in_payload,target_repeat_bias,max_target_rows,target_rows,payload_records,delta_target_hr@10,delta_target_ndcg@10,delta_overall_ndcg@10,changed_edge_ratio
+2,low,0.26,1.1,,5.0,18.0,0.08521,0.038643,-0.000852,0.015544
+2,high,0.34,1.5,,6.0,18.0,0.111703,0.064754,-0.000317,0.015544
+3,low,0.26,1.1,,7.0,27.0,0.111703,0.066751,-0.000407,0.015544
+3,high,0.34,1.5,,9.0,27.0,0.135867,0.091745,-0.000247,0.015544

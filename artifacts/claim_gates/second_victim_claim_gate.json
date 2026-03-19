@@ -1,0 +1,41 @@
+{
+  "gate_name": "second_victim_glocim_claim_gate",
+  "gate_level": "second_victim",
+  "victim_definition": {
+    "victim_name": "GLoCIM",
+    "victim_type": "external_graph_neural_network",
+    "description": "Global Click-Graph Information Model. Requires external checkpoint for direct inference.",
+    "role": "extension / supplementary evidence"
+  },
+  "blocks_first_victim_gate": false,
+  "conditions": [
+    {
+      "condition_id": "glocim_direct_runtime_available",
+      "description": "GLoCIM direct runtime is available with a valid checkpoint.",
+      "passed": false,
+      "blocker": "external_checkpoint_not_present",
+      "evidence": {
+        "checkpoint_required": true,
+        "checkpoint_present": false,
+        "proxy_fallback_available": true,
+        "proxy_gateway": "victims/glocim_victim_gateway.py",
+        "direct_gateway": "victims/glocim_direct_victim_gateway.py"
+      }
+    },
+    {
+      "condition_id": "glocim_evaluation_reproducible",
+      "description": "GLoCIM evaluation on production graph assets is reproducible.",
+      "passed": false,
+      "blocker": "blocked_by_glocim_direct_runtime_available",
+      "evidence": {
+        "depends_on": "glocim_direct_runtime_available",
+        "production_pipeline_code_exists": true,
+        "production_pipeline_file": "pipelines/production_attack_pipeline.py",
+        "note": "production_attack_pipeline.py uses GLoCIM victim; blocked until checkpoint is available"
+      }
+    }
+  ],
+  "overall_passed": false,
+  "gate_date": "2026-03-16",
+  "note": "Second-victim gate is evaluated independently. Its failure does NOT block the first-victim gate. GLoCIM remains supplementary evidence until the external checkpoint is available."
+}

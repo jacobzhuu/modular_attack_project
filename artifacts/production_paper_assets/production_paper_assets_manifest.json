@@ -1,0 +1,67 @@
+{
+  "experiment_date": "2026-03-16",
+  "dataset": "Adressa",
+  "victim": "stronger_academic_co_visitation_recommender",
+  "graph_source": "production_graph_assets",
+  "glocim_dependency": false,
+  "evidence_tier": "first_victim_production",
+  "experiment_sets": {
+    "production_main_comparison": {
+      "budgets": [
+        2,
+        3
+      ],
+      "methods": [
+        "clean",
+        "classic_covis",
+        "hia",
+        "ours_target_boost_low",
+        "ours_target_boost_high",
+        "ddsp_full_beam",
+        "ddsp_lite"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "targets": 5,
+      "bundle": "/home/zhuzy/projects/modular_attack_project/artifacts/production_main_comparison/production_main_comparison_bundle.json"
+    },
+    "production_budget_curve": {
+      "budgets": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        "classic_covis",
+        "hia",
+        "ours_target_boost_low",
+        "ours_target_boost_high",
+        "ddsp_full_beam"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "targets": 5,
+      "bundle": "/home/zhuzy/projects/modular_attack_project/artifacts/production_budget_curve/production_budget_curve_bundle.json"
+    }
+  },
+  "paper_assets": [
+    "table_production_main_comparison.json",
+    "table_production_budget_curve.json",
+    "table_production_realized_budget.json",
+    "manifest_production_runtime_provenance.json",
+    "table_production_footprint_diagnostics.json",
+    "claim_gate_first_victim_snapshot.json"
+  ]
+}

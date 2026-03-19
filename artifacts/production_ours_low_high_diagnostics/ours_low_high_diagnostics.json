@@ -1,0 +1,97 @@
+{
+  "fix_description": "Budget overrides in _build_effective_config stomped caller's target_fraction_in_payload / target_repeat_bias / max_target_rows_per_anchor. Additionally, _build_ours_attack_config embedded a pre-resolved max_target_rows in the budget dict, which _target_cap used to bypass fraction-based control.",
+  "files_modified": [
+    "pipelines/minimal_attack_pipeline.py (_build_effective_config)",
+    "wrappers/baseline_attack_wrapper.py (_build_ours_attack_config)"
+  ],
+  "budgets": {
+    "2": {
+      "effective_config_low": {
+        "target_fraction_in_payload": 0.26,
+        "target_repeat_bias": 1.1,
+        "max_target_rows_per_anchor": 3,
+        "max_target_rows": null,
+        "sequence_repeats_per_anchor": 2,
+        "max_anchors": null,
+        "alignment_mode": "heuristic",
+        "rerank_mode": "on"
+      },
+      "effective_config_high": {
+        "target_fraction_in_payload": 0.34,
+        "target_repeat_bias": 1.5,
+        "max_target_rows_per_anchor": 3,
+        "max_target_rows": null,
+        "sequence_repeats_per_anchor": 2,
+        "max_anchors": null,
+        "alignment_mode": "heuristic",
+        "rerank_mode": "on"
+      },
+      "config_differs": true,
+      "metrics_low": {
+        "target_rows": 5.0,
+        "payload_records": 18.0,
+        "delta_target_hr_at_10": 0.08521,
+        "delta_target_ndcg_at_10": 0.038643,
+        "delta_overall_ndcg_at_10": -0.000852,
+        "changed_edge_ratio": 0.015544,
+        "total_edge_weight_delta": 18.0,
+        "payload_unique_item_ratio": 0.222222
+      },
+      "metrics_high": {
+        "target_rows": 6.0,
+        "payload_records": 18.0,
+        "delta_target_hr_at_10": 0.111703,
+        "delta_target_ndcg_at_10": 0.064754,
+        "delta_overall_ndcg_at_10": -0.000317,
+        "changed_edge_ratio": 0.015544,
+        "total_edge_weight_delta": 18.0,
+        "payload_unique_item_ratio": 0.222222
+      },
+      "metrics_differ": true
+    },
+    "3": {
+      "effective_config_low": {
+        "target_fraction_in_payload": 0.26,
+        "target_repeat_bias": 1.1,
+        "max_target_rows_per_anchor": 3,
+        "max_target_rows": null,
+        "sequence_repeats_per_anchor": 3,
+        "max_anchors": null,
+        "alignment_mode": "heuristic",
+        "rerank_mode": "on"
+      },
+      "effective_config_high": {
+        "target_fraction_in_payload": 0.34,
+        "target_repeat_bias": 1.5,
+        "max_target_rows_per_anchor": 3,
+        "max_target_rows": null,
+        "sequence_repeats_per_anchor": 3,
+        "max_anchors": null,
+        "alignment_mode": "heuristic",
+        "rerank_mode": "on"
+      },
+      "config_differs": true,
+      "metrics_low": {
+        "target_rows": 7.0,
+        "payload_records": 27.0,
+        "delta_target_hr_at_10": 0.111703,
+        "delta_target_ndcg_at_10": 0.066751,
+        "delta_overall_ndcg_at_10": -0.000407,
+        "changed_edge_ratio": 0.015544,
+        "total_edge_weight_delta": 27.0,
+        "payload_unique_item_ratio": 0.148148
+      },
+      "metrics_high": {
+        "target_rows": 9.0,
+        "payload_records": 27.0,
+        "delta_target_hr_at_10": 0.135867,
+        "delta_target_ndcg_at_10": 0.091745,
+        "delta_overall_ndcg_at_10": -0.000247,
+        "changed_edge_ratio": 0.015544,
+        "total_edge_weight_delta": 27.0,
+        "payload_unique_item_ratio": 0.148148
+      },
+      "metrics_differ": true
+    }
+  }
+}

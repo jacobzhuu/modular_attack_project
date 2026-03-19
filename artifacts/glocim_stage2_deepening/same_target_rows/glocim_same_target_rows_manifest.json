@@ -1,0 +1,13 @@
+{
+  "dataset": "Adressa",
+  "victim_name": "glocim_proxy_victim",
+  "path_type": "proxy",
+  "budget_point": 2,
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/glocim_stage2_deepening/same_target_rows",
+  "generated_files": [
+    "glocim_same_target_rows_bundle.json",
+    "glocim_same_target_rows_main_table_budget2.csv",
+    "glocim_same_target_rows_realized_budget_budget2.csv",
+    "glocim_same_target_rows_target_rows_budget2.csv"
+  ]
+}

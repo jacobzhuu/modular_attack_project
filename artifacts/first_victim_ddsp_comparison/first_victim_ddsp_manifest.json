@@ -1,0 +1,31 @@
+{
+  "default_ours_method_key": "ours_target_boost_low",
+  "comparison_label": "first-victim DDSP approximation-only comparison",
+  "result_evidence_tier": "approximation_only",
+  "official_full_ddsp_evidence": false,
+  "runtime_mode": "approximation_smoke",
+  "python_version": "3.10.16",
+  "torch_version": null,
+  "cuda_available": false,
+  "device": "cpu",
+  "main_budget_point": 2,
+  "supplementary_budget_point": 3,
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ddsp_comparison",
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ddsp_comparison/first_victim_ddsp_bundle.json",
+  "runtime_provenance_file": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ddsp_comparison/first_victim_ddsp_runtime_provenance.json",
+  "paper_ready_summary_generated": false,
+  "paper_ready_summary_manifest": null,
+  "generated_files": [
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_bundle.json",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_main_table_budget2.csv",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_main_table_budget3.csv",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_manifest.json",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_realized_budget_budget2.csv",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_realized_budget_budget3.csv",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_runtime_provenance.json",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_sequence_stats_budget2.csv",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_sequence_stats_budget3.csv",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_target_rows_budget2.csv",
+    "artifacts/first_victim_ddsp_comparison/first_victim_ddsp_target_rows_budget3.csv"
+  ]
+}

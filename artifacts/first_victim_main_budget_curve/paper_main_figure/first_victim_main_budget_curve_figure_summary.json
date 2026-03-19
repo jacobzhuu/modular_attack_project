@@ -1,0 +1,37 @@
+{
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_main_budget_curve/first_victim_main_budget_curve_bundle.json",
+  "dataset": "Adressa",
+  "victim": "stronger_academic_co_visitation_recommender",
+  "budgets": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "method_keys": [
+    "classic_covis",
+    "ddsp_full_beam",
+    "ours_target_boost_low",
+    "ours_target_boost_high"
+  ],
+  "shared_seed_list": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "headline_operating_point": 2,
+  "supplementary_operating_point": 3,
+  "result_evidence_tier": "approximation_only",
+  "official_full_ddsp_evidence": false,
+  "budget_alignment_note": "budget uses the frozen mainline injected-interaction alignment under sequence_repeats_per_anchor; no alternate protocol is introduced here",
+  "positioning_notes": [
+    "The new asset strengthens the main-victim trend analysis.",
+    "It complements the existing budget=2/3 comparison block.",
+    "It does not alter the frozen mainline protocol.",
+    "It does not change second-victim positioning.",
+    "It does not replace formal one-factor ablation."
+  ]
+}

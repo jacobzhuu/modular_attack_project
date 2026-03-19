@@ -1,0 +1,4 @@
+method,delta_target_hr_at_10,delta_target_ndcg_at_10,num_target_records,changed_edge_ratio,payload_records
+Classic co-visitation injection,0.227727,0.114523,15.0,0.085492,45.0
+Ours-target-boost-high,0.128756,0.070682,9.0,0.015544,45.0
+Ours-target-boost-high-v2,0.318487,0.151304,15.0,0.069948,45.0

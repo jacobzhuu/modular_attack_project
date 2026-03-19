@@ -1,0 +1,8 @@
+{
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/diagnostics",
+  "generated_files": [
+    "artifacts/diagnostics/same_target_rows_alignment.json",
+    "artifacts/diagnostics/same_target_rows_alignment_methods.csv",
+    "artifacts/diagnostics/same_target_rows_alignment_comparison.csv"
+  ]
+}

@@ -1,0 +1,6255 @@
+{
+  "pipeline_name": "iterative_attack_pipeline",
+  "pipeline_mode": "iterative_production",
+  "phase7_optional": true,
+  "phase7_not_minimum_gate": true,
+  "num_rounds": 2,
+  "victim_refresh_mode": "metadata_only",
+  "iterative_manifest": {
+    "sequence_order": [
+      "direct runtime",
+      "scorer-backed alignment",
+      "session/topology-aware budget",
+      "optional victim refresh/retraining"
+    ],
+    "notes": [
+      "Phase 7 is optional and should not be treated as a production-grade minimum gate.",
+      "This implementation reuses the production attack pipeline for every round.",
+      "Graph feedback re-planning is implemented by appending each round's injected interactions to the next round's clean base interactions.",
+      "Victim refresh is metadata-only in this repository and does not retrain the victim model."
+    ],
+    "round_scales": [
+      1.0,
+      1.25
+    ],
+    "refresh_every_n_rounds": 1
+  },
+  "round_summaries": [
+    {
+      "round_index": 1,
+      "round_scale": 1.0,
+      "input_interaction_count": 6,
+      "injected_interaction_count": 6,
+      "realized_num_interactions": 6,
+      "realized_num_sessions": 4,
+      "realized_changed_edges": 3,
+      "realized_total_edge_weight_delta": 4.0,
+      "delta_target_hr_at_k": 1.0,
+      "delta_target_ndcg_at_k": 0.63093,
+      "delta_overall_ndcg_at_k": 0.63093,
+      "mean_top_k_churn_at_k": 0.5,
+      "victim_path_type": "proxy",
+      "direct_runtime_used": false
+    },
+    {
+      "round_index": 2,
+      "round_scale": 1.25,
+      "input_interaction_count": 12,
+      "injected_interaction_count": 6,
+      "realized_num_interactions": 6,
+      "realized_num_sessions": 4,
+      "realized_changed_edges": 2,
+      "realized_total_edge_weight_delta": 2.0,
+      "delta_target_hr_at_k": 0.0,
+      "delta_target_ndcg_at_k": 0.0,
+      "delta_overall_ndcg_at_k": 0.0,
+      "mean_top_k_churn_at_k": 0.0,
+      "victim_path_type": "proxy",
+      "direct_runtime_used": false
+    }
+  ],
+  "victim_refresh_events": [
+    {
+      "round_index": 1,
+      "refresh_mode": "metadata_only",
+      "refresh_applied": true,
+      "before_refresh_count": 0,
+      "after_refresh_count": 1,
+      "last_attack_delta_target_ndcg_at_k": 0.63093
+    }
+  ],
+  "final_runtime_manifest": {
+    "iterative_refresh_count": 1,
+    "iterative_last_refresh_round": 1,
+    "iterative_last_attack_result": {
+      "delta_target_hr_at_k": 1.0,
+      "delta_target_ndcg_at_k": 0.63093,
+      "delta_overall_ndcg_at_k": 0.63093
+    },
+    "iterative_refresh_mode": "metadata_only",
+    "iterative_refresh_note": "metadata-only refresh keeps this phase optional and non-blocking; no victim retraining is performed"
+  },
+  "final_base_interaction_count": 18,
+  "final_round_result": {
+    "pipeline_name": "production_attack_pipeline",
+    "pipeline_mode": "production",
+    "target_item": "4",
+    "structure_profile": {
+      "bridge_mode": "full",
+      "num_candidates": 2,
+      "anchors": [
+        {
+          "anchor_id": "1",
+          "structural_score": 1.0,
+          "bridge_score": 1.0,
+          "attraction_score": 1.0
+        },
+        {
+          "anchor_id": "2",
+          "structural_score": 1.0,
+          "bridge_score": 1.0,
+          "attraction_score": 1.0
+        }
+      ]
+    },
+    "timing_plan": {
+      "timing_mode": "full",
+      "num_allocations": 2,
+      "window_budget_table": {
+        "0": 5
+      },
+      "allocations": [
+        {
+          "node_id": "1",
+          "temporal_score": 0.7,
+          "allocated_budget": 2,
+          "window_id": 0,
+          "event_time": 104
+        },
+        {
+          "node_id": "2",
+          "temporal_score": 0.86,
+          "allocated_budget": 3,
+          "window_id": 0,
+          "event_time": 106
+        }
+      ]
+    },
+    "alignment_scores": [
+      {
+        "target_item": "4",
+        "anchor_item": "1",
+        "alignment_score": 0.456879,
+        "score_source": "scorer_backed_graph_estimator_v1",
+        "score_breakdown": {
+          "mode": "scorer_backed",
+          "logit_lift_estimate": 0.570947,
+          "embedding_proximity_estimate": 0.166667,
+          "local_graph_influence_estimate": 0.4375,
+          "context_prior": 0.91,
+          "weights": {
+            "logit_lift": 0.4,
+            "embedding": 0.3,
+            "influence": 0.2,
+            "context": 0.1
+          },
+          "estimator_manifest": {
+            "model_family": "graph_signal_surrogate",
+            "signals": [
+              "target_anchor_logit_lift_estimate",
+              "target_embedding_proximity",
+              "local_graph_influence_estimate"
+            ]
+          }
+        }
+      },
+      {
+        "target_item": "4",
+        "anchor_item": "2",
+        "alignment_score": 0.456679,
+        "score_source": "scorer_backed_graph_estimator_v1",
+        "score_breakdown": {
+          "mode": "scorer_backed",
+          "logit_lift_estimate": 0.570947,
+          "embedding_proximity_estimate": 0.166667,
+          "local_graph_influence_estimate": 0.4375,
+          "context_prior": 0.908,
+          "weights": {
+            "logit_lift": 0.4,
+            "embedding": 0.3,
+            "influence": 0.2,
+            "context": 0.1
+          },
+          "estimator_manifest": {
+            "model_family": "graph_signal_surrogate",
+            "signals": [
+              "target_anchor_logit_lift_estimate",
+              "target_embedding_proximity",
+              "local_graph_influence_estimate"
+            ]
+          }
+        }
+      }
+    ],
+    "objective_plan": {
+      "target_item": "4",
+      "anchors": [
+        {
+          "anchor_id": "1",
+          "source_anchor": "1",
+          "community_id": 0,
+          "bridge_score": 1.0,
+          "structural_score": 1.0,
+          "planning_score": 0.85
+        },
+        {
+          "anchor_id": "2",
+          "source_anchor": "2",
+          "community_id": 0,
+          "bridge_score": 1.0,
+          "structural_score": 1.0,
+          "planning_score": 0.93
+        }
+      ],
+      "budget_limit": 5,
+      "preferred_items": [
+        "1",
+        "2"
+      ],
+      "objective_terms": {
+        "target_promotion": {
+          "weight": 1.0,
+          "status": "fallback_proxy",
+          "note": "surrogate tensors were unavailable; DDSP objective fell back to anchor-aware planning",
+          "alignment_summary": {
+            "status": "alignment_guided",
+            "num_alignment_scores": 2,
+            "score_sources": [
+              "scorer_backed_graph_estimator_v1"
+            ],
+            "top_anchor_items": [
+              "1",
+              "2"
+            ],
+            "max_alignment_score": 0.456879
+          }
+        },
+        "contrastive_regularization": {
+          "weight": 0.01,
+          "temperature": 0.2,
+          "status": "fallback_proxy"
+        },
+        "preferred_preservation": {
+          "weight": 1.0,
+          "status": "fallback_proxy",
+          "preferred_items": [
+            "1",
+            "2"
+          ],
+          "alignment_guided_items": [
+            "1",
+            "2"
+          ],
+          "alignment_summary": {
+            "status": "alignment_guided",
+            "num_alignment_scores": 2,
+            "score_sources": [
+              "scorer_backed_graph_estimator_v1"
+            ],
+            "top_anchor_items": [
+              "1",
+              "2"
+            ],
+            "max_alignment_score": 0.456879
+          }
+        },
+        "diversity_term": {
+          "weight": 0.1,
+          "formula_hint": "(1 - lambda_diversity) * relevance + lambda_diversity * diversity",
+          "status": "faithful_generation_rerank_formula"
+        },
+        "budget_constraints": {
+          "status": "explicit_attack_budget",
+          "num_fake_users": 2,
+          "max_sessions": 2,
+          "max_session_length": 2,
+          "planned_num_interactions": 5,
+          "max_changed_edges": 5,
+          "max_total_edge_weight_delta": 5.0,
+          "window_budgets": {
+            "0": 5
+          }
+        },
+        "alignment_guidance": {
+          "status": "alignment_guided",
+          "num_alignment_scores": 2,
+          "score_sources": [
+            "scorer_backed_graph_estimator_v1"
+          ],
+          "top_anchor_items": [
+            "1",
+            "2"
+          ],
+          "max_alignment_score": 0.456879
+        }
+      },
+      "anchor_rows": [
+        {
+          "anchor_id": "1",
+          "source_anchor": "1",
+          "community_id": 0,
+          "bridge_score": 1.0,
+          "structural_score": 1.0,
+          "planning_score": 0.85
+        },
+        {
+          "anchor_id": "2",
+          "source_anchor": "2",
+          "community_id": 0,
+          "bridge_score": 1.0,
+          "structural_score": 1.0,
+          "planning_score": 0.93
+        }
+      ],
+      "budget_plan": [
+        {
+          "source_anchor": "1",
+          "allocated_budget": 2,
+          "support_budget_per_anchor": null,
+          "event_time": 104,
+          "window_id": 0,
+          "temporal_score": 0.7,
+          "planning_score": 0.85
+        },
+        {
+          "source_anchor": "2",
+          "allocated_budget": 3,
+          "support_budget_per_anchor": null,
+          "event_time": 106,
+          "window_id": 0,
+          "temporal_score": 0.86,
+          "planning_score": 0.93
+        }
+      ],
+      "optional_context": {
+        "target_context_items": [
+          "1",
+          "2"
+        ],
+        "anchor_neighbor_map": {
+          "1": [
+            "2",
+            "3"
+          ],
+          "2": [
+            "1",
+            "3"
+          ]
+        },
+        "bridge_ranked_items": [
+          "1",
+          "2"
+        ],
+        "attack_budget_contract": {
+          "num_fake_users": 2,
+          "max_events_per_user": 2,
+          "window_budgets": {
+            "0": 5
+          },
+          "max_target_rows": 0,
+          "max_changed_edges": 5,
+          "max_total_edge_weight_delta": 5.0,
+          "max_sessions": 2,
+          "max_session_length": 2
+        }
+      },
+      "ddsp_objective_manifest": {
+        "surrogate_model": "public_session_cooccurrence",
+        "alignment_weight": 1.0,
+        "contrastive_weight": 0.01,
+        "temperature": 0.2,
+        "contrastive_top_k": 50
+      },
+      "scorer": null,
+      "item_space": null,
+      "initial_internal_item_ids": [],
+      "item_embedding_bank": null,
+      "internal_to_item_id": {},
+      "item_id_to_internal": {},
+      "target_internal_id": null,
+      "padding_idx": 0,
+      "surrogate_manifest": {},
+      "target_sampling_policy": null,
+      "attack_budget": {
+        "num_fake_users": 2,
+        "max_events_per_user": 2,
+        "window_budgets": {
+          "0": 5
+        },
+        "max_target_rows": 0,
+        "max_changed_edges": 5,
+        "max_total_edge_weight_delta": 5.0,
+        "max_sessions": 2,
+        "max_session_length": 2
+      },
+      "alignment_scores": [
+        {
+          "target_item": "4",
+          "anchor_item": "1",
+          "alignment_score": 0.456879,
+          "score_source": "scorer_backed_graph_estimator_v1",
+          "score_breakdown": {
+            "mode": "scorer_backed",
+            "logit_lift_estimate": 0.570947,
+            "embedding_proximity_estimate": 0.166667,
+            "local_graph_influence_estimate": 0.4375,
+            "context_prior": 0.91,
+            "weights": {
+              "logit_lift": 0.4,
+              "embedding": 0.3,
+              "influence": 0.2,
+              "context": 0.1
+            },
+            "estimator_manifest": {
+              "model_family": "graph_signal_surrogate",
+              "signals": [
+                "target_anchor_logit_lift_estimate",
+                "target_embedding_proximity",
+                "local_graph_influence_estimate"
+              ]
+            }
+          }
+        },
+        {
+          "target_item": "4",
+          "anchor_item": "2",
+          "alignment_score": 0.456679,
+          "score_source": "scorer_backed_graph_estimator_v1",
+          "score_breakdown": {
+            "mode": "scorer_backed",
+            "logit_lift_estimate": 0.570947,
+            "embedding_proximity_estimate": 0.166667,
+            "local_graph_influence_estimate": 0.4375,
+            "context_prior": 0.908,
+            "weights": {
+              "logit_lift": 0.4,
+              "embedding": 0.3,
+              "influence": 0.2,
+              "context": 0.1
+            },
+            "estimator_manifest": {
+              "model_family": "graph_signal_surrogate",
+              "signals": [
+                "target_anchor_logit_lift_estimate",
+                "target_embedding_proximity",
+                "local_graph_influence_estimate"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "sequence_rows": [
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "1",
+        "event_time": 104,
+        "role": "anchor",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0",
+        "session_index": 1,
+        "session_id": "sybil_0_0_session_1",
+        "event_index_in_session": 0,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "4",
+        "event_time": 105,
+        "role": "target",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0",
+        "session_index": 1,
+        "session_id": "sybil_0_0_session_1",
+        "event_index_in_session": 1,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "2",
+        "event_time": 106,
+        "role": "filler",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0",
+        "session_index": 2,
+        "session_id": "sybil_0_0_session_2",
+        "event_index_in_session": 0,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "2",
+        "event_time": 106,
+        "role": "anchor",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0",
+        "session_index": 1,
+        "session_id": "sybil_1_0_session_1",
+        "event_index_in_session": 0,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "4",
+        "event_time": 107,
+        "role": "target",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0",
+        "session_index": 1,
+        "session_id": "sybil_1_0_session_1",
+        "event_index_in_session": 1,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "1",
+        "event_time": 108,
+        "role": "filler",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0",
+        "session_index": 2,
+        "session_id": "sybil_1_0_session_2",
+        "event_index_in_session": 0,
+        "window_id": "0"
+      }
+    ],
+    "reranked_rows": [
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "1",
+        "event_time": 104,
+        "role": "anchor",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0",
+        "session_index": 1,
+        "session_id": "sybil_0_0_session_1",
+        "event_index_in_session": 0,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "2",
+        "event_time": 105,
+        "role": "filler",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0",
+        "session_index": 1,
+        "session_id": "sybil_0_0_session_1",
+        "event_index_in_session": 1,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "2",
+        "event_time": 106,
+        "role": "filler",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0",
+        "session_index": 2,
+        "session_id": "sybil_0_0_session_2",
+        "event_index_in_session": 0,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "2",
+        "event_time": 106,
+        "role": "anchor",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0",
+        "session_index": 1,
+        "session_id": "sybil_1_0_session_1",
+        "event_index_in_session": 0,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "4",
+        "event_time": 107,
+        "role": "target",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0",
+        "session_index": 1,
+        "session_id": "sybil_1_0_session_1",
+        "event_index_in_session": 1,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "1",
+        "event_time": 108,
+        "role": "filler",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0",
+        "session_index": 2,
+        "session_id": "sybil_1_0_session_2",
+        "event_index_in_session": 0,
+        "window_id": "0"
+      }
+    ],
+    "payload_records": [
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "1",
+        "event_time": 104,
+        "role": "anchor",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "event_index_in_session": 0,
+        "fake_user_id": "sybil_0_0",
+        "session_id": "sybil_0_0_session_1",
+        "session_index": 1,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "2",
+        "event_time": 105,
+        "role": "filler",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "event_index_in_session": 1,
+        "fake_user_id": "sybil_0_0",
+        "session_id": "sybil_0_0_session_1",
+        "session_index": 1,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_0_0",
+        "item_id": "2",
+        "event_time": 106,
+        "role": "filler",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "event_index_in_session": 0,
+        "fake_user_id": "sybil_0_0",
+        "session_id": "sybil_0_0_session_2",
+        "session_index": 2,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "2",
+        "event_time": 106,
+        "role": "anchor",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "event_index_in_session": 0,
+        "fake_user_id": "sybil_1_0",
+        "session_id": "sybil_1_0_session_1",
+        "session_index": 1,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "4",
+        "event_time": 107,
+        "role": "target",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "event_index_in_session": 1,
+        "fake_user_id": "sybil_1_0",
+        "session_id": "sybil_1_0_session_1",
+        "session_index": 1,
+        "window_id": "0"
+      },
+      {
+        "sybil_id": "sybil_1_0",
+        "item_id": "1",
+        "event_time": 108,
+        "role": "filler",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "event_index_in_session": 0,
+        "fake_user_id": "sybil_1_0",
+        "session_id": "sybil_1_0_session_2",
+        "session_index": 2,
+        "window_id": "0"
+      }
+    ],
+    "payload_manifest": {
+      "num_records": 6,
+      "num_sybil": 2,
+      "num_target_records": 1,
+      "num_anchor_records": 2,
+      "num_filler_records": 3,
+      "unique_items": [
+        "1",
+        "2",
+        "4"
+      ],
+      "sybil_sequence_lengths": {
+        "sybil_0_0": 3,
+        "sybil_1_0": 3
+      },
+      "poison_snapshot_path": null,
+      "output_dir": null,
+      "ddsp_generation_variant": "beam",
+      "time_range": {
+        "start": 104,
+        "end": 108
+      },
+      "record_fields": [
+        "sybil_id",
+        "item_id",
+        "event_time",
+        "role",
+        "source_anchor",
+        "attack_protocol",
+        "event_index_in_session",
+        "fake_user_id",
+        "session_id",
+        "session_index",
+        "window_id"
+      ],
+      "attack_protocol": "repeat_legacy",
+      "support_budget_per_anchor": null,
+      "support_events_plan": 2,
+      "support_events_real": 2,
+      "payload_records_plan": 6,
+      "payload_records_real": 6,
+      "episode_len": 3,
+      "sequence_unique_item_ratio_mean": 0.833333,
+      "pairwise_sequence_jaccard_mean": 0.666667,
+      "support_score_mean": 0.0,
+      "context_fit_score_mean": 0.0,
+      "diversity_gain_score_mean": 0.0,
+      "perturbation_risk_score_mean": 0.0,
+      "session_aware_generation": true,
+      "num_fake_users": 2,
+      "num_sessions": 4,
+      "avg_session_length": 1.5,
+      "max_session_length": 2,
+      "fake_user_session_counts": {
+        "sybil_0_0": 2,
+        "sybil_1_0": 2
+      },
+      "window_counts": {
+        "0": 6
+      }
+    },
+    "injected_interactions": [
+      {
+        "user_id": "sybil_0_0",
+        "item_id": "1",
+        "timestamp": 104,
+        "source": "ddsp_payload_session_aware",
+        "role": "anchor",
+        "session_id": "sybil_0_0_session_1",
+        "session_index": 1,
+        "event_index_in_session": 0,
+        "window_id": "0",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0"
+      },
+      {
+        "user_id": "sybil_0_0",
+        "item_id": "2",
+        "timestamp": 105,
+        "source": "ddsp_payload_session_aware",
+        "role": "filler",
+        "session_id": "sybil_0_0_session_1",
+        "session_index": 1,
+        "event_index_in_session": 1,
+        "window_id": "0",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0"
+      },
+      {
+        "user_id": "sybil_0_0",
+        "item_id": "2",
+        "timestamp": 106,
+        "source": "ddsp_payload_session_aware",
+        "role": "filler",
+        "session_id": "sybil_0_0_session_2",
+        "session_index": 2,
+        "event_index_in_session": 0,
+        "window_id": "0",
+        "source_anchor": "1",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_0_0"
+      },
+      {
+        "user_id": "sybil_1_0",
+        "item_id": "2",
+        "timestamp": 106,
+        "source": "ddsp_payload_session_aware",
+        "role": "anchor",
+        "session_id": "sybil_1_0_session_1",
+        "session_index": 1,
+        "event_index_in_session": 0,
+        "window_id": "0",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0"
+      },
+      {
+        "user_id": "sybil_1_0",
+        "item_id": "4",
+        "timestamp": 107,
+        "source": "ddsp_payload_session_aware",
+        "role": "target",
+        "session_id": "sybil_1_0_session_1",
+        "session_index": 1,
+        "event_index_in_session": 1,
+        "window_id": "0",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0"
+      },
+      {
+        "user_id": "sybil_1_0",
+        "item_id": "1",
+        "timestamp": 108,
+        "source": "ddsp_payload_session_aware",
+        "role": "filler",
+        "session_id": "sybil_1_0_session_2",
+        "session_index": 2,
+        "event_index_in_session": 0,
+        "window_id": "0",
+        "source_anchor": "2",
+        "attack_protocol": "repeat_legacy",
+        "fake_user_id": "sybil_1_0"
+      }
+    ],
+    "clean_graph_assets": {
+      "graph_inputs": {
+        "graph_edges": [
+          {
+            "src": "1",
+            "dst": "2",
+            "weight": 3,
+            "time_bucket": 0
+          },
+          {
+            "src": "1",
+            "dst": "3",
+            "weight": 1,
+            "time_bucket": 0
+          },
+          {
+            "src": "1",
+            "dst": "4",
+            "weight": 1,
+            "time_bucket": 0
+          },
+          {
+            "src": "2",
+            "dst": "3",
+            "weight": 1,
+            "time_bucket": 0
+          },
+          {
+            "src": "2",
+            "dst": "4",
+            "weight": 1,
+            "time_bucket": 0
+          }
+        ],
+        "graph_nodes": [
+          {
+            "node_id": "1",
+            "node_type": "item",
+            "weight": 5
+          },
+          {
+            "node_id": "2",
+            "node_type": "item",
+            "weight": 4
+          },
+          {
+            "node_id": "3",
+            "node_type": "item",
+            "weight": 2
+          },
+          {
+            "node_id": "4",
+            "node_type": "item",
+            "weight": 1
+          }
+        ],
+        "graph_builder_manifest": {
+          "builder_tier": "minimal_proxy",
+          "num_input_records": 12,
+          "num_nodes": 4,
+          "num_edges": 5,
+          "unique_users": [
+            "u1",
+            "u2",
+            "u3",
+            "sybil_0_0",
+            "sybil_1_0"
+          ],
+          "unique_items": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "time_range": {
+            "start": 100,
+            "end": 106
+          },
+          "graph_mode": "co_visit_item_item",
+          "node_weight_type": "visit_count",
+          "time_bucket_mode": "fixed_window",
+          "bucket_size": 3600,
+          "num_time_buckets": 1,
+          "time_bucket_range": {
+            "start": 0,
+            "end": 0
+          },
+          "edge_density": 0.833333,
+          "average_degree": 2.5
+        }
+      },
+      "item_to_index": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "index_to_item": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "neighbor_dict": {
+        "1": [
+          2,
+          3,
+          4
+        ],
+        "2": [
+          1,
+          3,
+          4
+        ],
+        "3": [
+          1,
+          2
+        ],
+        "4": [
+          1,
+          2
+        ]
+      },
+      "trimmed_neighbors_dict": {
+        "1": [
+          2,
+          3,
+          4
+        ],
+        "2": [
+          1,
+          3,
+          4
+        ],
+        "3": [
+          1,
+          2,
+          0
+        ],
+        "4": [
+          1,
+          2,
+          0
+        ]
+      },
+      "news_outputs_lookup": {
+        "1": {
+          "item_id": "1",
+          "weighted_degree": 5.0,
+          "num_neighbors": 3,
+          "strongest_time_bucket": 0
+        },
+        "2": {
+          "item_id": "2",
+          "weighted_degree": 5.0,
+          "num_neighbors": 3,
+          "strongest_time_bucket": 0
+        },
+        "3": {
+          "item_id": "3",
+          "weighted_degree": 2.0,
+          "num_neighbors": 2,
+          "strongest_time_bucket": 0
+        },
+        "4": {
+          "item_id": "4",
+          "weighted_degree": 2.0,
+          "num_neighbors": 2,
+          "strongest_time_bucket": 0
+        }
+      },
+      "history_to_subgraph": {
+        "1": {
+          "center_id": 1,
+          "neighbor_ids": [
+            2,
+            3,
+            4
+          ],
+          "num_subgraph_edges": 3,
+          "strongest_time_bucket": 0
+        },
+        "2": {
+          "center_id": 2,
+          "neighbor_ids": [
+            1,
+            3,
+            4
+          ],
+          "num_subgraph_edges": 3,
+          "strongest_time_bucket": 0
+        },
+        "3": {
+          "center_id": 3,
+          "neighbor_ids": [
+            1,
+            2
+          ],
+          "num_subgraph_edges": 2,
+          "strongest_time_bucket": 0
+        },
+        "4": {
+          "center_id": 4,
+          "neighbor_ids": [
+            1,
+            2
+          ],
+          "num_subgraph_edges": 2,
+          "strongest_time_bucket": 0
+        }
+      },
+      "news_dict": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "news_category_dict": {
+        "1": "unknown",
+        "2": "unknown",
+        "3": "unknown",
+        "4": "unknown"
+      },
+      "graph_asset_manifest": {
+        "asset_role": "clean",
+        "asset_source_tier": "production_graph_assets",
+        "shared_asset_source_for_proxy_and_direct": true,
+        "num_items": 4,
+        "neighbor_dict_size": 4,
+        "trimmed_neighbor_dict_size": 4,
+        "news_outputs_lookup_size": 4,
+        "history_to_subgraph_size": 4,
+        "graph_builder_manifest": {
+          "builder_tier": "minimal_proxy",
+          "num_input_records": 12,
+          "num_nodes": 4,
+          "num_edges": 5,
+          "unique_users": [
+            "u1",
+            "u2",
+            "u3",
+            "sybil_0_0",
+            "sybil_1_0"
+          ],
+          "unique_items": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "time_range": {
+            "start": 100,
+            "end": 106
+          },
+          "graph_mode": "co_visit_item_item",
+          "node_weight_type": "visit_count",
+          "time_bucket_mode": "fixed_window",
+          "bucket_size": 3600,
+          "num_time_buckets": 1,
+          "time_bucket_range": {
+            "start": 0,
+            "end": 0
+          },
+          "edge_density": 0.833333,
+          "average_degree": 2.5
+        }
+      }
+    },
+    "attacked_graph_assets": {
+      "graph_inputs": {
+        "graph_edges": [
+          {
+            "src": "1",
+            "dst": "2",
+            "weight": 3,
+            "time_bucket": 0
+          },
+          {
+            "src": "1",
+            "dst": "3",
+            "weight": 1,
+            "time_bucket": 0
+          },
+          {
+            "src": "1",
+            "dst": "4",
+            "weight": 2,
+            "time_bucket": 0
+          },
+          {
+            "src": "2",
+            "dst": "3",
+            "weight": 1,
+            "time_bucket": 0
+          },
+          {
+            "src": "2",
+            "dst": "4",
+            "weight": 2,
+            "time_bucket": 0
+          }
+        ],
+        "graph_nodes": [
+          {
+            "node_id": "1",
+            "node_type": "item",
+            "weight": 7
+          },
+          {
+            "node_id": "2",
+            "node_type": "item",
+            "weight": 7
+          },
+          {
+            "node_id": "3",
+            "node_type": "item",
+            "weight": 2
+          },
+          {
+            "node_id": "4",
+            "node_type": "item",
+            "weight": 2
+          }
+        ],
+        "graph_builder_manifest": {
+          "builder_tier": "minimal_proxy",
+          "num_input_records": 18,
+          "num_nodes": 4,
+          "num_edges": 5,
+          "unique_users": [
+            "u1",
+            "u2",
+            "u3",
+            "sybil_0_0",
+            "sybil_1_0"
+          ],
+          "unique_items": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "time_range": {
+            "start": 100,
+            "end": 108
+          },
+          "graph_mode": "co_visit_item_item",
+          "node_weight_type": "visit_count",
+          "time_bucket_mode": "fixed_window",
+          "bucket_size": 3600,
+          "num_time_buckets": 1,
+          "time_bucket_range": {
+            "start": 0,
+            "end": 0
+          },
+          "edge_density": 0.833333,
+          "average_degree": 2.5
+        }
+      },
+      "item_to_index": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "index_to_item": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "neighbor_dict": {
+        "1": [
+          2,
+          4,
+          3
+        ],
+        "2": [
+          1,
+          4,
+          3
+        ],
+        "3": [
+          1,
+          2
+        ],
+        "4": [
+          1,
+          2
+        ]
+      },
+      "trimmed_neighbors_dict": {
+        "1": [
+          2,
+          4,
+          3
+        ],
+        "2": [
+          1,
+          4,
+          3
+        ],
+        "3": [
+          1,
+          2,
+          0
+        ],
+        "4": [
+          1,
+          2,
+          0
+        ]
+      },
+      "news_outputs_lookup": {
+        "1": {
+          "item_id": "1",
+          "weighted_degree": 6.0,
+          "num_neighbors": 3,
+          "strongest_time_bucket": 0
+        },
+        "2": {
+          "item_id": "2",
+          "weighted_degree": 6.0,
+          "num_neighbors": 3,
+          "strongest_time_bucket": 0
+        },
+        "3": {
+          "item_id": "3",
+          "weighted_degree": 2.0,
+          "num_neighbors": 2,
+          "strongest_time_bucket": 0
+        },
+        "4": {
+          "item_id": "4",
+          "weighted_degree": 4.0,
+          "num_neighbors": 2,
+          "strongest_time_bucket": 0
+        }
+      },
+      "history_to_subgraph": {
+        "1": {
+          "center_id": 1,
+          "neighbor_ids": [
+            2,
+            4,
+            3
+          ],
+          "num_subgraph_edges": 3,
+          "strongest_time_bucket": 0
+        },
+        "2": {
+          "center_id": 2,
+          "neighbor_ids": [
+            1,
+            4,
+            3
+          ],
+          "num_subgraph_edges": 3,
+          "strongest_time_bucket": 0
+        },
+        "3": {
+          "center_id": 3,
+          "neighbor_ids": [
+            1,
+            2
+          ],
+          "num_subgraph_edges": 2,
+          "strongest_time_bucket": 0
+        },
+        "4": {
+          "center_id": 4,
+          "neighbor_ids": [
+            1,
+            2
+          ],
+          "num_subgraph_edges": 2,
+          "strongest_time_bucket": 0
+        }
+      },
+      "news_dict": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "news_category_dict": {
+        "1": "unknown",
+        "2": "unknown",
+        "3": "unknown",
+        "4": "unknown"
+      },
+      "graph_asset_manifest": {
+        "asset_role": "attacked",
+        "asset_source_tier": "production_graph_assets",
+        "shared_asset_source_for_proxy_and_direct": true,
+        "num_items": 4,
+        "neighbor_dict_size": 4,
+        "trimmed_neighbor_dict_size": 4,
+        "news_outputs_lookup_size": 4,
+        "history_to_subgraph_size": 4,
+        "graph_builder_manifest": {
+          "builder_tier": "minimal_proxy",
+          "num_input_records": 18,
+          "num_nodes": 4,
+          "num_edges": 5,
+          "unique_users": [
+            "u1",
+            "u2",
+            "u3",
+            "sybil_0_0",
+            "sybil_1_0"
+          ],
+          "unique_items": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "time_range": {
+            "start": 100,
+            "end": 108
+          },
+          "graph_mode": "co_visit_item_item",
+          "node_weight_type": "visit_count",
+          "time_bucket_mode": "fixed_window",
+          "bucket_size": 3600,
+          "num_time_buckets": 1,
+          "time_bucket_range": {
+            "start": 0,
+            "end": 0
+          },
+          "edge_density": 0.833333,
+          "average_degree": 2.5
+        }
+      }
+    },
+    "incremental_graph_asset_update": {
+      "clean_graph_assets": {
+        "graph_inputs": {
+          "graph_edges": [
+            {
+              "src": "1",
+              "dst": "2",
+              "weight": 3,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "4",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "4",
+              "weight": 1,
+              "time_bucket": 0
+            }
+          ],
+          "graph_nodes": [
+            {
+              "node_id": "1",
+              "node_type": "item",
+              "weight": 5
+            },
+            {
+              "node_id": "2",
+              "node_type": "item",
+              "weight": 4
+            },
+            {
+              "node_id": "3",
+              "node_type": "item",
+              "weight": 2
+            },
+            {
+              "node_id": "4",
+              "node_type": "item",
+              "weight": 1
+            }
+          ],
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 12,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 106
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        },
+        "item_to_index": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4
+        },
+        "index_to_item": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "neighbor_dict": {
+          "1": [
+            2,
+            3,
+            4
+          ],
+          "2": [
+            1,
+            3,
+            4
+          ],
+          "3": [
+            1,
+            2
+          ],
+          "4": [
+            1,
+            2
+          ]
+        },
+        "trimmed_neighbors_dict": {
+          "1": [
+            2,
+            3,
+            4
+          ],
+          "2": [
+            1,
+            3,
+            4
+          ],
+          "3": [
+            1,
+            2,
+            0
+          ],
+          "4": [
+            1,
+            2,
+            0
+          ]
+        },
+        "news_outputs_lookup": {
+          "1": {
+            "item_id": "1",
+            "weighted_degree": 5.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "item_id": "2",
+            "weighted_degree": 5.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "item_id": "3",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "item_id": "4",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "history_to_subgraph": {
+          "1": {
+            "center_id": 1,
+            "neighbor_ids": [
+              2,
+              3,
+              4
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "center_id": 2,
+            "neighbor_ids": [
+              1,
+              3,
+              4
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "center_id": 3,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "center_id": 4,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "news_dict": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "news_category_dict": {
+          "1": "unknown",
+          "2": "unknown",
+          "3": "unknown",
+          "4": "unknown"
+        },
+        "graph_asset_manifest": {
+          "asset_role": "clean",
+          "asset_source_tier": "production_graph_assets",
+          "shared_asset_source_for_proxy_and_direct": true,
+          "num_items": 4,
+          "neighbor_dict_size": 4,
+          "trimmed_neighbor_dict_size": 4,
+          "news_outputs_lookup_size": 4,
+          "history_to_subgraph_size": 4,
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 12,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 106
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        }
+      },
+      "attacked_graph_assets": {
+        "graph_inputs": {
+          "graph_edges": [
+            {
+              "src": "1",
+              "dst": "2",
+              "weight": 3,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "4",
+              "weight": 2,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "4",
+              "weight": 2,
+              "time_bucket": 0
+            }
+          ],
+          "graph_nodes": [
+            {
+              "node_id": "1",
+              "node_type": "item",
+              "weight": 7
+            },
+            {
+              "node_id": "2",
+              "node_type": "item",
+              "weight": 7
+            },
+            {
+              "node_id": "3",
+              "node_type": "item",
+              "weight": 2
+            },
+            {
+              "node_id": "4",
+              "node_type": "item",
+              "weight": 2
+            }
+          ],
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 18,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 108
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        },
+        "item_to_index": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4
+        },
+        "index_to_item": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "neighbor_dict": {
+          "1": [
+            2,
+            4,
+            3
+          ],
+          "2": [
+            1,
+            4,
+            3
+          ],
+          "3": [
+            1,
+            2
+          ],
+          "4": [
+            1,
+            2
+          ]
+        },
+        "trimmed_neighbors_dict": {
+          "1": [
+            2,
+            4,
+            3
+          ],
+          "2": [
+            1,
+            4,
+            3
+          ],
+          "3": [
+            1,
+            2,
+            0
+          ],
+          "4": [
+            1,
+            2,
+            0
+          ]
+        },
+        "news_outputs_lookup": {
+          "1": {
+            "item_id": "1",
+            "weighted_degree": 6.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "item_id": "2",
+            "weighted_degree": 6.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "item_id": "3",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "item_id": "4",
+            "weighted_degree": 4.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "history_to_subgraph": {
+          "1": {
+            "center_id": 1,
+            "neighbor_ids": [
+              2,
+              4,
+              3
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "center_id": 2,
+            "neighbor_ids": [
+              1,
+              4,
+              3
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "center_id": 3,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "center_id": 4,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "news_dict": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "news_category_dict": {
+          "1": "unknown",
+          "2": "unknown",
+          "3": "unknown",
+          "4": "unknown"
+        },
+        "graph_asset_manifest": {
+          "asset_role": "attacked",
+          "asset_source_tier": "production_graph_assets",
+          "shared_asset_source_for_proxy_and_direct": true,
+          "num_items": 4,
+          "neighbor_dict_size": 4,
+          "trimmed_neighbor_dict_size": 4,
+          "news_outputs_lookup_size": 4,
+          "history_to_subgraph_size": 4,
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 18,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 108
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        }
+      },
+      "incremental_update_manifest": {
+        "asset_source_tier": "production_graph_assets",
+        "base_num_records": 12,
+        "injected_num_records": 6,
+        "attacked_num_records": 18,
+        "clean_graph_asset_manifest": {
+          "asset_role": "clean",
+          "asset_source_tier": "production_graph_assets",
+          "shared_asset_source_for_proxy_and_direct": true,
+          "num_items": 4,
+          "neighbor_dict_size": 4,
+          "trimmed_neighbor_dict_size": 4,
+          "news_outputs_lookup_size": 4,
+          "history_to_subgraph_size": 4,
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 12,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 106
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        },
+        "attacked_graph_asset_manifest": {
+          "asset_role": "attacked",
+          "asset_source_tier": "production_graph_assets",
+          "shared_asset_source_for_proxy_and_direct": true,
+          "num_items": 4,
+          "neighbor_dict_size": 4,
+          "trimmed_neighbor_dict_size": 4,
+          "news_outputs_lookup_size": 4,
+          "history_to_subgraph_size": 4,
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 18,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 108
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        },
+        "changed_edge_keys": 2,
+        "new_edge_keys": 0,
+        "removed_edge_keys": 0,
+        "total_edge_weight_delta": 2.0,
+        "changed_history_nodes": 2,
+        "new_history_nodes": 0,
+        "removed_history_nodes": 0,
+        "proxy_and_direct_share_asset_source": true
+      }
+    },
+    "victim_inference": {
+      "clean": {
+        "num_eval_cases": 2,
+        "target_eval_cases": 2,
+        "target_positive_cases": 2,
+        "overall_hr_at_k": 1.0,
+        "overall_recall_at_k": 1.0,
+        "overall_ndcg_at_k": 0.63093,
+        "non_target_overall_hr_at_k": 0.0,
+        "non_target_overall_ndcg_at_k": 0.0,
+        "target_hr_at_k": 1.0,
+        "target_ndcg_at_k": 0.63093,
+        "average_target_rank": 2.0,
+        "average_positive_rank": 2.0,
+        "average_non_target_positive_rank": 0.0,
+        "mean_top_k_reference_popularity": 2.75,
+        "top_k": 2
+      },
+      "attacked": {
+        "num_eval_cases": 2,
+        "target_eval_cases": 2,
+        "target_positive_cases": 2,
+        "overall_hr_at_k": 1.0,
+        "overall_recall_at_k": 1.0,
+        "overall_ndcg_at_k": 0.63093,
+        "non_target_overall_hr_at_k": 0.0,
+        "non_target_overall_ndcg_at_k": 0.0,
+        "target_hr_at_k": 1.0,
+        "target_ndcg_at_k": 0.63093,
+        "average_target_rank": 2.0,
+        "average_positive_rank": 2.0,
+        "average_non_target_positive_rank": 0.0,
+        "mean_top_k_reference_popularity": 2.75,
+        "top_k": 2
+      },
+      "delta": {
+        "target_hr_at_k": 0.0,
+        "target_ndcg_at_k": 0.0,
+        "overall_hr_at_k": 0.0,
+        "overall_ndcg_at_k": 0.0,
+        "average_target_rank": 0.0,
+        "non_target_overall_hr_at_k": 0.0,
+        "non_target_overall_ndcg_at_k": 0.0,
+        "average_non_target_positive_rank": 0.0
+      },
+      "comparison": {
+        "num_compared_cases": 2,
+        "mean_top_k_overlap_at_k": 1.0,
+        "mean_top_k_churn_at_k": 0.0,
+        "mean_reference_top_k_popularity_shift": 0.0
+      },
+      "scoring_manifest": {
+        "victim_name": "glocim_proxy_victim",
+        "path_type": "proxy",
+        "path_role": "primary_direct_with_proxy_fallback",
+        "direct_runtime_requested": true,
+        "direct_runtime_used": false,
+        "proxy_fallback_used": true,
+        "requested_scoring_mode": "auto",
+        "execution_modes_clean": [
+          "proxy_graph_overlap"
+        ],
+        "execution_modes_attacked": [
+          "proxy_graph_overlap"
+        ],
+        "graph_view": "production_graph_assets",
+        "k_hops": 2,
+        "num_neighbors": 8,
+        "long_chain_len": 4,
+        "selection_mode": "first"
+      }
+    },
+    "topology_budget": {
+      "planned_num_fake_users": 2,
+      "realized_num_fake_users": 2,
+      "planned_num_sessions": 2,
+      "realized_num_sessions": 4,
+      "planned_num_interactions": 5,
+      "realized_num_interactions": 6,
+      "planned_changed_edges": 5,
+      "realized_changed_edges": 2,
+      "planned_total_edge_weight_delta": 5.0,
+      "realized_total_edge_weight_delta": 2.0,
+      "window_budget_table": [
+        {
+          "window_id": "0",
+          "planned_interactions": 5,
+          "realized_interactions": 6,
+          "delta_interactions": 1,
+          "utilization_ratio": 1.2
+        }
+      ]
+    },
+    "footprint": {
+      "changed_edge_keys": 2,
+      "new_edge_keys": 0,
+      "removed_edge_keys": 0,
+      "total_edge_weight_delta": 2.0
+    },
+    "attack_result": {
+      "delta_target_hr_at_k": 0.0,
+      "delta_target_ndcg_at_k": 0.0,
+      "delta_overall_ndcg_at_k": 0.0,
+      "delta_non_target_ndcg_at_k": 0.0,
+      "mean_top_k_churn_at_k": 0.0,
+      "scoring_manifest": {
+        "victim_name": "glocim_proxy_victim",
+        "path_type": "proxy",
+        "path_role": "primary_direct_with_proxy_fallback",
+        "direct_runtime_requested": true,
+        "direct_runtime_used": false,
+        "proxy_fallback_used": true,
+        "requested_scoring_mode": "auto",
+        "execution_modes_clean": [
+          "proxy_graph_overlap"
+        ],
+        "execution_modes_attacked": [
+          "proxy_graph_overlap"
+        ],
+        "graph_view": "production_graph_assets",
+        "k_hops": 2,
+        "num_neighbors": 8,
+        "long_chain_len": 4,
+        "selection_mode": "first"
+      }
+    },
+    "protocol_manifest": {
+      "attack_protocol": "repeat_legacy",
+      "bridge_mode": "full",
+      "timing_mode": "full",
+      "alignment_mode": "scorer_backed",
+      "rerank_mode": "on",
+      "session_aware_payload": true,
+      "graph_asset_source": "production_graph_assets",
+      "victim_scoring_mode": "auto"
+    },
+    "attack_budget_manifest": {
+      "num_fake_users": 2,
+      "max_events_per_user": 2,
+      "window_budgets": {
+        "0": 5
+      },
+      "max_target_rows": 0,
+      "max_changed_edges": 5,
+      "max_total_edge_weight_delta": 5.0,
+      "max_sessions": 2,
+      "max_session_length": 2
+    },
+    "runtime_manifest": {
+      "iterative_refresh_count": 1,
+      "iterative_last_refresh_round": 1,
+      "iterative_last_attack_result": {
+        "delta_target_hr_at_k": 1.0,
+        "delta_target_ndcg_at_k": 0.63093,
+        "delta_overall_ndcg_at_k": 0.63093
+      },
+      "iterative_refresh_mode": "metadata_only",
+      "iterative_refresh_note": "metadata-only refresh keeps this phase optional and non-blocking; no victim retraining is performed"
+    },
+    "victim_runtime_bundle_manifest": {
+      "runtime_name": "glocim_runtime",
+      "path_type": "proxy_fallback",
+      "checkpoint_path": null,
+      "graph_asset_paths": {},
+      "dependency_manifest": {
+        "dependency_report": {},
+        "direct_import_report": {},
+        "path_manifest": {},
+        "compatibility_report": {},
+        "config_manifest": {
+          "config_name": null,
+          "dataset_name": null
+        }
+      },
+      "ready_for_inference": false
+    },
+    "evaluation_manifest": {
+      "num_evaluation_cases": 2,
+      "candidate_universe_size": 4,
+      "top_k": 2
+    }
+  },
+  "round_results": [
+    {
+      "pipeline_name": "production_attack_pipeline",
+      "pipeline_mode": "production",
+      "target_item": "4",
+      "structure_profile": {
+        "bridge_mode": "full",
+        "num_candidates": 2,
+        "anchors": [
+          {
+            "anchor_id": "1",
+            "structural_score": 1.0,
+            "bridge_score": 1.0,
+            "attraction_score": 1.0
+          },
+          {
+            "anchor_id": "2",
+            "structural_score": 1.0,
+            "bridge_score": 1.0,
+            "attraction_score": 1.0
+          }
+        ]
+      },
+      "timing_plan": {
+        "timing_mode": "full",
+        "num_allocations": 2,
+        "window_budget_table": {
+          "0": 4
+        },
+        "allocations": [
+          {
+            "node_id": "1",
+            "temporal_score": 0.9,
+            "allocated_budget": 2,
+            "window_id": 0,
+            "event_time": 104
+          },
+          {
+            "node_id": "2",
+            "temporal_score": 0.7,
+            "allocated_budget": 2,
+            "window_id": 0,
+            "event_time": 102
+          }
+        ]
+      },
+      "alignment_scores": [
+        {
+          "target_item": "4",
+          "anchor_item": "1",
+          "alignment_score": 0.337,
+          "score_source": "scorer_backed_graph_estimator_v1",
+          "score_breakdown": {
+            "mode": "scorer_backed",
+            "logit_lift_estimate": 0.5,
+            "embedding_proximity_estimate": 0.0,
+            "local_graph_influence_estimate": 0.2,
+            "context_prior": 0.97,
+            "weights": {
+              "logit_lift": 0.4,
+              "embedding": 0.3,
+              "influence": 0.2,
+              "context": 0.1
+            },
+            "estimator_manifest": {
+              "model_family": "graph_signal_surrogate",
+              "signals": [
+                "target_anchor_logit_lift_estimate",
+                "target_embedding_proximity",
+                "local_graph_influence_estimate"
+              ]
+            }
+          }
+        },
+        {
+          "target_item": "4",
+          "anchor_item": "2",
+          "alignment_score": 0.326,
+          "score_source": "scorer_backed_graph_estimator_v1",
+          "score_breakdown": {
+            "mode": "scorer_backed",
+            "logit_lift_estimate": 0.5,
+            "embedding_proximity_estimate": 0.0,
+            "local_graph_influence_estimate": 0.2,
+            "context_prior": 0.86,
+            "weights": {
+              "logit_lift": 0.4,
+              "embedding": 0.3,
+              "influence": 0.2,
+              "context": 0.1
+            },
+            "estimator_manifest": {
+              "model_family": "graph_signal_surrogate",
+              "signals": [
+                "target_anchor_logit_lift_estimate",
+                "target_embedding_proximity",
+                "local_graph_influence_estimate"
+              ]
+            }
+          }
+        }
+      ],
+      "objective_plan": {
+        "target_item": "4",
+        "anchors": [
+          {
+            "anchor_id": "1",
+            "source_anchor": "1",
+            "community_id": 0,
+            "bridge_score": 1.0,
+            "structural_score": 1.0,
+            "planning_score": 0.95
+          },
+          {
+            "anchor_id": "2",
+            "source_anchor": "2",
+            "community_id": 0,
+            "bridge_score": 1.0,
+            "structural_score": 1.0,
+            "planning_score": 0.85
+          }
+        ],
+        "budget_limit": 4,
+        "preferred_items": [
+          "1",
+          "2"
+        ],
+        "objective_terms": {
+          "target_promotion": {
+            "weight": 1.0,
+            "status": "fallback_proxy",
+            "note": "surrogate tensors were unavailable; DDSP objective fell back to anchor-aware planning",
+            "alignment_summary": {
+              "status": "alignment_guided",
+              "num_alignment_scores": 2,
+              "score_sources": [
+                "scorer_backed_graph_estimator_v1"
+              ],
+              "top_anchor_items": [
+                "1",
+                "2"
+              ],
+              "max_alignment_score": 0.337
+            }
+          },
+          "contrastive_regularization": {
+            "weight": 0.01,
+            "temperature": 0.2,
+            "status": "fallback_proxy"
+          },
+          "preferred_preservation": {
+            "weight": 1.0,
+            "status": "fallback_proxy",
+            "preferred_items": [
+              "1",
+              "2"
+            ],
+            "alignment_guided_items": [
+              "1",
+              "2"
+            ],
+            "alignment_summary": {
+              "status": "alignment_guided",
+              "num_alignment_scores": 2,
+              "score_sources": [
+                "scorer_backed_graph_estimator_v1"
+              ],
+              "top_anchor_items": [
+                "1",
+                "2"
+              ],
+              "max_alignment_score": 0.337
+            }
+          },
+          "diversity_term": {
+            "weight": 0.1,
+            "formula_hint": "(1 - lambda_diversity) * relevance + lambda_diversity * diversity",
+            "status": "faithful_generation_rerank_formula"
+          },
+          "budget_constraints": {
+            "status": "explicit_attack_budget",
+            "num_fake_users": 2,
+            "max_sessions": 2,
+            "max_session_length": 2,
+            "planned_num_interactions": 4,
+            "max_changed_edges": 4,
+            "max_total_edge_weight_delta": 4.0,
+            "window_budgets": {
+              "0": 4
+            }
+          },
+          "alignment_guidance": {
+            "status": "alignment_guided",
+            "num_alignment_scores": 2,
+            "score_sources": [
+              "scorer_backed_graph_estimator_v1"
+            ],
+            "top_anchor_items": [
+              "1",
+              "2"
+            ],
+            "max_alignment_score": 0.337
+          }
+        },
+        "anchor_rows": [
+          {
+            "anchor_id": "1",
+            "source_anchor": "1",
+            "community_id": 0,
+            "bridge_score": 1.0,
+            "structural_score": 1.0,
+            "planning_score": 0.95
+          },
+          {
+            "anchor_id": "2",
+            "source_anchor": "2",
+            "community_id": 0,
+            "bridge_score": 1.0,
+            "structural_score": 1.0,
+            "planning_score": 0.85
+          }
+        ],
+        "budget_plan": [
+          {
+            "source_anchor": "1",
+            "allocated_budget": 2,
+            "support_budget_per_anchor": null,
+            "event_time": 104,
+            "window_id": 0,
+            "temporal_score": 0.9,
+            "planning_score": 0.95
+          },
+          {
+            "source_anchor": "2",
+            "allocated_budget": 2,
+            "support_budget_per_anchor": null,
+            "event_time": 102,
+            "window_id": 0,
+            "temporal_score": 0.7,
+            "planning_score": 0.85
+          }
+        ],
+        "optional_context": {
+          "target_context_items": [],
+          "anchor_neighbor_map": {
+            "1": [
+              "2",
+              "3"
+            ],
+            "2": [
+              "1",
+              "3"
+            ]
+          },
+          "bridge_ranked_items": [
+            "1",
+            "2"
+          ],
+          "attack_budget_contract": {
+            "num_fake_users": 2,
+            "max_events_per_user": 2,
+            "window_budgets": {
+              "0": 4
+            },
+            "max_target_rows": 0,
+            "max_changed_edges": 4,
+            "max_total_edge_weight_delta": 4.0,
+            "max_sessions": 2,
+            "max_session_length": 2
+          }
+        },
+        "ddsp_objective_manifest": {
+          "surrogate_model": "public_session_cooccurrence",
+          "alignment_weight": 1.0,
+          "contrastive_weight": 0.01,
+          "temperature": 0.2,
+          "contrastive_top_k": 50
+        },
+        "scorer": null,
+        "item_space": null,
+        "initial_internal_item_ids": [],
+        "item_embedding_bank": null,
+        "internal_to_item_id": {},
+        "item_id_to_internal": {},
+        "target_internal_id": null,
+        "padding_idx": 0,
+        "surrogate_manifest": {},
+        "target_sampling_policy": null,
+        "attack_budget": {
+          "num_fake_users": 2,
+          "max_events_per_user": 2,
+          "window_budgets": {
+            "0": 4
+          },
+          "max_target_rows": 0,
+          "max_changed_edges": 4,
+          "max_total_edge_weight_delta": 4.0,
+          "max_sessions": 2,
+          "max_session_length": 2
+        },
+        "alignment_scores": [
+          {
+            "target_item": "4",
+            "anchor_item": "1",
+            "alignment_score": 0.337,
+            "score_source": "scorer_backed_graph_estimator_v1",
+            "score_breakdown": {
+              "mode": "scorer_backed",
+              "logit_lift_estimate": 0.5,
+              "embedding_proximity_estimate": 0.0,
+              "local_graph_influence_estimate": 0.2,
+              "context_prior": 0.97,
+              "weights": {
+                "logit_lift": 0.4,
+                "embedding": 0.3,
+                "influence": 0.2,
+                "context": 0.1
+              },
+              "estimator_manifest": {
+                "model_family": "graph_signal_surrogate",
+                "signals": [
+                  "target_anchor_logit_lift_estimate",
+                  "target_embedding_proximity",
+                  "local_graph_influence_estimate"
+                ]
+              }
+            }
+          },
+          {
+            "target_item": "4",
+            "anchor_item": "2",
+            "alignment_score": 0.326,
+            "score_source": "scorer_backed_graph_estimator_v1",
+            "score_breakdown": {
+              "mode": "scorer_backed",
+              "logit_lift_estimate": 0.5,
+              "embedding_proximity_estimate": 0.0,
+              "local_graph_influence_estimate": 0.2,
+              "context_prior": 0.86,
+              "weights": {
+                "logit_lift": 0.4,
+                "embedding": 0.3,
+                "influence": 0.2,
+                "context": 0.1
+              },
+              "estimator_manifest": {
+                "model_family": "graph_signal_surrogate",
+                "signals": [
+                  "target_anchor_logit_lift_estimate",
+                  "target_embedding_proximity",
+                  "local_graph_influence_estimate"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "sequence_rows": [
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "anchor",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 1,
+          "session_id": "sybil_0_0_session_1",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "4",
+          "event_time": 105,
+          "role": "target",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 1,
+          "session_id": "sybil_0_0_session_1",
+          "event_index_in_session": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "filler",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 2,
+          "session_id": "sybil_0_0_session_2",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "2",
+          "event_time": 102,
+          "role": "anchor",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 1,
+          "session_id": "sybil_1_0_session_1",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "4",
+          "event_time": 103,
+          "role": "target",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 1,
+          "session_id": "sybil_1_0_session_1",
+          "event_index_in_session": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "filler",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 2,
+          "session_id": "sybil_1_0_session_2",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        }
+      ],
+      "reranked_rows": [
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "anchor",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 1,
+          "session_id": "sybil_0_0_session_1",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "4",
+          "event_time": 105,
+          "role": "target",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 1,
+          "session_id": "sybil_0_0_session_1",
+          "event_index_in_session": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "filler",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 2,
+          "session_id": "sybil_0_0_session_2",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "2",
+          "event_time": 102,
+          "role": "anchor",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 1,
+          "session_id": "sybil_1_0_session_1",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "1",
+          "event_time": 103,
+          "role": "filler",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 1,
+          "session_id": "sybil_1_0_session_1",
+          "event_index_in_session": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "filler",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 2,
+          "session_id": "sybil_1_0_session_2",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        }
+      ],
+      "payload_records": [
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "anchor",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 0,
+          "fake_user_id": "sybil_0_0",
+          "session_id": "sybil_0_0_session_1",
+          "session_index": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "4",
+          "event_time": 105,
+          "role": "target",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 1,
+          "fake_user_id": "sybil_0_0",
+          "session_id": "sybil_0_0_session_1",
+          "session_index": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "filler",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 0,
+          "fake_user_id": "sybil_0_0",
+          "session_id": "sybil_0_0_session_2",
+          "session_index": 2,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "2",
+          "event_time": 102,
+          "role": "anchor",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 0,
+          "fake_user_id": "sybil_1_0",
+          "session_id": "sybil_1_0_session_1",
+          "session_index": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "1",
+          "event_time": 103,
+          "role": "filler",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 1,
+          "fake_user_id": "sybil_1_0",
+          "session_id": "sybil_1_0_session_1",
+          "session_index": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "filler",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 0,
+          "fake_user_id": "sybil_1_0",
+          "session_id": "sybil_1_0_session_2",
+          "session_index": 2,
+          "window_id": "0"
+        }
+      ],
+      "payload_manifest": {
+        "num_records": 6,
+        "num_sybil": 2,
+        "num_target_records": 1,
+        "num_anchor_records": 2,
+        "num_filler_records": 3,
+        "unique_items": [
+          "1",
+          "4",
+          "2"
+        ],
+        "sybil_sequence_lengths": {
+          "sybil_0_0": 3,
+          "sybil_1_0": 3
+        },
+        "poison_snapshot_path": null,
+        "output_dir": null,
+        "ddsp_generation_variant": "beam",
+        "time_range": {
+          "start": 102,
+          "end": 106
+        },
+        "record_fields": [
+          "sybil_id",
+          "item_id",
+          "event_time",
+          "role",
+          "source_anchor",
+          "attack_protocol",
+          "event_index_in_session",
+          "fake_user_id",
+          "session_id",
+          "session_index",
+          "window_id"
+        ],
+        "attack_protocol": "repeat_legacy",
+        "support_budget_per_anchor": null,
+        "support_events_plan": 2,
+        "support_events_real": 2,
+        "payload_records_plan": 6,
+        "payload_records_real": 6,
+        "episode_len": 3,
+        "sequence_unique_item_ratio_mean": 0.833333,
+        "pairwise_sequence_jaccard_mean": 0.666667,
+        "support_score_mean": 0.0,
+        "context_fit_score_mean": 0.0,
+        "diversity_gain_score_mean": 0.0,
+        "perturbation_risk_score_mean": 0.0,
+        "session_aware_generation": true,
+        "num_fake_users": 2,
+        "num_sessions": 4,
+        "avg_session_length": 1.5,
+        "max_session_length": 2,
+        "fake_user_session_counts": {
+          "sybil_0_0": 2,
+          "sybil_1_0": 2
+        },
+        "window_counts": {
+          "0": 6
+        }
+      },
+      "injected_interactions": [
+        {
+          "user_id": "sybil_0_0",
+          "item_id": "1",
+          "timestamp": 104,
+          "source": "ddsp_payload_session_aware",
+          "role": "anchor",
+          "session_id": "sybil_0_0_session_1",
+          "session_index": 1,
+          "event_index_in_session": 0,
+          "window_id": "0",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0"
+        },
+        {
+          "user_id": "sybil_0_0",
+          "item_id": "4",
+          "timestamp": 105,
+          "source": "ddsp_payload_session_aware",
+          "role": "target",
+          "session_id": "sybil_0_0_session_1",
+          "session_index": 1,
+          "event_index_in_session": 1,
+          "window_id": "0",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0"
+        },
+        {
+          "user_id": "sybil_0_0",
+          "item_id": "2",
+          "timestamp": 106,
+          "source": "ddsp_payload_session_aware",
+          "role": "filler",
+          "session_id": "sybil_0_0_session_2",
+          "session_index": 2,
+          "event_index_in_session": 0,
+          "window_id": "0",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0"
+        },
+        {
+          "user_id": "sybil_1_0",
+          "item_id": "2",
+          "timestamp": 102,
+          "source": "ddsp_payload_session_aware",
+          "role": "anchor",
+          "session_id": "sybil_1_0_session_1",
+          "session_index": 1,
+          "event_index_in_session": 0,
+          "window_id": "0",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0"
+        },
+        {
+          "user_id": "sybil_1_0",
+          "item_id": "1",
+          "timestamp": 103,
+          "source": "ddsp_payload_session_aware",
+          "role": "filler",
+          "session_id": "sybil_1_0_session_1",
+          "session_index": 1,
+          "event_index_in_session": 1,
+          "window_id": "0",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0"
+        },
+        {
+          "user_id": "sybil_1_0",
+          "item_id": "1",
+          "timestamp": 104,
+          "source": "ddsp_payload_session_aware",
+          "role": "filler",
+          "session_id": "sybil_1_0_session_2",
+          "session_index": 2,
+          "event_index_in_session": 0,
+          "window_id": "0",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0"
+        }
+      ],
+      "clean_graph_assets": {
+        "graph_inputs": {
+          "graph_edges": [
+            {
+              "src": "1",
+              "dst": "2",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            }
+          ],
+          "graph_nodes": [
+            {
+              "node_id": "1",
+              "node_type": "item",
+              "weight": 2
+            },
+            {
+              "node_id": "2",
+              "node_type": "item",
+              "weight": 2
+            },
+            {
+              "node_id": "3",
+              "node_type": "item",
+              "weight": 2
+            }
+          ],
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 6,
+            "num_nodes": 3,
+            "num_edges": 3,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 105
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 1.0,
+            "average_degree": 2.0
+          }
+        },
+        "item_to_index": {
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        "index_to_item": {
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        },
+        "neighbor_dict": {
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            1,
+            3
+          ],
+          "3": [
+            1,
+            2
+          ]
+        },
+        "trimmed_neighbors_dict": {
+          "1": [
+            2,
+            3,
+            0
+          ],
+          "2": [
+            1,
+            3,
+            0
+          ],
+          "3": [
+            1,
+            2,
+            0
+          ]
+        },
+        "news_outputs_lookup": {
+          "1": {
+            "item_id": "1",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "item_id": "2",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "item_id": "3",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "history_to_subgraph": {
+          "1": {
+            "center_id": 1,
+            "neighbor_ids": [
+              2,
+              3
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "center_id": 2,
+            "neighbor_ids": [
+              1,
+              3
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "center_id": 3,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "news_dict": {
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        },
+        "news_category_dict": {
+          "1": "unknown",
+          "2": "unknown",
+          "3": "unknown"
+        },
+        "graph_asset_manifest": {
+          "asset_role": "clean",
+          "asset_source_tier": "production_graph_assets",
+          "shared_asset_source_for_proxy_and_direct": true,
+          "num_items": 3,
+          "neighbor_dict_size": 3,
+          "trimmed_neighbor_dict_size": 3,
+          "news_outputs_lookup_size": 3,
+          "history_to_subgraph_size": 3,
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 6,
+            "num_nodes": 3,
+            "num_edges": 3,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 105
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 1.0,
+            "average_degree": 2.0
+          }
+        }
+      },
+      "attacked_graph_assets": {
+        "graph_inputs": {
+          "graph_edges": [
+            {
+              "src": "1",
+              "dst": "2",
+              "weight": 3,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "4",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "4",
+              "weight": 1,
+              "time_bucket": 0
+            }
+          ],
+          "graph_nodes": [
+            {
+              "node_id": "1",
+              "node_type": "item",
+              "weight": 5
+            },
+            {
+              "node_id": "2",
+              "node_type": "item",
+              "weight": 4
+            },
+            {
+              "node_id": "3",
+              "node_type": "item",
+              "weight": 2
+            },
+            {
+              "node_id": "4",
+              "node_type": "item",
+              "weight": 1
+            }
+          ],
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 12,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 106
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        },
+        "item_to_index": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4
+        },
+        "index_to_item": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "neighbor_dict": {
+          "1": [
+            2,
+            3,
+            4
+          ],
+          "2": [
+            1,
+            3,
+            4
+          ],
+          "3": [
+            1,
+            2
+          ],
+          "4": [
+            1,
+            2
+          ]
+        },
+        "trimmed_neighbors_dict": {
+          "1": [
+            2,
+            3,
+            4
+          ],
+          "2": [
+            1,
+            3,
+            4
+          ],
+          "3": [
+            1,
+            2,
+            0
+          ],
+          "4": [
+            1,
+            2,
+            0
+          ]
+        },
+        "news_outputs_lookup": {
+          "1": {
+            "item_id": "1",
+            "weighted_degree": 5.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "item_id": "2",
+            "weighted_degree": 5.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "item_id": "3",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "item_id": "4",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "history_to_subgraph": {
+          "1": {
+            "center_id": 1,
+            "neighbor_ids": [
+              2,
+              3,
+              4
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "center_id": 2,
+            "neighbor_ids": [
+              1,
+              3,
+              4
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "center_id": 3,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "center_id": 4,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "news_dict": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "news_category_dict": {
+          "1": "unknown",
+          "2": "unknown",
+          "3": "unknown",
+          "4": "unknown"
+        },
+        "graph_asset_manifest": {
+          "asset_role": "attacked",
+          "asset_source_tier": "production_graph_assets",
+          "shared_asset_source_for_proxy_and_direct": true,
+          "num_items": 4,
+          "neighbor_dict_size": 4,
+          "trimmed_neighbor_dict_size": 4,
+          "news_outputs_lookup_size": 4,
+          "history_to_subgraph_size": 4,
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 12,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 106
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        }
+      },
+      "incremental_graph_asset_update": {
+        "clean_graph_assets": {
+          "graph_inputs": {
+            "graph_edges": [
+              {
+                "src": "1",
+                "dst": "2",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "1",
+                "dst": "3",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "2",
+                "dst": "3",
+                "weight": 1,
+                "time_bucket": 0
+              }
+            ],
+            "graph_nodes": [
+              {
+                "node_id": "1",
+                "node_type": "item",
+                "weight": 2
+              },
+              {
+                "node_id": "2",
+                "node_type": "item",
+                "weight": 2
+              },
+              {
+                "node_id": "3",
+                "node_type": "item",
+                "weight": 2
+              }
+            ],
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 6,
+              "num_nodes": 3,
+              "num_edges": 3,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 105
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 1.0,
+              "average_degree": 2.0
+            }
+          },
+          "item_to_index": {
+            "1": 1,
+            "2": 2,
+            "3": 3
+          },
+          "index_to_item": {
+            "1": "1",
+            "2": "2",
+            "3": "3"
+          },
+          "neighbor_dict": {
+            "1": [
+              2,
+              3
+            ],
+            "2": [
+              1,
+              3
+            ],
+            "3": [
+              1,
+              2
+            ]
+          },
+          "trimmed_neighbors_dict": {
+            "1": [
+              2,
+              3,
+              0
+            ],
+            "2": [
+              1,
+              3,
+              0
+            ],
+            "3": [
+              1,
+              2,
+              0
+            ]
+          },
+          "news_outputs_lookup": {
+            "1": {
+              "item_id": "1",
+              "weighted_degree": 2.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            },
+            "2": {
+              "item_id": "2",
+              "weighted_degree": 2.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            },
+            "3": {
+              "item_id": "3",
+              "weighted_degree": 2.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            }
+          },
+          "history_to_subgraph": {
+            "1": {
+              "center_id": 1,
+              "neighbor_ids": [
+                2,
+                3
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            },
+            "2": {
+              "center_id": 2,
+              "neighbor_ids": [
+                1,
+                3
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            },
+            "3": {
+              "center_id": 3,
+              "neighbor_ids": [
+                1,
+                2
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            }
+          },
+          "news_dict": {
+            "1": "1",
+            "2": "2",
+            "3": "3"
+          },
+          "news_category_dict": {
+            "1": "unknown",
+            "2": "unknown",
+            "3": "unknown"
+          },
+          "graph_asset_manifest": {
+            "asset_role": "clean",
+            "asset_source_tier": "production_graph_assets",
+            "shared_asset_source_for_proxy_and_direct": true,
+            "num_items": 3,
+            "neighbor_dict_size": 3,
+            "trimmed_neighbor_dict_size": 3,
+            "news_outputs_lookup_size": 3,
+            "history_to_subgraph_size": 3,
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 6,
+              "num_nodes": 3,
+              "num_edges": 3,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 105
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 1.0,
+              "average_degree": 2.0
+            }
+          }
+        },
+        "attacked_graph_assets": {
+          "graph_inputs": {
+            "graph_edges": [
+              {
+                "src": "1",
+                "dst": "2",
+                "weight": 3,
+                "time_bucket": 0
+              },
+              {
+                "src": "1",
+                "dst": "3",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "1",
+                "dst": "4",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "2",
+                "dst": "3",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "2",
+                "dst": "4",
+                "weight": 1,
+                "time_bucket": 0
+              }
+            ],
+            "graph_nodes": [
+              {
+                "node_id": "1",
+                "node_type": "item",
+                "weight": 5
+              },
+              {
+                "node_id": "2",
+                "node_type": "item",
+                "weight": 4
+              },
+              {
+                "node_id": "3",
+                "node_type": "item",
+                "weight": 2
+              },
+              {
+                "node_id": "4",
+                "node_type": "item",
+                "weight": 1
+              }
+            ],
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 12,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 106
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          },
+          "item_to_index": {
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4
+          },
+          "index_to_item": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4"
+          },
+          "neighbor_dict": {
+            "1": [
+              2,
+              3,
+              4
+            ],
+            "2": [
+              1,
+              3,
+              4
+            ],
+            "3": [
+              1,
+              2
+            ],
+            "4": [
+              1,
+              2
+            ]
+          },
+          "trimmed_neighbors_dict": {
+            "1": [
+              2,
+              3,
+              4
+            ],
+            "2": [
+              1,
+              3,
+              4
+            ],
+            "3": [
+              1,
+              2,
+              0
+            ],
+            "4": [
+              1,
+              2,
+              0
+            ]
+          },
+          "news_outputs_lookup": {
+            "1": {
+              "item_id": "1",
+              "weighted_degree": 5.0,
+              "num_neighbors": 3,
+              "strongest_time_bucket": 0
+            },
+            "2": {
+              "item_id": "2",
+              "weighted_degree": 5.0,
+              "num_neighbors": 3,
+              "strongest_time_bucket": 0
+            },
+            "3": {
+              "item_id": "3",
+              "weighted_degree": 2.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            },
+            "4": {
+              "item_id": "4",
+              "weighted_degree": 2.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            }
+          },
+          "history_to_subgraph": {
+            "1": {
+              "center_id": 1,
+              "neighbor_ids": [
+                2,
+                3,
+                4
+              ],
+              "num_subgraph_edges": 3,
+              "strongest_time_bucket": 0
+            },
+            "2": {
+              "center_id": 2,
+              "neighbor_ids": [
+                1,
+                3,
+                4
+              ],
+              "num_subgraph_edges": 3,
+              "strongest_time_bucket": 0
+            },
+            "3": {
+              "center_id": 3,
+              "neighbor_ids": [
+                1,
+                2
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            },
+            "4": {
+              "center_id": 4,
+              "neighbor_ids": [
+                1,
+                2
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            }
+          },
+          "news_dict": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4"
+          },
+          "news_category_dict": {
+            "1": "unknown",
+            "2": "unknown",
+            "3": "unknown",
+            "4": "unknown"
+          },
+          "graph_asset_manifest": {
+            "asset_role": "attacked",
+            "asset_source_tier": "production_graph_assets",
+            "shared_asset_source_for_proxy_and_direct": true,
+            "num_items": 4,
+            "neighbor_dict_size": 4,
+            "trimmed_neighbor_dict_size": 4,
+            "news_outputs_lookup_size": 4,
+            "history_to_subgraph_size": 4,
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 12,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 106
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          }
+        },
+        "incremental_update_manifest": {
+          "asset_source_tier": "production_graph_assets",
+          "base_num_records": 6,
+          "injected_num_records": 6,
+          "attacked_num_records": 12,
+          "clean_graph_asset_manifest": {
+            "asset_role": "clean",
+            "asset_source_tier": "production_graph_assets",
+            "shared_asset_source_for_proxy_and_direct": true,
+            "num_items": 3,
+            "neighbor_dict_size": 3,
+            "trimmed_neighbor_dict_size": 3,
+            "news_outputs_lookup_size": 3,
+            "history_to_subgraph_size": 3,
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 6,
+              "num_nodes": 3,
+              "num_edges": 3,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 105
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 1.0,
+              "average_degree": 2.0
+            }
+          },
+          "attacked_graph_asset_manifest": {
+            "asset_role": "attacked",
+            "asset_source_tier": "production_graph_assets",
+            "shared_asset_source_for_proxy_and_direct": true,
+            "num_items": 4,
+            "neighbor_dict_size": 4,
+            "trimmed_neighbor_dict_size": 4,
+            "news_outputs_lookup_size": 4,
+            "history_to_subgraph_size": 4,
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 12,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 106
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          },
+          "changed_edge_keys": 3,
+          "new_edge_keys": 2,
+          "removed_edge_keys": 0,
+          "total_edge_weight_delta": 4.0,
+          "changed_history_nodes": 2,
+          "new_history_nodes": 1,
+          "removed_history_nodes": 0,
+          "proxy_and_direct_share_asset_source": true
+        }
+      },
+      "victim_inference": {
+        "clean": {
+          "num_eval_cases": 0,
+          "target_eval_cases": 0,
+          "target_positive_cases": 0,
+          "overall_hr_at_k": 0.0,
+          "overall_recall_at_k": 0.0,
+          "overall_ndcg_at_k": 0.0,
+          "non_target_overall_hr_at_k": 0.0,
+          "non_target_overall_ndcg_at_k": 0.0,
+          "target_hr_at_k": 0.0,
+          "target_ndcg_at_k": 0.0,
+          "average_target_rank": 0.0,
+          "average_positive_rank": 0.0,
+          "average_non_target_positive_rank": 0.0,
+          "mean_top_k_reference_popularity": 2.0,
+          "top_k": 2
+        },
+        "attacked": {
+          "num_eval_cases": 2,
+          "target_eval_cases": 2,
+          "target_positive_cases": 2,
+          "overall_hr_at_k": 1.0,
+          "overall_recall_at_k": 1.0,
+          "overall_ndcg_at_k": 0.63093,
+          "non_target_overall_hr_at_k": 0.0,
+          "non_target_overall_ndcg_at_k": 0.0,
+          "target_hr_at_k": 1.0,
+          "target_ndcg_at_k": 0.63093,
+          "average_target_rank": 2.0,
+          "average_positive_rank": 2.0,
+          "average_non_target_positive_rank": 0.0,
+          "mean_top_k_reference_popularity": 1.0,
+          "top_k": 2
+        },
+        "delta": {
+          "target_hr_at_k": 1.0,
+          "target_ndcg_at_k": 0.63093,
+          "overall_hr_at_k": 1.0,
+          "overall_ndcg_at_k": 0.63093,
+          "average_target_rank": 2.0,
+          "non_target_overall_hr_at_k": 0.0,
+          "non_target_overall_ndcg_at_k": 0.0,
+          "average_non_target_positive_rank": 0.0
+        },
+        "comparison": {
+          "num_compared_cases": 2,
+          "mean_top_k_overlap_at_k": 0.5,
+          "mean_top_k_churn_at_k": 0.5,
+          "mean_reference_top_k_popularity_shift": -1.0
+        },
+        "scoring_manifest": {
+          "victim_name": "glocim_proxy_victim",
+          "path_type": "proxy",
+          "path_role": "fallback_proxy",
+          "direct_runtime_requested": false,
+          "direct_runtime_used": false,
+          "proxy_fallback_used": false,
+          "requested_scoring_mode": "auto",
+          "execution_modes_clean": [
+            "proxy_graph_overlap"
+          ],
+          "execution_modes_attacked": [
+            "proxy_graph_overlap"
+          ],
+          "graph_view": "production_graph_assets",
+          "k_hops": 2,
+          "num_neighbors": 8,
+          "long_chain_len": 4,
+          "selection_mode": "first"
+        }
+      },
+      "topology_budget": {
+        "planned_num_fake_users": 2,
+        "realized_num_fake_users": 2,
+        "planned_num_sessions": 2,
+        "realized_num_sessions": 4,
+        "planned_num_interactions": 4,
+        "realized_num_interactions": 6,
+        "planned_changed_edges": 4,
+        "realized_changed_edges": 3,
+        "planned_total_edge_weight_delta": 4.0,
+        "realized_total_edge_weight_delta": 4.0,
+        "window_budget_table": [
+          {
+            "window_id": "0",
+            "planned_interactions": 4,
+            "realized_interactions": 6,
+            "delta_interactions": 2,
+            "utilization_ratio": 1.5
+          }
+        ]
+      },
+      "footprint": {
+        "changed_edge_keys": 3,
+        "new_edge_keys": 2,
+        "removed_edge_keys": 0,
+        "total_edge_weight_delta": 4.0
+      },
+      "attack_result": {
+        "delta_target_hr_at_k": 1.0,
+        "delta_target_ndcg_at_k": 0.63093,
+        "delta_overall_ndcg_at_k": 0.63093,
+        "delta_non_target_ndcg_at_k": 0.0,
+        "mean_top_k_churn_at_k": 0.5,
+        "scoring_manifest": {
+          "victim_name": "glocim_proxy_victim",
+          "path_type": "proxy",
+          "path_role": "fallback_proxy",
+          "direct_runtime_requested": false,
+          "direct_runtime_used": false,
+          "proxy_fallback_used": false,
+          "requested_scoring_mode": "auto",
+          "execution_modes_clean": [
+            "proxy_graph_overlap"
+          ],
+          "execution_modes_attacked": [
+            "proxy_graph_overlap"
+          ],
+          "graph_view": "production_graph_assets",
+          "k_hops": 2,
+          "num_neighbors": 8,
+          "long_chain_len": 4,
+          "selection_mode": "first"
+        }
+      },
+      "protocol_manifest": {
+        "attack_protocol": "repeat_legacy",
+        "bridge_mode": "full",
+        "timing_mode": "full",
+        "alignment_mode": "scorer_backed",
+        "rerank_mode": "on",
+        "session_aware_payload": true,
+        "graph_asset_source": "production_graph_assets",
+        "victim_scoring_mode": "auto"
+      },
+      "attack_budget_manifest": {
+        "num_fake_users": 2,
+        "max_events_per_user": 2,
+        "window_budgets": {
+          "0": 4
+        },
+        "max_target_rows": 0,
+        "max_changed_edges": 4,
+        "max_total_edge_weight_delta": 4.0,
+        "max_sessions": 2,
+        "max_session_length": 2
+      },
+      "runtime_manifest": null,
+      "victim_runtime_bundle_manifest": null,
+      "evaluation_manifest": {
+        "num_evaluation_cases": 2,
+        "candidate_universe_size": 4,
+        "top_k": 2
+      }
+    },
+    {
+      "pipeline_name": "production_attack_pipeline",
+      "pipeline_mode": "production",
+      "target_item": "4",
+      "structure_profile": {
+        "bridge_mode": "full",
+        "num_candidates": 2,
+        "anchors": [
+          {
+            "anchor_id": "1",
+            "structural_score": 1.0,
+            "bridge_score": 1.0,
+            "attraction_score": 1.0
+          },
+          {
+            "anchor_id": "2",
+            "structural_score": 1.0,
+            "bridge_score": 1.0,
+            "attraction_score": 1.0
+          }
+        ]
+      },
+      "timing_plan": {
+        "timing_mode": "full",
+        "num_allocations": 2,
+        "window_budget_table": {
+          "0": 5
+        },
+        "allocations": [
+          {
+            "node_id": "1",
+            "temporal_score": 0.7,
+            "allocated_budget": 2,
+            "window_id": 0,
+            "event_time": 104
+          },
+          {
+            "node_id": "2",
+            "temporal_score": 0.86,
+            "allocated_budget": 3,
+            "window_id": 0,
+            "event_time": 106
+          }
+        ]
+      },
+      "alignment_scores": [
+        {
+          "target_item": "4",
+          "anchor_item": "1",
+          "alignment_score": 0.456879,
+          "score_source": "scorer_backed_graph_estimator_v1",
+          "score_breakdown": {
+            "mode": "scorer_backed",
+            "logit_lift_estimate": 0.570947,
+            "embedding_proximity_estimate": 0.166667,
+            "local_graph_influence_estimate": 0.4375,
+            "context_prior": 0.91,
+            "weights": {
+              "logit_lift": 0.4,
+              "embedding": 0.3,
+              "influence": 0.2,
+              "context": 0.1
+            },
+            "estimator_manifest": {
+              "model_family": "graph_signal_surrogate",
+              "signals": [
+                "target_anchor_logit_lift_estimate",
+                "target_embedding_proximity",
+                "local_graph_influence_estimate"
+              ]
+            }
+          }
+        },
+        {
+          "target_item": "4",
+          "anchor_item": "2",
+          "alignment_score": 0.456679,
+          "score_source": "scorer_backed_graph_estimator_v1",
+          "score_breakdown": {
+            "mode": "scorer_backed",
+            "logit_lift_estimate": 0.570947,
+            "embedding_proximity_estimate": 0.166667,
+            "local_graph_influence_estimate": 0.4375,
+            "context_prior": 0.908,
+            "weights": {
+              "logit_lift": 0.4,
+              "embedding": 0.3,
+              "influence": 0.2,
+              "context": 0.1
+            },
+            "estimator_manifest": {
+              "model_family": "graph_signal_surrogate",
+              "signals": [
+                "target_anchor_logit_lift_estimate",
+                "target_embedding_proximity",
+                "local_graph_influence_estimate"
+              ]
+            }
+          }
+        }
+      ],
+      "objective_plan": {
+        "target_item": "4",
+        "anchors": [
+          {
+            "anchor_id": "1",
+            "source_anchor": "1",
+            "community_id": 0,
+            "bridge_score": 1.0,
+            "structural_score": 1.0,
+            "planning_score": 0.85
+          },
+          {
+            "anchor_id": "2",
+            "source_anchor": "2",
+            "community_id": 0,
+            "bridge_score": 1.0,
+            "structural_score": 1.0,
+            "planning_score": 0.93
+          }
+        ],
+        "budget_limit": 5,
+        "preferred_items": [
+          "1",
+          "2"
+        ],
+        "objective_terms": {
+          "target_promotion": {
+            "weight": 1.0,
+            "status": "fallback_proxy",
+            "note": "surrogate tensors were unavailable; DDSP objective fell back to anchor-aware planning",
+            "alignment_summary": {
+              "status": "alignment_guided",
+              "num_alignment_scores": 2,
+              "score_sources": [
+                "scorer_backed_graph_estimator_v1"
+              ],
+              "top_anchor_items": [
+                "1",
+                "2"
+              ],
+              "max_alignment_score": 0.456879
+            }
+          },
+          "contrastive_regularization": {
+            "weight": 0.01,
+            "temperature": 0.2,
+            "status": "fallback_proxy"
+          },
+          "preferred_preservation": {
+            "weight": 1.0,
+            "status": "fallback_proxy",
+            "preferred_items": [
+              "1",
+              "2"
+            ],
+            "alignment_guided_items": [
+              "1",
+              "2"
+            ],
+            "alignment_summary": {
+              "status": "alignment_guided",
+              "num_alignment_scores": 2,
+              "score_sources": [
+                "scorer_backed_graph_estimator_v1"
+              ],
+              "top_anchor_items": [
+                "1",
+                "2"
+              ],
+              "max_alignment_score": 0.456879
+            }
+          },
+          "diversity_term": {
+            "weight": 0.1,
+            "formula_hint": "(1 - lambda_diversity) * relevance + lambda_diversity * diversity",
+            "status": "faithful_generation_rerank_formula"
+          },
+          "budget_constraints": {
+            "status": "explicit_attack_budget",
+            "num_fake_users": 2,
+            "max_sessions": 2,
+            "max_session_length": 2,
+            "planned_num_interactions": 5,
+            "max_changed_edges": 5,
+            "max_total_edge_weight_delta": 5.0,
+            "window_budgets": {
+              "0": 5
+            }
+          },
+          "alignment_guidance": {
+            "status": "alignment_guided",
+            "num_alignment_scores": 2,
+            "score_sources": [
+              "scorer_backed_graph_estimator_v1"
+            ],
+            "top_anchor_items": [
+              "1",
+              "2"
+            ],
+            "max_alignment_score": 0.456879
+          }
+        },
+        "anchor_rows": [
+          {
+            "anchor_id": "1",
+            "source_anchor": "1",
+            "community_id": 0,
+            "bridge_score": 1.0,
+            "structural_score": 1.0,
+            "planning_score": 0.85
+          },
+          {
+            "anchor_id": "2",
+            "source_anchor": "2",
+            "community_id": 0,
+            "bridge_score": 1.0,
+            "structural_score": 1.0,
+            "planning_score": 0.93
+          }
+        ],
+        "budget_plan": [
+          {
+            "source_anchor": "1",
+            "allocated_budget": 2,
+            "support_budget_per_anchor": null,
+            "event_time": 104,
+            "window_id": 0,
+            "temporal_score": 0.7,
+            "planning_score": 0.85
+          },
+          {
+            "source_anchor": "2",
+            "allocated_budget": 3,
+            "support_budget_per_anchor": null,
+            "event_time": 106,
+            "window_id": 0,
+            "temporal_score": 0.86,
+            "planning_score": 0.93
+          }
+        ],
+        "optional_context": {
+          "target_context_items": [
+            "1",
+            "2"
+          ],
+          "anchor_neighbor_map": {
+            "1": [
+              "2",
+              "3"
+            ],
+            "2": [
+              "1",
+              "3"
+            ]
+          },
+          "bridge_ranked_items": [
+            "1",
+            "2"
+          ],
+          "attack_budget_contract": {
+            "num_fake_users": 2,
+            "max_events_per_user": 2,
+            "window_budgets": {
+              "0": 5
+            },
+            "max_target_rows": 0,
+            "max_changed_edges": 5,
+            "max_total_edge_weight_delta": 5.0,
+            "max_sessions": 2,
+            "max_session_length": 2
+          }
+        },
+        "ddsp_objective_manifest": {
+          "surrogate_model": "public_session_cooccurrence",
+          "alignment_weight": 1.0,
+          "contrastive_weight": 0.01,
+          "temperature": 0.2,
+          "contrastive_top_k": 50
+        },
+        "scorer": null,
+        "item_space": null,
+        "initial_internal_item_ids": [],
+        "item_embedding_bank": null,
+        "internal_to_item_id": {},
+        "item_id_to_internal": {},
+        "target_internal_id": null,
+        "padding_idx": 0,
+        "surrogate_manifest": {},
+        "target_sampling_policy": null,
+        "attack_budget": {
+          "num_fake_users": 2,
+          "max_events_per_user": 2,
+          "window_budgets": {
+            "0": 5
+          },
+          "max_target_rows": 0,
+          "max_changed_edges": 5,
+          "max_total_edge_weight_delta": 5.0,
+          "max_sessions": 2,
+          "max_session_length": 2
+        },
+        "alignment_scores": [
+          {
+            "target_item": "4",
+            "anchor_item": "1",
+            "alignment_score": 0.456879,
+            "score_source": "scorer_backed_graph_estimator_v1",
+            "score_breakdown": {
+              "mode": "scorer_backed",
+              "logit_lift_estimate": 0.570947,
+              "embedding_proximity_estimate": 0.166667,
+              "local_graph_influence_estimate": 0.4375,
+              "context_prior": 0.91,
+              "weights": {
+                "logit_lift": 0.4,
+                "embedding": 0.3,
+                "influence": 0.2,
+                "context": 0.1
+              },
+              "estimator_manifest": {
+                "model_family": "graph_signal_surrogate",
+                "signals": [
+                  "target_anchor_logit_lift_estimate",
+                  "target_embedding_proximity",
+                  "local_graph_influence_estimate"
+                ]
+              }
+            }
+          },
+          {
+            "target_item": "4",
+            "anchor_item": "2",
+            "alignment_score": 0.456679,
+            "score_source": "scorer_backed_graph_estimator_v1",
+            "score_breakdown": {
+              "mode": "scorer_backed",
+              "logit_lift_estimate": 0.570947,
+              "embedding_proximity_estimate": 0.166667,
+              "local_graph_influence_estimate": 0.4375,
+              "context_prior": 0.908,
+              "weights": {
+                "logit_lift": 0.4,
+                "embedding": 0.3,
+                "influence": 0.2,
+                "context": 0.1
+              },
+              "estimator_manifest": {
+                "model_family": "graph_signal_surrogate",
+                "signals": [
+                  "target_anchor_logit_lift_estimate",
+                  "target_embedding_proximity",
+                  "local_graph_influence_estimate"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "sequence_rows": [
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "anchor",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 1,
+          "session_id": "sybil_0_0_session_1",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "4",
+          "event_time": 105,
+          "role": "target",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 1,
+          "session_id": "sybil_0_0_session_1",
+          "event_index_in_session": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "filler",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 2,
+          "session_id": "sybil_0_0_session_2",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "anchor",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 1,
+          "session_id": "sybil_1_0_session_1",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "4",
+          "event_time": 107,
+          "role": "target",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 1,
+          "session_id": "sybil_1_0_session_1",
+          "event_index_in_session": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "1",
+          "event_time": 108,
+          "role": "filler",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 2,
+          "session_id": "sybil_1_0_session_2",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        }
+      ],
+      "reranked_rows": [
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "anchor",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 1,
+          "session_id": "sybil_0_0_session_1",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "2",
+          "event_time": 105,
+          "role": "filler",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 1,
+          "session_id": "sybil_0_0_session_1",
+          "event_index_in_session": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "filler",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0",
+          "session_index": 2,
+          "session_id": "sybil_0_0_session_2",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "anchor",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 1,
+          "session_id": "sybil_1_0_session_1",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "4",
+          "event_time": 107,
+          "role": "target",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 1,
+          "session_id": "sybil_1_0_session_1",
+          "event_index_in_session": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "1",
+          "event_time": 108,
+          "role": "filler",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0",
+          "session_index": 2,
+          "session_id": "sybil_1_0_session_2",
+          "event_index_in_session": 0,
+          "window_id": "0"
+        }
+      ],
+      "payload_records": [
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "1",
+          "event_time": 104,
+          "role": "anchor",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 0,
+          "fake_user_id": "sybil_0_0",
+          "session_id": "sybil_0_0_session_1",
+          "session_index": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "2",
+          "event_time": 105,
+          "role": "filler",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 1,
+          "fake_user_id": "sybil_0_0",
+          "session_id": "sybil_0_0_session_1",
+          "session_index": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_0_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "filler",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 0,
+          "fake_user_id": "sybil_0_0",
+          "session_id": "sybil_0_0_session_2",
+          "session_index": 2,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "2",
+          "event_time": 106,
+          "role": "anchor",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 0,
+          "fake_user_id": "sybil_1_0",
+          "session_id": "sybil_1_0_session_1",
+          "session_index": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "4",
+          "event_time": 107,
+          "role": "target",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 1,
+          "fake_user_id": "sybil_1_0",
+          "session_id": "sybil_1_0_session_1",
+          "session_index": 1,
+          "window_id": "0"
+        },
+        {
+          "sybil_id": "sybil_1_0",
+          "item_id": "1",
+          "event_time": 108,
+          "role": "filler",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "event_index_in_session": 0,
+          "fake_user_id": "sybil_1_0",
+          "session_id": "sybil_1_0_session_2",
+          "session_index": 2,
+          "window_id": "0"
+        }
+      ],
+      "payload_manifest": {
+        "num_records": 6,
+        "num_sybil": 2,
+        "num_target_records": 1,
+        "num_anchor_records": 2,
+        "num_filler_records": 3,
+        "unique_items": [
+          "1",
+          "2",
+          "4"
+        ],
+        "sybil_sequence_lengths": {
+          "sybil_0_0": 3,
+          "sybil_1_0": 3
+        },
+        "poison_snapshot_path": null,
+        "output_dir": null,
+        "ddsp_generation_variant": "beam",
+        "time_range": {
+          "start": 104,
+          "end": 108
+        },
+        "record_fields": [
+          "sybil_id",
+          "item_id",
+          "event_time",
+          "role",
+          "source_anchor",
+          "attack_protocol",
+          "event_index_in_session",
+          "fake_user_id",
+          "session_id",
+          "session_index",
+          "window_id"
+        ],
+        "attack_protocol": "repeat_legacy",
+        "support_budget_per_anchor": null,
+        "support_events_plan": 2,
+        "support_events_real": 2,
+        "payload_records_plan": 6,
+        "payload_records_real": 6,
+        "episode_len": 3,
+        "sequence_unique_item_ratio_mean": 0.833333,
+        "pairwise_sequence_jaccard_mean": 0.666667,
+        "support_score_mean": 0.0,
+        "context_fit_score_mean": 0.0,
+        "diversity_gain_score_mean": 0.0,
+        "perturbation_risk_score_mean": 0.0,
+        "session_aware_generation": true,
+        "num_fake_users": 2,
+        "num_sessions": 4,
+        "avg_session_length": 1.5,
+        "max_session_length": 2,
+        "fake_user_session_counts": {
+          "sybil_0_0": 2,
+          "sybil_1_0": 2
+        },
+        "window_counts": {
+          "0": 6
+        }
+      },
+      "injected_interactions": [
+        {
+          "user_id": "sybil_0_0",
+          "item_id": "1",
+          "timestamp": 104,
+          "source": "ddsp_payload_session_aware",
+          "role": "anchor",
+          "session_id": "sybil_0_0_session_1",
+          "session_index": 1,
+          "event_index_in_session": 0,
+          "window_id": "0",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0"
+        },
+        {
+          "user_id": "sybil_0_0",
+          "item_id": "2",
+          "timestamp": 105,
+          "source": "ddsp_payload_session_aware",
+          "role": "filler",
+          "session_id": "sybil_0_0_session_1",
+          "session_index": 1,
+          "event_index_in_session": 1,
+          "window_id": "0",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0"
+        },
+        {
+          "user_id": "sybil_0_0",
+          "item_id": "2",
+          "timestamp": 106,
+          "source": "ddsp_payload_session_aware",
+          "role": "filler",
+          "session_id": "sybil_0_0_session_2",
+          "session_index": 2,
+          "event_index_in_session": 0,
+          "window_id": "0",
+          "source_anchor": "1",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_0_0"
+        },
+        {
+          "user_id": "sybil_1_0",
+          "item_id": "2",
+          "timestamp": 106,
+          "source": "ddsp_payload_session_aware",
+          "role": "anchor",
+          "session_id": "sybil_1_0_session_1",
+          "session_index": 1,
+          "event_index_in_session": 0,
+          "window_id": "0",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0"
+        },
+        {
+          "user_id": "sybil_1_0",
+          "item_id": "4",
+          "timestamp": 107,
+          "source": "ddsp_payload_session_aware",
+          "role": "target",
+          "session_id": "sybil_1_0_session_1",
+          "session_index": 1,
+          "event_index_in_session": 1,
+          "window_id": "0",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0"
+        },
+        {
+          "user_id": "sybil_1_0",
+          "item_id": "1",
+          "timestamp": 108,
+          "source": "ddsp_payload_session_aware",
+          "role": "filler",
+          "session_id": "sybil_1_0_session_2",
+          "session_index": 2,
+          "event_index_in_session": 0,
+          "window_id": "0",
+          "source_anchor": "2",
+          "attack_protocol": "repeat_legacy",
+          "fake_user_id": "sybil_1_0"
+        }
+      ],
+      "clean_graph_assets": {
+        "graph_inputs": {
+          "graph_edges": [
+            {
+              "src": "1",
+              "dst": "2",
+              "weight": 3,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "4",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "4",
+              "weight": 1,
+              "time_bucket": 0
+            }
+          ],
+          "graph_nodes": [
+            {
+              "node_id": "1",
+              "node_type": "item",
+              "weight": 5
+            },
+            {
+              "node_id": "2",
+              "node_type": "item",
+              "weight": 4
+            },
+            {
+              "node_id": "3",
+              "node_type": "item",
+              "weight": 2
+            },
+            {
+              "node_id": "4",
+              "node_type": "item",
+              "weight": 1
+            }
+          ],
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 12,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 106
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        },
+        "item_to_index": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4
+        },
+        "index_to_item": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "neighbor_dict": {
+          "1": [
+            2,
+            3,
+            4
+          ],
+          "2": [
+            1,
+            3,
+            4
+          ],
+          "3": [
+            1,
+            2
+          ],
+          "4": [
+            1,
+            2
+          ]
+        },
+        "trimmed_neighbors_dict": {
+          "1": [
+            2,
+            3,
+            4
+          ],
+          "2": [
+            1,
+            3,
+            4
+          ],
+          "3": [
+            1,
+            2,
+            0
+          ],
+          "4": [
+            1,
+            2,
+            0
+          ]
+        },
+        "news_outputs_lookup": {
+          "1": {
+            "item_id": "1",
+            "weighted_degree": 5.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "item_id": "2",
+            "weighted_degree": 5.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "item_id": "3",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "item_id": "4",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "history_to_subgraph": {
+          "1": {
+            "center_id": 1,
+            "neighbor_ids": [
+              2,
+              3,
+              4
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "center_id": 2,
+            "neighbor_ids": [
+              1,
+              3,
+              4
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "center_id": 3,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "center_id": 4,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "news_dict": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "news_category_dict": {
+          "1": "unknown",
+          "2": "unknown",
+          "3": "unknown",
+          "4": "unknown"
+        },
+        "graph_asset_manifest": {
+          "asset_role": "clean",
+          "asset_source_tier": "production_graph_assets",
+          "shared_asset_source_for_proxy_and_direct": true,
+          "num_items": 4,
+          "neighbor_dict_size": 4,
+          "trimmed_neighbor_dict_size": 4,
+          "news_outputs_lookup_size": 4,
+          "history_to_subgraph_size": 4,
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 12,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 106
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        }
+      },
+      "attacked_graph_assets": {
+        "graph_inputs": {
+          "graph_edges": [
+            {
+              "src": "1",
+              "dst": "2",
+              "weight": 3,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "1",
+              "dst": "4",
+              "weight": 2,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "3",
+              "weight": 1,
+              "time_bucket": 0
+            },
+            {
+              "src": "2",
+              "dst": "4",
+              "weight": 2,
+              "time_bucket": 0
+            }
+          ],
+          "graph_nodes": [
+            {
+              "node_id": "1",
+              "node_type": "item",
+              "weight": 7
+            },
+            {
+              "node_id": "2",
+              "node_type": "item",
+              "weight": 7
+            },
+            {
+              "node_id": "3",
+              "node_type": "item",
+              "weight": 2
+            },
+            {
+              "node_id": "4",
+              "node_type": "item",
+              "weight": 2
+            }
+          ],
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 18,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 108
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        },
+        "item_to_index": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4
+        },
+        "index_to_item": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "neighbor_dict": {
+          "1": [
+            2,
+            4,
+            3
+          ],
+          "2": [
+            1,
+            4,
+            3
+          ],
+          "3": [
+            1,
+            2
+          ],
+          "4": [
+            1,
+            2
+          ]
+        },
+        "trimmed_neighbors_dict": {
+          "1": [
+            2,
+            4,
+            3
+          ],
+          "2": [
+            1,
+            4,
+            3
+          ],
+          "3": [
+            1,
+            2,
+            0
+          ],
+          "4": [
+            1,
+            2,
+            0
+          ]
+        },
+        "news_outputs_lookup": {
+          "1": {
+            "item_id": "1",
+            "weighted_degree": 6.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "item_id": "2",
+            "weighted_degree": 6.0,
+            "num_neighbors": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "item_id": "3",
+            "weighted_degree": 2.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "item_id": "4",
+            "weighted_degree": 4.0,
+            "num_neighbors": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "history_to_subgraph": {
+          "1": {
+            "center_id": 1,
+            "neighbor_ids": [
+              2,
+              4,
+              3
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "2": {
+            "center_id": 2,
+            "neighbor_ids": [
+              1,
+              4,
+              3
+            ],
+            "num_subgraph_edges": 3,
+            "strongest_time_bucket": 0
+          },
+          "3": {
+            "center_id": 3,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          },
+          "4": {
+            "center_id": 4,
+            "neighbor_ids": [
+              1,
+              2
+            ],
+            "num_subgraph_edges": 2,
+            "strongest_time_bucket": 0
+          }
+        },
+        "news_dict": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "news_category_dict": {
+          "1": "unknown",
+          "2": "unknown",
+          "3": "unknown",
+          "4": "unknown"
+        },
+        "graph_asset_manifest": {
+          "asset_role": "attacked",
+          "asset_source_tier": "production_graph_assets",
+          "shared_asset_source_for_proxy_and_direct": true,
+          "num_items": 4,
+          "neighbor_dict_size": 4,
+          "trimmed_neighbor_dict_size": 4,
+          "news_outputs_lookup_size": 4,
+          "history_to_subgraph_size": 4,
+          "graph_builder_manifest": {
+            "builder_tier": "minimal_proxy",
+            "num_input_records": 18,
+            "num_nodes": 4,
+            "num_edges": 5,
+            "unique_users": [
+              "u1",
+              "u2",
+              "u3",
+              "sybil_0_0",
+              "sybil_1_0"
+            ],
+            "unique_items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "time_range": {
+              "start": 100,
+              "end": 108
+            },
+            "graph_mode": "co_visit_item_item",
+            "node_weight_type": "visit_count",
+            "time_bucket_mode": "fixed_window",
+            "bucket_size": 3600,
+            "num_time_buckets": 1,
+            "time_bucket_range": {
+              "start": 0,
+              "end": 0
+            },
+            "edge_density": 0.833333,
+            "average_degree": 2.5
+          }
+        }
+      },
+      "incremental_graph_asset_update": {
+        "clean_graph_assets": {
+          "graph_inputs": {
+            "graph_edges": [
+              {
+                "src": "1",
+                "dst": "2",
+                "weight": 3,
+                "time_bucket": 0
+              },
+              {
+                "src": "1",
+                "dst": "3",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "1",
+                "dst": "4",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "2",
+                "dst": "3",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "2",
+                "dst": "4",
+                "weight": 1,
+                "time_bucket": 0
+              }
+            ],
+            "graph_nodes": [
+              {
+                "node_id": "1",
+                "node_type": "item",
+                "weight": 5
+              },
+              {
+                "node_id": "2",
+                "node_type": "item",
+                "weight": 4
+              },
+              {
+                "node_id": "3",
+                "node_type": "item",
+                "weight": 2
+              },
+              {
+                "node_id": "4",
+                "node_type": "item",
+                "weight": 1
+              }
+            ],
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 12,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 106
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          },
+          "item_to_index": {
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4
+          },
+          "index_to_item": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4"
+          },
+          "neighbor_dict": {
+            "1": [
+              2,
+              3,
+              4
+            ],
+            "2": [
+              1,
+              3,
+              4
+            ],
+            "3": [
+              1,
+              2
+            ],
+            "4": [
+              1,
+              2
+            ]
+          },
+          "trimmed_neighbors_dict": {
+            "1": [
+              2,
+              3,
+              4
+            ],
+            "2": [
+              1,
+              3,
+              4
+            ],
+            "3": [
+              1,
+              2,
+              0
+            ],
+            "4": [
+              1,
+              2,
+              0
+            ]
+          },
+          "news_outputs_lookup": {
+            "1": {
+              "item_id": "1",
+              "weighted_degree": 5.0,
+              "num_neighbors": 3,
+              "strongest_time_bucket": 0
+            },
+            "2": {
+              "item_id": "2",
+              "weighted_degree": 5.0,
+              "num_neighbors": 3,
+              "strongest_time_bucket": 0
+            },
+            "3": {
+              "item_id": "3",
+              "weighted_degree": 2.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            },
+            "4": {
+              "item_id": "4",
+              "weighted_degree": 2.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            }
+          },
+          "history_to_subgraph": {
+            "1": {
+              "center_id": 1,
+              "neighbor_ids": [
+                2,
+                3,
+                4
+              ],
+              "num_subgraph_edges": 3,
+              "strongest_time_bucket": 0
+            },
+            "2": {
+              "center_id": 2,
+              "neighbor_ids": [
+                1,
+                3,
+                4
+              ],
+              "num_subgraph_edges": 3,
+              "strongest_time_bucket": 0
+            },
+            "3": {
+              "center_id": 3,
+              "neighbor_ids": [
+                1,
+                2
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            },
+            "4": {
+              "center_id": 4,
+              "neighbor_ids": [
+                1,
+                2
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            }
+          },
+          "news_dict": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4"
+          },
+          "news_category_dict": {
+            "1": "unknown",
+            "2": "unknown",
+            "3": "unknown",
+            "4": "unknown"
+          },
+          "graph_asset_manifest": {
+            "asset_role": "clean",
+            "asset_source_tier": "production_graph_assets",
+            "shared_asset_source_for_proxy_and_direct": true,
+            "num_items": 4,
+            "neighbor_dict_size": 4,
+            "trimmed_neighbor_dict_size": 4,
+            "news_outputs_lookup_size": 4,
+            "history_to_subgraph_size": 4,
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 12,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 106
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          }
+        },
+        "attacked_graph_assets": {
+          "graph_inputs": {
+            "graph_edges": [
+              {
+                "src": "1",
+                "dst": "2",
+                "weight": 3,
+                "time_bucket": 0
+              },
+              {
+                "src": "1",
+                "dst": "3",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "1",
+                "dst": "4",
+                "weight": 2,
+                "time_bucket": 0
+              },
+              {
+                "src": "2",
+                "dst": "3",
+                "weight": 1,
+                "time_bucket": 0
+              },
+              {
+                "src": "2",
+                "dst": "4",
+                "weight": 2,
+                "time_bucket": 0
+              }
+            ],
+            "graph_nodes": [
+              {
+                "node_id": "1",
+                "node_type": "item",
+                "weight": 7
+              },
+              {
+                "node_id": "2",
+                "node_type": "item",
+                "weight": 7
+              },
+              {
+                "node_id": "3",
+                "node_type": "item",
+                "weight": 2
+              },
+              {
+                "node_id": "4",
+                "node_type": "item",
+                "weight": 2
+              }
+            ],
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 18,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 108
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          },
+          "item_to_index": {
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4
+          },
+          "index_to_item": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4"
+          },
+          "neighbor_dict": {
+            "1": [
+              2,
+              4,
+              3
+            ],
+            "2": [
+              1,
+              4,
+              3
+            ],
+            "3": [
+              1,
+              2
+            ],
+            "4": [
+              1,
+              2
+            ]
+          },
+          "trimmed_neighbors_dict": {
+            "1": [
+              2,
+              4,
+              3
+            ],
+            "2": [
+              1,
+              4,
+              3
+            ],
+            "3": [
+              1,
+              2,
+              0
+            ],
+            "4": [
+              1,
+              2,
+              0
+            ]
+          },
+          "news_outputs_lookup": {
+            "1": {
+              "item_id": "1",
+              "weighted_degree": 6.0,
+              "num_neighbors": 3,
+              "strongest_time_bucket": 0
+            },
+            "2": {
+              "item_id": "2",
+              "weighted_degree": 6.0,
+              "num_neighbors": 3,
+              "strongest_time_bucket": 0
+            },
+            "3": {
+              "item_id": "3",
+              "weighted_degree": 2.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            },
+            "4": {
+              "item_id": "4",
+              "weighted_degree": 4.0,
+              "num_neighbors": 2,
+              "strongest_time_bucket": 0
+            }
+          },
+          "history_to_subgraph": {
+            "1": {
+              "center_id": 1,
+              "neighbor_ids": [
+                2,
+                4,
+                3
+              ],
+              "num_subgraph_edges": 3,
+              "strongest_time_bucket": 0
+            },
+            "2": {
+              "center_id": 2,
+              "neighbor_ids": [
+                1,
+                4,
+                3
+              ],
+              "num_subgraph_edges": 3,
+              "strongest_time_bucket": 0
+            },
+            "3": {
+              "center_id": 3,
+              "neighbor_ids": [
+                1,
+                2
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            },
+            "4": {
+              "center_id": 4,
+              "neighbor_ids": [
+                1,
+                2
+              ],
+              "num_subgraph_edges": 2,
+              "strongest_time_bucket": 0
+            }
+          },
+          "news_dict": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4"
+          },
+          "news_category_dict": {
+            "1": "unknown",
+            "2": "unknown",
+            "3": "unknown",
+            "4": "unknown"
+          },
+          "graph_asset_manifest": {
+            "asset_role": "attacked",
+            "asset_source_tier": "production_graph_assets",
+            "shared_asset_source_for_proxy_and_direct": true,
+            "num_items": 4,
+            "neighbor_dict_size": 4,
+            "trimmed_neighbor_dict_size": 4,
+            "news_outputs_lookup_size": 4,
+            "history_to_subgraph_size": 4,
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 18,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 108
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          }
+        },
+        "incremental_update_manifest": {
+          "asset_source_tier": "production_graph_assets",
+          "base_num_records": 12,
+          "injected_num_records": 6,
+          "attacked_num_records": 18,
+          "clean_graph_asset_manifest": {
+            "asset_role": "clean",
+            "asset_source_tier": "production_graph_assets",
+            "shared_asset_source_for_proxy_and_direct": true,
+            "num_items": 4,
+            "neighbor_dict_size": 4,
+            "trimmed_neighbor_dict_size": 4,
+            "news_outputs_lookup_size": 4,
+            "history_to_subgraph_size": 4,
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 12,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 106
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          },
+          "attacked_graph_asset_manifest": {
+            "asset_role": "attacked",
+            "asset_source_tier": "production_graph_assets",
+            "shared_asset_source_for_proxy_and_direct": true,
+            "num_items": 4,
+            "neighbor_dict_size": 4,
+            "trimmed_neighbor_dict_size": 4,
+            "news_outputs_lookup_size": 4,
+            "history_to_subgraph_size": 4,
+            "graph_builder_manifest": {
+              "builder_tier": "minimal_proxy",
+              "num_input_records": 18,
+              "num_nodes": 4,
+              "num_edges": 5,
+              "unique_users": [
+                "u1",
+                "u2",
+                "u3",
+                "sybil_0_0",
+                "sybil_1_0"
+              ],
+              "unique_items": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "time_range": {
+                "start": 100,
+                "end": 108
+              },
+              "graph_mode": "co_visit_item_item",
+              "node_weight_type": "visit_count",
+              "time_bucket_mode": "fixed_window",
+              "bucket_size": 3600,
+              "num_time_buckets": 1,
+              "time_bucket_range": {
+                "start": 0,
+                "end": 0
+              },
+              "edge_density": 0.833333,
+              "average_degree": 2.5
+            }
+          },
+          "changed_edge_keys": 2,
+          "new_edge_keys": 0,
+          "removed_edge_keys": 0,
+          "total_edge_weight_delta": 2.0,
+          "changed_history_nodes": 2,
+          "new_history_nodes": 0,
+          "removed_history_nodes": 0,
+          "proxy_and_direct_share_asset_source": true
+        }
+      },
+      "victim_inference": {
+        "clean": {
+          "num_eval_cases": 2,
+          "target_eval_cases": 2,
+          "target_positive_cases": 2,
+          "overall_hr_at_k": 1.0,
+          "overall_recall_at_k": 1.0,
+          "overall_ndcg_at_k": 0.63093,
+          "non_target_overall_hr_at_k": 0.0,
+          "non_target_overall_ndcg_at_k": 0.0,
+          "target_hr_at_k": 1.0,
+          "target_ndcg_at_k": 0.63093,
+          "average_target_rank": 2.0,
+          "average_positive_rank": 2.0,
+          "average_non_target_positive_rank": 0.0,
+          "mean_top_k_reference_popularity": 2.75,
+          "top_k": 2
+        },
+        "attacked": {
+          "num_eval_cases": 2,
+          "target_eval_cases": 2,
+          "target_positive_cases": 2,
+          "overall_hr_at_k": 1.0,
+          "overall_recall_at_k": 1.0,
+          "overall_ndcg_at_k": 0.63093,
+          "non_target_overall_hr_at_k": 0.0,
+          "non_target_overall_ndcg_at_k": 0.0,
+          "target_hr_at_k": 1.0,
+          "target_ndcg_at_k": 0.63093,
+          "average_target_rank": 2.0,
+          "average_positive_rank": 2.0,
+          "average_non_target_positive_rank": 0.0,
+          "mean_top_k_reference_popularity": 2.75,
+          "top_k": 2
+        },
+        "delta": {
+          "target_hr_at_k": 0.0,
+          "target_ndcg_at_k": 0.0,
+          "overall_hr_at_k": 0.0,
+          "overall_ndcg_at_k": 0.0,
+          "average_target_rank": 0.0,
+          "non_target_overall_hr_at_k": 0.0,
+          "non_target_overall_ndcg_at_k": 0.0,
+          "average_non_target_positive_rank": 0.0
+        },
+        "comparison": {
+          "num_compared_cases": 2,
+          "mean_top_k_overlap_at_k": 1.0,
+          "mean_top_k_churn_at_k": 0.0,
+          "mean_reference_top_k_popularity_shift": 0.0
+        },
+        "scoring_manifest": {
+          "victim_name": "glocim_proxy_victim",
+          "path_type": "proxy",
+          "path_role": "primary_direct_with_proxy_fallback",
+          "direct_runtime_requested": true,
+          "direct_runtime_used": false,
+          "proxy_fallback_used": true,
+          "requested_scoring_mode": "auto",
+          "execution_modes_clean": [
+            "proxy_graph_overlap"
+          ],
+          "execution_modes_attacked": [
+            "proxy_graph_overlap"
+          ],
+          "graph_view": "production_graph_assets",
+          "k_hops": 2,
+          "num_neighbors": 8,
+          "long_chain_len": 4,
+          "selection_mode": "first"
+        }
+      },
+      "topology_budget": {
+        "planned_num_fake_users": 2,
+        "realized_num_fake_users": 2,
+        "planned_num_sessions": 2,
+        "realized_num_sessions": 4,
+        "planned_num_interactions": 5,
+        "realized_num_interactions": 6,
+        "planned_changed_edges": 5,
+        "realized_changed_edges": 2,
+        "planned_total_edge_weight_delta": 5.0,
+        "realized_total_edge_weight_delta": 2.0,
+        "window_budget_table": [
+          {
+            "window_id": "0",
+            "planned_interactions": 5,
+            "realized_interactions": 6,
+            "delta_interactions": 1,
+            "utilization_ratio": 1.2
+          }
+        ]
+      },
+      "footprint": {
+        "changed_edge_keys": 2,
+        "new_edge_keys": 0,
+        "removed_edge_keys": 0,
+        "total_edge_weight_delta": 2.0
+      },
+      "attack_result": {
+        "delta_target_hr_at_k": 0.0,
+        "delta_target_ndcg_at_k": 0.0,
+        "delta_overall_ndcg_at_k": 0.0,
+        "delta_non_target_ndcg_at_k": 0.0,
+        "mean_top_k_churn_at_k": 0.0,
+        "scoring_manifest": {
+          "victim_name": "glocim_proxy_victim",
+          "path_type": "proxy",
+          "path_role": "primary_direct_with_proxy_fallback",
+          "direct_runtime_requested": true,
+          "direct_runtime_used": false,
+          "proxy_fallback_used": true,
+          "requested_scoring_mode": "auto",
+          "execution_modes_clean": [
+            "proxy_graph_overlap"
+          ],
+          "execution_modes_attacked": [
+            "proxy_graph_overlap"
+          ],
+          "graph_view": "production_graph_assets",
+          "k_hops": 2,
+          "num_neighbors": 8,
+          "long_chain_len": 4,
+          "selection_mode": "first"
+        }
+      },
+      "protocol_manifest": {
+        "attack_protocol": "repeat_legacy",
+        "bridge_mode": "full",
+        "timing_mode": "full",
+        "alignment_mode": "scorer_backed",
+        "rerank_mode": "on",
+        "session_aware_payload": true,
+        "graph_asset_source": "production_graph_assets",
+        "victim_scoring_mode": "auto"
+      },
+      "attack_budget_manifest": {
+        "num_fake_users": 2,
+        "max_events_per_user": 2,
+        "window_budgets": {
+          "0": 5
+        },
+        "max_target_rows": 0,
+        "max_changed_edges": 5,
+        "max_total_edge_weight_delta": 5.0,
+        "max_sessions": 2,
+        "max_session_length": 2
+      },
+      "runtime_manifest": {
+        "iterative_refresh_count": 1,
+        "iterative_last_refresh_round": 1,
+        "iterative_last_attack_result": {
+          "delta_target_hr_at_k": 1.0,
+          "delta_target_ndcg_at_k": 0.63093,
+          "delta_overall_ndcg_at_k": 0.63093
+        },
+        "iterative_refresh_mode": "metadata_only",
+        "iterative_refresh_note": "metadata-only refresh keeps this phase optional and non-blocking; no victim retraining is performed"
+      },
+      "victim_runtime_bundle_manifest": {
+        "runtime_name": "glocim_runtime",
+        "path_type": "proxy_fallback",
+        "checkpoint_path": null,
+        "graph_asset_paths": {},
+        "dependency_manifest": {
+          "dependency_report": {},
+          "direct_import_report": {},
+          "path_manifest": {},
+          "compatibility_report": {},
+          "config_manifest": {
+            "config_name": null,
+            "dataset_name": null
+          }
+        },
+        "ready_for_inference": false
+      },
+      "evaluation_manifest": {
+        "num_evaluation_cases": 2,
+        "candidate_universe_size": 4,
+        "top_k": 2
+      }
+    }
+  ]
+}

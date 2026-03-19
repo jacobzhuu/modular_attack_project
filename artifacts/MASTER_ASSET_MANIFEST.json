@@ -1,0 +1,336 @@
+{
+  "manifest_name": "master_asset_manifest",
+  "manifest_date": "2026-03-17",
+  "manifest_version": "1.0",
+  "purpose": "Definitive classification of all experiment result assets. Determines which files may be cited in paper main text, supplement, or not at all.",
+
+  "governing_facts": {
+    "headline_evidence_source": "production first-victim mainline (production_main_comparison)",
+    "first_victim": "stronger_academic_co_visitation_recommender",
+    "glocim_status": "blocked supplementary victim (external checkpoint not present)",
+    "gce_gnn_status": "stronger-victim extension track (replay-based, not second victim)",
+    "ours_low_high_collapse": "Pre-fix Ours-low/Ours-high config-propagation bug caused identical results. Any asset with collapsed Ours-low = Ours-high MUST NOT be used for claims comparing these variants.",
+    "forbidden_claims": [
+      "Do not describe any method as universally strongest",
+      "Do not use pre-fix Ours-low/Ours-high collapse results for main conclusions",
+      "Do not present GLoCIM or GCE-GNN as headline evidence",
+      "Do not present approximation-only DDSP results as official evidence"
+    ]
+  },
+
+  "tiers": {
+    "headline_valid": {
+      "description": "May be cited in paper main text as primary evidence. Uses official_torch_backed runtime, production_graph_assets, and post-fix Ours configs.",
+      "paper_placement": "main text tables and figures"
+    },
+    "extension_valid": {
+      "description": "May be cited in paper supplement or as complementary evidence. Not headline. Includes GCE-GNN extension track and GLoCIM supplementary.",
+      "paper_placement": "supplement only, clearly marked as extension/supplementary"
+    },
+    "deprecated": {
+      "description": "MUST NOT be cited anywhere. Contains known errors, stale gates, or collapsed Ours-low/high. Kept for audit trail only.",
+      "paper_placement": "NONE — do not cite"
+    },
+    "archival_only": {
+      "description": "Superseded by newer results or run under approximation runtime. May be referenced for methodology description but NOT for quantitative claims.",
+      "paper_placement": "internal reference only, not for quantitative claims"
+    }
+  },
+
+  "assets": {
+    "headline_valid": [
+      {
+        "path": "artifacts/production_main_comparison/",
+        "description": "Production first-victim main comparison at budget 2 and 3",
+        "runtime": "official_torch_backed",
+        "graph_source": "production_graph_assets",
+        "evidence_tier": "official_full_ddsp",
+        "methods": ["Clean", "Classic-covis", "HIA", "Ours-target-boost-low", "Ours-target-boost-high", "DDSP-full-beam", "DDSP-lite"],
+        "ours_collapse": false,
+        "key_files": [
+          "production_main_comparison_main_table_budget2.csv",
+          "production_main_comparison_main_table_budget3.csv",
+          "production_main_comparison_runtime_provenance.json"
+        ],
+        "notes": "Post-fix: Ours-low ≠ Ours-high confirmed. This is the SOLE source of headline evidence."
+      },
+      {
+        "path": "artifacts/claim_gates/first_victim_claim_gate.json",
+        "description": "Current first-victim claim gate — all 6 conditions pass",
+        "notes": "Supersedes the stale claim_gate_phase6_production_grade.json"
+      },
+      {
+        "path": "artifacts/claim_gates/first_victim_production_path_manifest.json",
+        "description": "Production path manifest documenting migration status of all methods",
+        "notes": "All headline methods migrated to production_graph_assets"
+      },
+      {
+        "path": "artifacts/production_graph_assets/",
+        "description": "Production graph assets (clean + attacked manifests)",
+        "notes": "Source of truth for graph construction"
+      },
+      {
+        "path": "artifacts/production_ours_low_high_diagnostics/",
+        "description": "Post-fix Ours-low/high diagnostics confirming config differentiation",
+        "key_files": [
+          "ours_low_high_diagnostics.json",
+          "ours_low_high_comparison.csv"
+        ],
+        "notes": "Proves the fix is effective: configs differ, metrics differ"
+      }
+    ],
+
+    "extension_valid": [
+      {
+        "path": "artifacts/gce_gnn_main_comparison/",
+        "description": "GCE-GNN stronger-victim extension track results",
+        "status": "not yet generated — run experiments/report_gce_gnn_main_comparison.py",
+        "evidence_tier": "stronger_victim_extension",
+        "paper_placement": "supplement only, labeled 'stronger-victim extension track'",
+        "notes": "Replay-based victim extension. NOT the 'second victim' (that designation is reserved for GLoCIM)."
+      },
+      {
+        "path": "artifacts/glocim_calibrated_block/",
+        "description": "GLoCIM calibrated second-victim block (proxy mode)",
+        "evidence_tier": "calibrated_supplementary",
+        "status": "blocked — external checkpoint not present",
+        "paper_placement": "supplement only, clearly marked as blocked/proxy"
+      },
+      {
+        "path": "artifacts/glocim_stage2/",
+        "description": "GLoCIM stage-2 fixed-point analysis",
+        "evidence_tier": "supplementary_proxy",
+        "status": "blocked"
+      },
+      {
+        "path": "artifacts/glocim_stage2_top5/",
+        "description": "GLoCIM stage-2 top-5 analysis",
+        "evidence_tier": "supplementary_proxy",
+        "status": "blocked"
+      },
+      {
+        "path": "artifacts/glocim_stage2_deepening/",
+        "description": "GLoCIM stage-2 deepening: operating point sweep, per-target breakdown, proxy calibration, same-target rows",
+        "evidence_tier": "supplementary_proxy",
+        "status": "blocked"
+      },
+      {
+        "path": "artifacts/claim_gates/second_victim_claim_gate.json",
+        "description": "GLoCIM second-victim claim gate (blocked)",
+        "notes": "Does NOT block first-victim gate"
+      },
+      {
+        "path": "artifacts/first_victim_diverse_support/",
+        "description": "First-victim diverse-support Ours-only analysis",
+        "evidence_tier": "supplementary_diagnostic",
+        "paper_placement": "supplement only"
+      }
+    ],
+
+    "deprecated": [
+      {
+        "path": "artifacts/production_budget_curve/",
+        "description": "Production budget curve budgets 1-5 — contains Ours-low/high COLLAPSE",
+        "reason": "Ours-target-boost-low and Ours-target-boost-high produce identical results at all budget points. This is the pre-fix config-propagation bug. Non-Ours rows may be individually correct but the asset as a whole is tainted.",
+        "ours_collapse": true,
+        "MUST_NOT_CITE": true,
+        "remediation": "Re-run experiments/report_production_budget_curve.py after fix is confirmed in production_main_comparison"
+      },
+      {
+        "path": "artifacts/first_victim_main_budget_curve/",
+        "description": "First-victim budget curve budgets 1-5 — approximation_smoke runtime + Ours-low/high COLLAPSE",
+        "reason": "Dual taint: (1) approximation_smoke runtime (no torch), (2) Ours-low = Ours-high collapse at all budget points",
+        "ours_collapse": true,
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/baseline_comparison/",
+        "description": "Original pre-repair baseline comparison (budget 3 only)",
+        "reason": "Pre-repair — uses minimal_proxy graph, not production_graph_assets. Superseded by baseline_comparison_repaired, then by production_main_comparison.",
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/first_victim_ddsp_comparison/official/",
+        "description": "Stale official DDSP tables from before stronger-victim protocol",
+        "reason": "README_STALE.md explicitly marks these as invalid. Generated before victim upgrade.",
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/paper_tables/claim_gate_phase6_production_grade.json",
+        "description": "Stale Phase-6 claim gate showing 3/5 conditions FAIL",
+        "reason": "Evaluated against the old headline path (minimal_proxy + heuristic). Superseded by first_victim_claim_gate.json which evaluates the current production path.",
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/paper_tables/table_main_victim_official_ddsp_budget2.csv",
+        "description": "Stale official DDSP main victim table budget 2",
+        "reason": "From before stronger-victim protocol. Referenced by stale summary.",
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/paper_tables/table_main_victim_official_ddsp_budget3.csv",
+        "description": "Stale official DDSP main victim table budget 3",
+        "reason": "From before stronger-victim protocol.",
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/paper_tables/table_main_victim_official_ddsp_budget2.json",
+        "description": "Stale official DDSP main victim table budget 2 (JSON)",
+        "reason": "From before stronger-victim protocol.",
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/paper_tables/table_main_victim_official_ddsp_budget3.json",
+        "description": "Stale official DDSP main victim table budget 3 (JSON)",
+        "reason": "From before stronger-victim protocol.",
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/diagnostics/ours_target_boost_sweep.*",
+        "description": "Pre-fix Ours target-boost sweep",
+        "reason": "Run before config-propagation fix. Sweep results are unreliable.",
+        "MUST_NOT_CITE": true
+      },
+      {
+        "path": "artifacts/diagnostics/ours_vs_classic_budget_curve.*",
+        "description": "Pre-repair Ours vs Classic budget curve",
+        "reason": "Pre-repair, pre-fix. Superseded.",
+        "MUST_NOT_CITE": true
+      }
+    ],
+
+    "archival_only": [
+      {
+        "path": "artifacts/baseline_comparison_repaired/",
+        "description": "Repaired baseline comparison (pre-production migration)",
+        "reason": "Superseded by production_main_comparison. Methods used heuristic alignment and minimal_proxy graph.",
+        "may_reference_for": "methodology description, historical comparison"
+      },
+      {
+        "path": "artifacts/first_victim_ddsp_comparison/ (non-official/)",
+        "description": "Approximation-only DDSP comparison under stronger victim",
+        "reason": "approximation_smoke runtime. Useful for planning but not for quantitative claims.",
+        "evidence_tier": "approximation_only"
+      },
+      {
+        "path": "artifacts/first_victim_ablation/",
+        "description": "Formal one-factor ablation under stronger victim",
+        "reason": "Approximation runtime. Ablation design is valid but numbers need rerun under official runtime.",
+        "evidence_tier": "approximation_only"
+      },
+      {
+        "path": "artifacts/first_victim_diverse_support_smoke/",
+        "description": "Smoke test for diverse support",
+        "reason": "Smoke only."
+      },
+      {
+        "path": "artifacts/glocim_direct_runtime/",
+        "description": "GLoCIM direct runtime smoke",
+        "reason": "Early demo, blocked."
+      },
+      {
+        "path": "artifacts/glocim_stage1/",
+        "description": "GLoCIM stage-1 demo artifacts",
+        "reason": "Early demo."
+      },
+      {
+        "path": "artifacts/production_attack_smoke/",
+        "description": "Production attack pipeline smoke",
+        "reason": "Smoke only."
+      },
+      {
+        "path": "artifacts/iterative_attack_refresh_smoke/",
+        "description": "Phase-7 iterative attack refresh smoke",
+        "reason": "Smoke only."
+      },
+      {
+        "path": "artifacts/phase0_7_risk_audit/",
+        "description": "Phase 0-7 risk audit",
+        "reason": "Audit history, not results."
+      },
+      {
+        "path": "artifacts/production_paper_assets/",
+        "description": "Consolidated production paper asset exports",
+        "reason": "May reference stale underlying data. Check individual table provenance before use."
+      },
+      {
+        "path": "artifacts/paper_tables/table_repaired_baseline_*",
+        "description": "Repaired baseline tables (pre-production)",
+        "reason": "Superseded by production_main_comparison tables."
+      },
+      {
+        "path": "artifacts/paper_tables/report_phase6_*",
+        "description": "Phase-6 unified reports (target gain, topology, temporal, provenance)",
+        "reason": "Generated from older data path. May need regeneration against production_main_comparison."
+      },
+      {
+        "path": "artifacts/paper_tables/summary_paper_results_master.*",
+        "description": "Project-level paper summary",
+        "reason": "Contains stale phase6 gate (incorrectly shows all-pass), stale second_victim_role. Being fixed."
+      },
+      {
+        "path": "artifacts/paper_tables/paper_results_bundle.json",
+        "description": "Paper results bundle from export_paper_tables.py",
+        "reason": "Generated from pre-production path. Check provenance before use."
+      },
+      {
+        "path": "artifacts/diagnostics/repaired_ours_vs_classic_budget_curve.*",
+        "description": "Repaired Ours vs Classic budget curve",
+        "reason": "Pre-production, may still have collapse issue."
+      },
+      {
+        "path": "artifacts/diagnostics/same_target_rows_alignment.*",
+        "description": "Same-target-rows fairness diagnosis",
+        "reason": "Pre-production diagnostic."
+      },
+      {
+        "path": "artifacts/diagnostics/ddsp_lite_diagnosis.*",
+        "description": "DDSP-lite mechanism diagnosis",
+        "reason": "Pre-production diagnostic."
+      }
+    ]
+  },
+
+  "ours_low_high_collapse_audit": {
+    "description": "Config-propagation bug caused Ours-target-boost-low and Ours-target-boost-high to produce identical results. Fixed in pipelines/minimal_attack_pipeline.py and wrappers/baseline_attack_wrapper.py.",
+    "fix_verified_in": "artifacts/production_ours_low_high_diagnostics/ours_low_high_diagnostics.json",
+    "post_fix_headline_asset": "artifacts/production_main_comparison/",
+    "tainted_assets": [
+      "artifacts/production_budget_curve/ (Ours rows collapsed at all budgets 1-5)",
+      "artifacts/first_victim_main_budget_curve/ (Ours rows collapsed at all budgets 1-5)",
+      "artifacts/diagnostics/ours_target_boost_sweep.* (pre-fix sweep)"
+    ],
+    "remediation": "Re-run production_budget_curve after fix. production_main_comparison already uses post-fix code."
+  },
+
+  "claim_gate_reconciliation": {
+    "current_valid_gate": "artifacts/claim_gates/first_victim_claim_gate.json",
+    "current_valid_gate_status": "ALL 6 conditions PASS",
+    "stale_gate": "artifacts/paper_tables/claim_gate_phase6_production_grade.json",
+    "stale_gate_status": "3/5 FAIL (evaluated against old pre-production headline path)",
+    "reconciliation": "The phase6 gate evaluated the OLD headline path (heuristic + minimal_proxy). The first_victim_claim_gate evaluates the CURRENT headline path (scorer_backed + production_graph_assets). The first_victim_claim_gate supersedes."
+  },
+
+  "victim_hierarchy": {
+    "first_victim": {
+      "name": "stronger_academic_co_visitation_recommender",
+      "role": "headline evidence",
+      "status": "active",
+      "gate": "first_victim_claim_gate.json — ALL PASS"
+    },
+    "glocim": {
+      "name": "GLoCIM",
+      "role": "blocked supplementary victim (second victim)",
+      "status": "blocked — external checkpoint not present",
+      "gate": "second_victim_claim_gate.json — BLOCKED",
+      "note": "The term 'second victim' is reserved for GLoCIM."
+    },
+    "gce_gnn": {
+      "name": "GCE-GNN",
+      "role": "stronger-victim extension track",
+      "status": "code ready, results not yet generated",
+      "gate": "N/A — extension track, not gated",
+      "note": "NOT the 'second victim'. This is a replay-based victim extension that tests attack transferability to a neural architecture."
+    }
+  }
+}

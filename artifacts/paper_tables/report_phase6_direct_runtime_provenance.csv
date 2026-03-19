@@ -1,0 +1,2 @@
+runtime_mode,official_runtime_ready,official_label_allowed,python_version,torch_available,torch_version,cuda_available,device,source_type,source_path,fail_reasons
+approximation_smoke,False,False,3.10.16,False,,False,cpu,runtime_provenance_file,/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_main_budget_curve/first_victim_main_budget_curve_runtime_provenance.json,Torch is unavailable in the current interpreter (ModuleNotFoundError: No module named 'torch').

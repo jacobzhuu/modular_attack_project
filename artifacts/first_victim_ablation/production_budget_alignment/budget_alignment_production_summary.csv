@@ -1,0 +1,2 @@
+planned_num_fake_users,realized_num_fake_users,planned_num_sessions,realized_num_sessions,planned_num_interactions,realized_num_interactions,planned_changed_edges,realized_changed_edges,planned_total_edge_weight_delta,realized_total_edge_weight_delta,window_budget_table
+2,2,3,3,6,5,5,4,6.0,3.5,"[{'window_id': '0', 'planned_interactions': 4, 'realized_interactions': 0, 'delta_interactions': -4, 'utilization_ratio': 0.0}, {'window_id': '1', 'planned_interactions': 2, 'realized_interactions': 5, 'delta_interactions': 3, 'utilization_ratio': 2.5}]"

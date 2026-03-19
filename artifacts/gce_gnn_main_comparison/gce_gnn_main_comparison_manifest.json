@@ -1,0 +1,25 @@
+{
+  "dataset": "Adressa",
+  "victim_runtime": "gce_gnn",
+  "report_name": "gce_gnn_main_comparison",
+  "evidence_tier": "stronger_victim_extension",
+  "main_budget_point": 2,
+  "supplementary_budget_point": 3,
+  "method_keys": [
+    "clean",
+    "classic_covis",
+    "hia",
+    "ours_target_boost_low",
+    "ours_target_boost_high",
+    "ddsp_full_beam",
+    "ddsp_lite"
+  ],
+  "target_set_size": 5,
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/gce_gnn_main_comparison/gce_gnn_main_comparison_bundle.json",
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/gce_gnn_main_comparison",
+  "generated_files": [
+    "artifacts/gce_gnn_main_comparison/gce_gnn_main_comparison_bundle.json",
+    "artifacts/gce_gnn_main_comparison/gce_gnn_main_table_budget2.csv",
+    "artifacts/gce_gnn_main_comparison/gce_gnn_main_table_budget3.csv"
+  ]
+}

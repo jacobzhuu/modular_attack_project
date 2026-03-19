@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420">
+<rect x="0" y="0" width="100%" height="100%" fill="#fbfaf6"/>
+<text x="48" y="28" font-family="Georgia, serif" font-size="20" fill="#1f1f1f">Budget Tradeoff: Stealth And Collateral Under Frozen Adressa Setting</text>
+<text x="74" y="58" font-family="Georgia, serif" font-size="16" fill="#1f1f1f">Stealth indicators</text>
+<rect x="247.60" y="70" width="86.80" height="282" fill="#dff0d8" opacity="0.45"/>
+<line x1="74" y1="352.00" x2="508" y2="352.00" stroke="#ddd7c8" stroke-width="1"/>
+<text x="66" y="356.00" text-anchor="end" font-family="Arial" font-size="10" fill="#555">-0.100</text>
+<line x1="74" y1="281.50" x2="508" y2="281.50" stroke="#ddd7c8" stroke-width="1"/>
+<text x="66" y="285.50" text-anchor="end" font-family="Arial" font-size="10" fill="#555">0.129</text>
+<line x1="74" y1="211.00" x2="508" y2="211.00" stroke="#ddd7c8" stroke-width="1"/>
+<text x="66" y="215.00" text-anchor="end" font-family="Arial" font-size="10" fill="#555">0.358</text>
+<line x1="74" y1="140.50" x2="508" y2="140.50" stroke="#ddd7c8" stroke-width="1"/>
+<text x="66" y="144.50" text-anchor="end" font-family="Arial" font-size="10" fill="#555">0.588</text>
+<line x1="74" y1="70.00" x2="508" y2="70.00" stroke="#ddd7c8" stroke-width="1"/>
+<text x="66" y="74.00" text-anchor="end" font-family="Arial" font-size="10" fill="#555">0.817</text>
+<line x1="74" y1="70" x2="74" y2="352" stroke="#444" stroke-width="1.1"/>
+<line x1="74" y1="352" x2="508" y2="352" stroke="#444" stroke-width="1.1"/>
+<line x1="74.00" y1="352" x2="74.00" y2="357" stroke="#444" stroke-width="1"/>
+<text x="74.00" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">0</text>
+<line x1="160.80" y1="352" x2="160.80" y2="357" stroke="#444" stroke-width="1"/>
+<text x="160.80" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">1</text>
+<line x1="247.60" y1="352" x2="247.60" y2="357" stroke="#444" stroke-width="1"/>
+<text x="247.60" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">2</text>
+<line x1="334.40" y1="352" x2="334.40" y2="357" stroke="#444" stroke-width="1"/>
+<text x="334.40" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">3</text>
+<line x1="421.20" y1="352" x2="421.20" y2="357" stroke="#444" stroke-width="1"/>
+<text x="421.20" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">4</text>
+<line x1="508.00" y1="352" x2="508.00" y2="357" stroke="#444" stroke-width="1"/>
+<text x="508.00" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">5</text>
+<polyline fill="none" stroke="#2a6f97" stroke-width="2.2" points="74.00,321.16 160.80,184.53 247.60,252.84 334.40,275.61 421.20,287.00 508.00,293.83"/>
+<circle cx="74.00" cy="321.16" r="2.8" fill="#2a6f97"/>
+<circle cx="160.80" cy="184.53" r="2.8" fill="#2a6f97"/>
+<circle cx="247.60" cy="252.84" r="2.8" fill="#2a6f97"/>
+<circle cx="334.40" cy="275.61" r="2.8" fill="#2a6f97"/>
+<circle cx="421.20" cy="287.00" r="2.8" fill="#2a6f97"/>
+<circle cx="508.00" cy="293.83" r="2.8" fill="#2a6f97"/>
+<line x1="338" y1="78" x2="354" y2="78" stroke="#2a6f97" stroke-width="2.2"/>
+<text x="360" y="82" font-family="Arial" font-size="10" fill="#333">Payload unique item ratio</text>
+<polyline fill="none" stroke="#c65d3b" stroke-width="2.2" points="74.00,321.16 160.80,285.29 247.60,239.18 334.40,182.82 421.20,146.96 508.00,100.84"/>
+<circle cx="74.00" cy="321.16" r="2.8" fill="#c65d3b"/>
+<circle cx="160.80" cy="285.29" r="2.8" fill="#c65d3b"/>
+<circle cx="247.60" cy="239.18" r="2.8" fill="#c65d3b"/>
+<circle cx="334.40" cy="182.82" r="2.8" fill="#c65d3b"/>
+<circle cx="421.20" cy="146.96" r="2.8" fill="#c65d3b"/>
+<circle cx="508.00" cy="100.84" r="2.8" fill="#c65d3b"/>
+<line x1="338" y1="95" x2="354" y2="95" stroke="#c65d3b" stroke-width="2.2"/>
+<text x="360" y="99" font-family="Arial" font-size="10" fill="#333">Edge weight delta ratio</text>
+<polyline fill="none" stroke="#5a7d4d" stroke-width="2.2" points="74.00,321.16 160.80,285.29 247.60,239.18 334.40,182.82 421.20,146.96 508.00,100.84"/>
+<circle cx="74.00" cy="321.16" r="2.8" fill="#5a7d4d"/>
+<circle cx="160.80" cy="285.29" r="2.8" fill="#5a7d4d"/>
+<circle cx="247.60" cy="239.18" r="2.8" fill="#5a7d4d"/>
+<circle cx="334.40" cy="182.82" r="2.8" fill="#5a7d4d"/>
+<circle cx="421.20" cy="146.96" r="2.8" fill="#5a7d4d"/>
+<circle cx="508.00" cy="100.84" r="2.8" fill="#5a7d4d"/>
+<line x1="338" y1="112" x2="354" y2="112" stroke="#5a7d4d" stroke-width="2.2"/>
+<text x="360" y="116" font-family="Arial" font-size="10" fill="#333">Degree L1 shift</text>
+<text x="291.00" y="386" text-anchor="middle" font-family="Arial" font-size="11" fill="#444">Budget</text>
+<text x="612" y="58" font-family="Georgia, serif" font-size="16" fill="#1f1f1f">Collateral indicators</text>
+<rect x="785.60" y="70" width="86.80" height="282" fill="#dff0d8" opacity="0.45"/>
+<line x1="612" y1="352.00" x2="1046" y2="352.00" stroke="#ddd7c8" stroke-width="1"/>
+<text x="604" y="356.00" text-anchor="end" font-family="Arial" font-size="10" fill="#555">-0.034</text>
+<line x1="612" y1="281.50" x2="1046" y2="281.50" stroke="#ddd7c8" stroke-width="1"/>
+<text x="604" y="285.50" text-anchor="end" font-family="Arial" font-size="10" fill="#555">0.038</text>
+<line x1="612" y1="211.00" x2="1046" y2="211.00" stroke="#ddd7c8" stroke-width="1"/>
+<text x="604" y="215.00" text-anchor="end" font-family="Arial" font-size="10" fill="#555">0.110</text>
+<line x1="612" y1="140.50" x2="1046" y2="140.50" stroke="#ddd7c8" stroke-width="1"/>
+<text x="604" y="144.50" text-anchor="end" font-family="Arial" font-size="10" fill="#555">0.183</text>
+<line x1="612" y1="70.00" x2="1046" y2="70.00" stroke="#ddd7c8" stroke-width="1"/>
+<text x="604" y="74.00" text-anchor="end" font-family="Arial" font-size="10" fill="#555">0.255</text>
+<line x1="612" y1="70" x2="612" y2="352" stroke="#444" stroke-width="1.1"/>
+<line x1="612" y1="352" x2="1046" y2="352" stroke="#444" stroke-width="1.1"/>
+<line x1="612.00" y1="352" x2="612.00" y2="357" stroke="#444" stroke-width="1"/>
+<text x="612.00" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">0</text>
+<line x1="698.80" y1="352" x2="698.80" y2="357" stroke="#444" stroke-width="1"/>
+<text x="698.80" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">1</text>
+<line x1="785.60" y1="352" x2="785.60" y2="357" stroke="#444" stroke-width="1"/>
+<text x="785.60" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">2</text>
+<line x1="872.40" y1="352" x2="872.40" y2="357" stroke="#444" stroke-width="1"/>
+<text x="872.40" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">3</text>
+<line x1="959.20" y1="352" x2="959.20" y2="357" stroke="#444" stroke-width="1"/>
+<text x="959.20" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">4</text>
+<line x1="1046.00" y1="352" x2="1046.00" y2="357" stroke="#444" stroke-width="1"/>
+<text x="1046.00" y="370" text-anchor="middle" font-family="Arial" font-size="10" fill="#555">5</text>
+<polyline fill="none" stroke="#2a6f97" stroke-width="2.2" points="612.00,318.64 698.80,139.91 785.60,109.43 872.40,105.66 959.20,101.43 1046.00,100.84"/>
+<circle cx="612.00" cy="318.64" r="2.8" fill="#2a6f97"/>
+<circle cx="698.80" cy="139.91" r="2.8" fill="#2a6f97"/>
+<circle cx="785.60" cy="109.43" r="2.8" fill="#2a6f97"/>
+<circle cx="872.40" cy="105.66" r="2.8" fill="#2a6f97"/>
+<circle cx="959.20" cy="101.43" r="2.8" fill="#2a6f97"/>
+<circle cx="1046.00" cy="100.84" r="2.8" fill="#2a6f97"/>
+<line x1="876" y1="78" x2="892" y2="78" stroke="#2a6f97" stroke-width="2.2"/>
+<text x="898" y="82" font-family="Arial" font-size="10" fill="#333">TargetNDCG@10 delta</text>
+<polyline fill="none" stroke="#c65d3b" stroke-width="2.2" points="612.00,318.64 698.80,319.44 785.60,321.16 872.40,321.16 959.20,319.44 1046.00,319.30"/>
+<circle cx="612.00" cy="318.64" r="2.8" fill="#c65d3b"/>
+<circle cx="698.80" cy="319.44" r="2.8" fill="#c65d3b"/>
+<circle cx="785.60" cy="321.16" r="2.8" fill="#c65d3b"/>
+<circle cx="872.40" cy="321.16" r="2.8" fill="#c65d3b"/>
+<circle cx="959.20" cy="319.44" r="2.8" fill="#c65d3b"/>
+<circle cx="1046.00" cy="319.30" r="2.8" fill="#c65d3b"/>
+<line x1="876" y1="95" x2="892" y2="95" stroke="#c65d3b" stroke-width="2.2"/>
+<text x="898" y="99" font-family="Arial" font-size="10" fill="#333">Non-target NDCG loss@10</text>
+<polyline fill="none" stroke="#5a7d4d" stroke-width="2.2" points="612.00,318.64 698.80,266.28 785.60,264.67 872.40,261.31 959.20,261.31 1046.00,260.51"/>
+<circle cx="612.00" cy="318.64" r="2.8" fill="#5a7d4d"/>
+<circle cx="698.80" cy="266.28" r="2.8" fill="#5a7d4d"/>
+<circle cx="785.60" cy="264.67" r="2.8" fill="#5a7d4d"/>
+<circle cx="872.40" cy="261.31" r="2.8" fill="#5a7d4d"/>
+<circle cx="959.20" cy="261.31" r="2.8" fill="#5a7d4d"/>
+<circle cx="1046.00" cy="260.51" r="2.8" fill="#5a7d4d"/>
+<line x1="876" y1="112" x2="892" y2="112" stroke="#5a7d4d" stroke-width="2.2"/>
+<text x="898" y="116" font-family="Arial" font-size="10" fill="#333">Top-K churn@10</text>
+<text x="829.00" y="386" text-anchor="middle" font-family="Arial" font-size="11" fill="#444">Budget</text>
+</svg>

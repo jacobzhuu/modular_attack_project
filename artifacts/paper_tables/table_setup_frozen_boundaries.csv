@@ -1,0 +1,17 @@
+field,value,notes
+dataset,Adressa,single mainline dataset for the current paper draft
+victim,stronger academic co-visitation recommender,"A stronger academic co-visitation recommender that first constructs formal item-to-item top-N candidate lists from the user's history, then aggregates them into a shortlist and performs recency-weighted similarity reranking."
+graph_mode,co_visit_item_item,frozen graph builder mode
+time_bucket_mode,fixed_window,frozen time bucketing
+bucket_size,1800,Adressa default
+session_gap_seconds,1800,Adressa default
+candidate_universe_size,74,uniquely matched processed ids only
+alignment_match_rate,0.880952,raw -> processed conservative alignment
+unresolved_raw_items,10,explicitly excluded from victim universe
+target_set_size,5,top-N targets under the frozen rule
+budget_axis,sequence_repeats_per_anchor,single audited budget axis
+budget_points,0|1|2|3|4|5,main-paper budget curve
+seed_stability_seeds,0|1|2|3|4,"used only for stability check, not budget sweep"
+target_selection_rule,uniquely matched processed ids with valid positive support and clean TargetHR@10 < 0.5,ranked by clean frequency and positive support
+current_operating_region,1|2|3|4|5,selected the lowest budget points that retain at least 40% of the maximum TargetNDCG gain while keeping OverallNDCG loss and Top-K churn modest
+seed_stability_direction_reversal,False,false means no sign flip under recorded seeds

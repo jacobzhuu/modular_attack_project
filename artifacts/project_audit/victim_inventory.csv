@@ -1,0 +1,5 @@
+victim_name,type,learning,graph_type,session_aware,replay_friendly,code_status,result_status,paper_role,loc,key_files,gce_gnn_delta_target_hr10_b2,gce_gnn_delta_target_hr10_b3,assessment
+stronger_academic_co_visitation_recommender,co_visitation,no,item-item_covisit,no,N/A_headline,production,headline_valid,headline_victim,2254,wrappers/victim_baseline_wrapper.py,N/A,N/A,deterministic_simple_validated_budget_curve_1-5_available
+GCE-GNN,graph_convolutional_network,yes_neural,session_item_graph,yes,yes,production,extension_valid,extension_track,395+external,wrappers/gce_gnn_victim_wrapper.py,see_method_rows,see_method_rows,results_generated_2026-03-18_aggregation_fixed_classic_strongest_transferable
+GLoCIM,graph_learning,yes_neural,click_history_graph,partial,partial_proxy,ready_but_blocked,blocked,blocked_supplementary,2048,adapters/glocim/wrappers/*,N/A,N/A,checkpoint_unavailable_indefinitely
+minimal_proxy_victim,heuristic,no,proxy,no,N/A,deprecated,deprecated,none,0,was_in_old_pipeline,N/A,N/A,superseded_by_first_victim

@@ -1,0 +1,15 @@
+{
+  "report_name": "iterative_attack_refresh_smoke",
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/iterative_attack_refresh_smoke",
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/iterative_attack_refresh_smoke/iterative_attack_refresh_smoke_bundle.json",
+  "pipeline_mode": "iterative_production",
+  "phase7_optional": true,
+  "num_rounds": 2,
+  "victim_refresh_mode": "metadata_only",
+  "generated_files": [
+    "iterative_attack_refresh_smoke_bundle.json",
+    "iterative_attack_refresh_smoke_manifest.json",
+    "iterative_attack_refresh_smoke_refresh_events.csv",
+    "iterative_attack_refresh_smoke_round_summary.csv"
+  ]
+}

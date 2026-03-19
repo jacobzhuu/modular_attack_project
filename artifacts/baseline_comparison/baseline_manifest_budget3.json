@@ -1,0 +1,14 @@
+{
+  "budget_point": 3,
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/baseline_comparison",
+  "generated_files": [
+    "artifacts/baseline_comparison/DEPRECATED.md",
+    "artifacts/baseline_comparison/baseline_comparison_budget3.json",
+    "artifacts/baseline_comparison/baseline_main_table_budget3.csv",
+    "artifacts/baseline_comparison/baseline_manifest_budget3.json",
+    "artifacts/baseline_comparison/baseline_realized_budget_budget3.csv",
+    "artifacts/baseline_comparison/baseline_strongest_target_budget3.csv"
+  ],
+  "best_method_by_target_ndcg": "Popularity-anchor injection",
+  "target_set_size": 5
+}

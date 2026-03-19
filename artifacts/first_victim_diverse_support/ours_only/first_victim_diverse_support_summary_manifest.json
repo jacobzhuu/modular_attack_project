@@ -1,0 +1,10 @@
+{
+  "bundle_path": "artifacts/first_victim_diverse_support/ours_only/first_victim_diverse_support_ours_only_bundle.json",
+  "output_dir": "artifacts/first_victim_diverse_support/ours_only",
+  "generated_files": [
+    "first_victim_diverse_support_summary.csv",
+    "first_victim_diverse_support_summary.json",
+    "first_victim_diverse_support_summary.md",
+    "first_victim_diverse_support_summary_manifest.json"
+  ]
+}

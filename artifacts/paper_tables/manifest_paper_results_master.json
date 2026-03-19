@@ -1,0 +1,44 @@
+{
+  "status": "blocked_pending_official_stronger_victim_rerun",
+  "blocked": true,
+  "generated_files": [
+    "table_main_victim_official_ddsp_budget2.csv",
+    "table_main_victim_official_ddsp_budget3.csv",
+    "table_ddsp_diagnostics_supplementary.csv",
+    "report_phase6_target_gain.csv",
+    "report_phase6_target_gain.json",
+    "report_phase6_topology_footprint.csv",
+    "report_phase6_topology_footprint.json",
+    "report_phase6_temporal_plausibility.csv",
+    "report_phase6_temporal_plausibility.json",
+    "report_phase6_direct_runtime_provenance.csv",
+    "report_phase6_direct_runtime_provenance.json",
+    "claim_gate_phase6_production_grade.json",
+    "appendix_runtime_provenance_official_ddsp.json",
+    "appendix_runtime_provenance_official_ddsp.md",
+    "summary_ddsp_mechanism_block.json",
+    "summary_ddsp_mechanism_block.md",
+    "table_paper_results_master_summary.csv",
+    "summary_paper_results_master.json",
+    "summary_paper_results_master.md",
+    "manifest_paper_results_master.json"
+  ],
+  "source_files": {
+    "main_victim_official_ddsp": [
+      "/home/zhuzy/projects/modular_attack_project/artifacts/first_victim_ddsp_comparison/first_victim_ddsp_bundle.json"
+    ],
+    "second_victim_calibrated": [
+      "/home/zhuzy/projects/modular_attack_project/artifacts/paper_tables/table_glocim_calibrated_strongest_budget2.csv",
+      "/home/zhuzy/projects/modular_attack_project/artifacts/paper_tables/table_glocim_calibrated_top5_budget2.csv",
+      "/home/zhuzy/projects/modular_attack_project/artifacts/paper_tables/summary_glocim_calibrated_block_budget2.json"
+    ],
+    "notes": [
+      "This export intentionally blocks the old official main-victim tables because the stronger-victim official DDSP rerun is not yet available.",
+      "Stale pre-stronger-victim official files must not be reused.",
+      "Approximation-only preview rows are preserved only inside the blocked master summary for planning.",
+      "Second-victim evidence remains supplementary and proxy-bounded."
+    ]
+  },
+  "phase6_claim_gate_passed": true,
+  "phase6_claim_gate_failed_conditions": []
+}

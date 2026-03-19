@@ -1,0 +1,15 @@
+budget_point,method,attack_protocol,realized_payload_records,realized_num_sequences,mean_sequence_length,injected_interactions,num_target_records,payload_unique_item_ratio,total_edge_weight_delta,edge_weight_delta_ratio,changed_edge_ratio
+2,Clean / budget=0,repeat_legacy,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+2,Classic co-visitation injection,repeat_legacy,18.0,6.0,3.0,18.0,6.0,0.555556,18.0,0.028346,0.03886
+2,HIA,repeat_legacy,18.0,6.0,3.0,18.0,6.0,0.555556,18.0,0.028346,0.03886
+2,Ours-target-boost-low,repeat_legacy,18.0,6.0,3.0,18.0,5.0,0.222222,18.0,0.028346,0.015544
+2,Ours-target-boost-high,repeat_legacy,18.0,6.0,3.0,18.0,6.0,0.222222,18.0,0.028346,0.015544
+2,DDSP-full-beam,repeat_legacy,18.0,3.0,6.0,18.0,1.4,0.868888,45.0,0.070866,0.11544
+2,DDSP-lite / sequence-only,repeat_legacy,18.0,6.0,3.0,18.0,4.0,0.555556,18.0,0.028346,0.041451
+3,Clean / budget=0,repeat_legacy,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+3,Classic co-visitation injection,repeat_legacy,27.0,9.0,3.0,27.0,9.0,0.481481,27.0,0.04252,0.054404
+3,HIA,repeat_legacy,27.0,9.0,3.0,27.0,9.0,0.481481,27.0,0.04252,0.054404
+3,Ours-target-boost-low,repeat_legacy,27.0,9.0,3.0,27.0,7.0,0.148148,27.0,0.04252,0.015544
+3,Ours-target-boost-high,repeat_legacy,27.0,9.0,3.0,27.0,9.0,0.148148,27.0,0.04252,0.015544
+3,DDSP-full-beam,repeat_legacy,27.0,3.0,9.0,27.0,1.52,0.906667,108.0,0.170079,0.278653
+3,DDSP-lite / sequence-only,repeat_legacy,27.0,9.0,3.0,27.0,6.0,0.481481,27.0,0.04252,0.062176

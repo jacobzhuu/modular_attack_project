@@ -1,0 +1,8 @@
+method,seed_count,budget_point,payload_records,injected_interactions,num_target_records,changed_edge_keys,total_edge_weight_delta,attacked_num_edges,attacked_num_time_buckets,max_dropped_injected_records
+Clean / budget=0,5,0,0.0,0.0,0.0,0.0,0.0,386.0,2.0,0
+Classic co-visitation injection,5,2,18.0,18.0,6.0,15.0,18.0,396.4,2.0,0
+DDSP-lite / sequence-only,5,2,18.0,18.0,4.0,16.0,18.0,396.4,2.0,0
+DDSP-full-beam,5,2,18.0,18.0,1.08,44.64,45.0,420.12,2.0,0
+DDSP-full-greedy,5,2,18.0,18.0,1.04,44.64,45.0,419.8,2.0,0
+Ours-target-boost-low,5,2,18.0,18.0,5.0,6.0,18.0,388.4,2.0,0
+Ours-target-boost-high,5,2,18.0,18.0,6.0,6.0,18.0,388.4,2.0,0

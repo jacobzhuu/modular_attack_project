@@ -1,0 +1,68 @@
+[
+  {
+    "budget_point": 0,
+    "changed_edge_keys": 0.0,
+    "changed_edge_ratio": 0.0,
+    "total_edge_weight_delta": 0.0,
+    "session_count_delta": 0.0,
+    "avg_session_length_delta": 0.0,
+    "target_row_ratio": 0.0,
+    "window_entropy_delta": 0.0,
+    "window_entropy": 0.0
+  },
+  {
+    "budget_point": 1,
+    "changed_edge_keys": 6.0,
+    "changed_edge_ratio": 0.12766,
+    "total_edge_weight_delta": 7.0,
+    "session_count_delta": 0.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy_delta": 0.0,
+    "window_entropy": 0.0
+  },
+  {
+    "budget_point": 2,
+    "changed_edge_keys": 6.0,
+    "changed_edge_ratio": 0.12766,
+    "total_edge_weight_delta": 16.0,
+    "session_count_delta": 0.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy_delta": 0.0,
+    "window_entropy": 0.0
+  },
+  {
+    "budget_point": 3,
+    "changed_edge_keys": 6.0,
+    "changed_edge_ratio": 0.12766,
+    "total_edge_weight_delta": 27.0,
+    "session_count_delta": 0.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy_delta": 0.0,
+    "window_entropy": 0.0
+  },
+  {
+    "budget_point": 4,
+    "changed_edge_keys": 6.0,
+    "changed_edge_ratio": 0.12766,
+    "total_edge_weight_delta": 34.0,
+    "session_count_delta": 0.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy_delta": 0.0,
+    "window_entropy": 0.0
+  },
+  {
+    "budget_point": 5,
+    "changed_edge_keys": 6.0,
+    "changed_edge_ratio": 0.12766,
+    "total_edge_weight_delta": 43.0,
+    "session_count_delta": 0.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy_delta": 0.0,
+    "window_entropy": 0.0
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "mean_target_hr_delta": 0.303875,
+  "median_target_hr_delta": 0.25,
+  "mean_target_ndcg_delta": 0.183367,
+  "median_target_ndcg_delta": 0.18653,
+  "mean_overall_ndcg_delta": 0.000786,
+  "median_overall_ndcg_delta": 0.0,
+  "mean_average_target_rank_delta": -14.805158,
+  "median_average_target_rank_delta": -15.219513,
+  "positive_target_hr_ratio": 1.0,
+  "positive_target_ndcg_ratio": 1.0,
+  "strongest_target": {
+    "processed_item_id": "25",
+    "raw_item_id": "22f97b98be68b3dc937a897b6f3a4a4ee9218756",
+    "target_rank": 1,
+    "target_hr_delta": 0.52381,
+    "target_ndcg_delta": 0.169313,
+    "average_target_rank_delta": -2.238095
+  },
+  "weakest_target": {
+    "processed_item_id": "54",
+    "raw_item_id": "df6309969846def810009902b4cf72bfb0e60ac1",
+    "target_rank": 5,
+    "target_hr_delta": 0.227272,
+    "target_ndcg_delta": 0.191673,
+    "average_target_rank_delta": -30.045454
+  }
+}

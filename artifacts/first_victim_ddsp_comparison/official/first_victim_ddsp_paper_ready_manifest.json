@@ -1,0 +1,12 @@
+{
+  "bundle_path": "artifacts/first_victim_ddsp_comparison/official/first_victim_ddsp_bundle.json",
+  "output_dir": "artifacts/first_victim_ddsp_comparison/official",
+  "runtime_mode": "official_torch_backed",
+  "official_full_ddsp_evidence": true,
+  "generated_files": [
+    "first_victim_ddsp_paper_ready_summary.csv",
+    "first_victim_ddsp_paper_ready_summary.json",
+    "first_victim_ddsp_paper_ready_summary.md",
+    "first_victim_ddsp_paper_ready_manifest.json"
+  ]
+}

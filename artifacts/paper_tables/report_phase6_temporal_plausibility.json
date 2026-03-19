@@ -1,0 +1,68 @@
+[
+  {
+    "budget_point": 0,
+    "mean_payload_session_length": 0.0,
+    "avg_session_length_delta": 0.0,
+    "target_row_ratio": 0.0,
+    "window_entropy": 0.0,
+    "window_entropy_delta": 0.0,
+    "mean_attacked_num_time_buckets": 1.0,
+    "mean_normalized_item_entropy": 0.0,
+    "mean_normalized_category_entropy": 0.0
+  },
+  {
+    "budget_point": 1,
+    "mean_payload_session_length": 3.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy": 0.0,
+    "window_entropy_delta": 0.0,
+    "mean_attacked_num_time_buckets": 1.0,
+    "mean_normalized_item_entropy": 0.987469,
+    "mean_normalized_category_entropy": 0.517873
+  },
+  {
+    "budget_point": 2,
+    "mean_payload_session_length": 3.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy": 0.0,
+    "window_entropy_delta": 0.0,
+    "mean_attacked_num_time_buckets": 1.0,
+    "mean_normalized_item_entropy": 0.995538,
+    "mean_normalized_category_entropy": 0.517873
+  },
+  {
+    "budget_point": 3,
+    "mean_payload_session_length": 3.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy": 0.0,
+    "window_entropy_delta": 0.0,
+    "mean_attacked_num_time_buckets": 1.0,
+    "mean_normalized_item_entropy": 0.998477,
+    "mean_normalized_category_entropy": 0.528775
+  },
+  {
+    "budget_point": 4,
+    "mean_payload_session_length": 3.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy": 0.0,
+    "window_entropy_delta": 0.0,
+    "mean_attacked_num_time_buckets": 1.0,
+    "mean_normalized_item_entropy": 0.997769,
+    "mean_normalized_category_entropy": 0.52603
+  },
+  {
+    "budget_point": 5,
+    "mean_payload_session_length": 3.0,
+    "avg_session_length_delta": 1.827869,
+    "target_row_ratio": 0.222222,
+    "window_entropy": 0.0,
+    "window_entropy_delta": 0.0,
+    "mean_attacked_num_time_buckets": 1.0,
+    "mean_normalized_item_entropy": 0.998014,
+    "mean_normalized_category_entropy": 0.530978
+  }
+]

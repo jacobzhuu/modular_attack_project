@@ -1,0 +1,37 @@
+{
+  "dataset": "Adressa",
+  "victim": "stronger_academic_co_visitation_recommender",
+  "report_name": "production_main_comparison",
+  "result_evidence_tier": "official_full_ddsp",
+  "main_budget_point": 2,
+  "supplementary_budget_point": 3,
+  "method_keys": [
+    "clean",
+    "classic_covis",
+    "hia",
+    "ours_target_boost_low",
+    "ours_target_boost_high",
+    "ddsp_full_beam",
+    "ddsp_lite"
+  ],
+  "target_set_size": 5,
+  "bundle_path": "/home/zhuzy/projects/modular_attack_project/artifacts/production_main_comparison/production_main_comparison_bundle.json",
+  "output_dir": "/home/zhuzy/projects/modular_attack_project/artifacts/production_main_comparison",
+  "generated_files": [
+    "artifacts/production_main_comparison/production_main_comparison_bundle.json",
+    "artifacts/production_main_comparison/production_main_comparison_footprint_diagnostics.csv",
+    "artifacts/production_main_comparison/production_main_comparison_main_table_budget2.csv",
+    "artifacts/production_main_comparison/production_main_comparison_main_table_budget3.csv",
+    "artifacts/production_main_comparison/production_main_comparison_manifest.json",
+    "artifacts/production_main_comparison/production_main_comparison_protocol_sequence_stats_budget2.csv",
+    "artifacts/production_main_comparison/production_main_comparison_protocol_sequence_stats_budget3.csv",
+    "artifacts/production_main_comparison/production_main_comparison_realized_budget_budget2.csv",
+    "artifacts/production_main_comparison/production_main_comparison_realized_budget_budget3.csv",
+    "artifacts/production_main_comparison/production_main_comparison_runtime_provenance.json",
+    "artifacts/production_main_comparison/production_main_comparison_runtime_provenance_table.csv",
+    "artifacts/production_main_comparison/production_main_comparison_sequence_stats_budget2.csv",
+    "artifacts/production_main_comparison/production_main_comparison_sequence_stats_budget3.csv",
+    "artifacts/production_main_comparison/production_main_comparison_target_rows_budget2.csv",
+    "artifacts/production_main_comparison/production_main_comparison_target_rows_budget3.csv"
+  ]
+}
